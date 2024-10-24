@@ -1,0 +1,43 @@
+
+import type { Request, Response, NextFunction } from 'express';
+import { isAuthorizeAccess } from '@/app/middlewares';
+
+import Routers from '@/core/route'
+import { REQUEST_METHODS } from '@/config';
+
+const { GET, POST, DELETE, PUT } = REQUEST_METHODS;
+const routers = new Routers();
+
+import {
+  getHomeDataMock, articleDetailMock,
+  Articles
+
+} from '@/mocks/www.mocks';
+const testFun = (req: Request, res: Response, next?: NextFunction) => {
+  res.status(200).json(getHomeDataMock)
+}
+const testFun1 = (req: Request, res: Response, next?: NextFunction) => {
+  res.status(200).json(getHomeDataMock)
+}
+const articleDetailFun = (req: Request, res: Response, next?: NextFunction) => {
+  const { link } = req.params;
+  const articleDetail = Articles.find(article => article.link === link);
+
+  res.status(200).json({
+    result: {
+      article: articleDetail,
+      latestArticles: Articles.slice(0, 4)
+
+    }
+  })
+}
+
+export default routers
+  .addPrefix('/api/v1/www', (routers) => {
+    routers
+      .addRoute([POST], '/gethomedata', [testFun])
+      .addRoute([POST], '/articlelist/bycategory/{id}', [testFun1])
+      .addRoute([POST], '/article/:link', [articleDetailFun])
+    // .addRoute([GET], '/profile', [isAuthorizeAccess, testFun])
+    return routers;
+  })

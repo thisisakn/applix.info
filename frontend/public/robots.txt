@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /*.xls$
+Disallow: /*.pdf$
+Disallow: /*.doc$
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.aungkyawnyunt.com/sitemap.xml
