@@ -103,7 +103,7 @@ function Home({ data }) {
                 <i className="fas fa-mail-bulk" />
               </div>
               <div className={styles.banerAddressDetail}>
-                akn.cloud86@gmail.com
+                aungkyawnyunt2004@gmail.com
               </div>
             </div>
 
@@ -112,7 +112,7 @@ function Home({ data }) {
                 <i className="fas fa-map-marker-alt" />
               </div>
               <div className={styles.banerAddressDetail}>
-                Chonburi, Thailand
+                Bangkok, Thailand
               </div>
             </div>
 
@@ -121,7 +121,7 @@ function Home({ data }) {
                 <i className="fas fa-dice-d20" />
               </div>
               <div className={styles.banerAddressDetail}>
-                https://www.aungkyawnyunt.com<br />
+                https://www.shareyourtech.com<br />
               </div>
             </div>
             {/* END Banner Address */}
@@ -132,7 +132,7 @@ function Home({ data }) {
               </div>
               <div className={styles.banerAddressDetail}>
 
-                <Link href="mailto:akn.cloud86@gmail.com">
+                <Link href="mailto:aungkyawnyunt2004@gmail.com">
                   <a className={styles.btnHireMe}>Contact Me</a>
                 </Link>
               </div>
@@ -168,8 +168,8 @@ function Home({ data }) {
             About Me
           </div>
           <div className={styles.AboutMeDetail}>
-            I am Software Engineer from Myanmar with over 10 years of intensive work experience in IT Fields. <br />
-            I have over 6 solid years of experience in Project Management and background as FullStack Engineer.
+            I am Software Engineer from Myanmar with the 16 years of intensive work experience in IT Fields and who has always been interested in the new technologies.<br /> Strong expertise in migrating applications, optimizing legacy systems, and implementing modern technologies.<br /><br />
+            Proficient in a range of programming languages and frameworks, with a proven ability to deliver projects on time and diverse tech stack and committed to best practices in CI/CD and technical documentation.<br />
 
             I can deliver high quality work for either small nor huge.<br /><br />
             I would be glad to offer you my creative services for:<br />

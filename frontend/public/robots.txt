@@ -6,4 +6,4 @@ Disallow: /*.doc$
 User-agent: *
 Allow: /
 
-Sitemap: https://www.aungkyawnyunt.com/sitemap.xml
+Sitemap: https://www.shareyourtech.com/sitemap.xml

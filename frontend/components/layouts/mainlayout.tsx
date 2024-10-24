@@ -94,9 +94,6 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                 <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
                   <a>Linkedin</a>
                 </Link>
-                <Link href="https://www.facebook.com/mr.aungkyawnyunt">
-                  <a>Facebook</a>
-                </Link>
               </div>
               <div className={styles.menuInnerContainerSmallRight}>
 
@@ -113,7 +110,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                   <a className={styles.MenuLogoLink}>
 
                     <img src="media/logo.svg" height="70%" />
-                    <label>aungkyawnyunt.com</label>
+                    <label>shareyouttech.com</label>
                   </a>
                 </Link>
               </div>
@@ -168,8 +165,8 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
 
             <div className={styles.footerColumn}>
 
-              <Link href="https://www.aungkyawnyunt.com">
-                <a>https://www.aungkyawnyunt.com</a>
+              <Link href="https://www.shareyourtech.com">
+                <a>https://www.shareyourtech.com</a>
               </Link> <br />
               &#169; All right Reserved. Inspired Codes...
 
@@ -181,12 +178,6 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                 <div className={styles.footerRow}>
                   <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
                     <a>Youtube</a>
-                  </Link>
-                </div>
-                <div className={styles.footerRow}>
-
-                  <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
-                    <a>Facebook</a>
                   </Link>
                 </div>
                 <div className={styles.footerRow}>
@@ -206,7 +197,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                 </div>
                 <div className={styles.footerRow}>
                   <i className="fas fa-mail-bulk"></i>
-                  <label className={styles.footerLabel}>akn.cloud86@gmail.com</label>
+                  <label className={styles.footerLabel}>aungkyawnyunt2004@gmail.com</label>
                 </div>
                 <div className={styles.footerRow}>
                   <i className="fas fa-dice-d20"></i>
@@ -215,9 +206,6 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
 
                     <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
                       <a>Linkedin</a>
-                    </Link> ,
-                    <Link href="https://www.facebook.com/mr.aungkyawnyunt">
-                      <a> Facebook</a>
                     </Link>
                   </label>
                 </div>
