@@ -1552,7 +1552,28 @@ export const mockArticleDetails = [
     "type": 3,
     "asc_index": 6,
     "title": "Code for package.json",
-    "value": "{<br/>\n&nbsp; \"name\": \"api-authorization-nodejs-mysql\",<br/>\n&nbsp;   \"version\": \"1.0.0\",<br/>\n&nbsp;   \"description\": \"Tutorial for Multi Authoriazation In NodeJs And MySql.\",<br/>\n&nbsp;   \"main\": \"app.js\",<br/>\n&nbsp;   \"scripts\": {<br/>\n&nbsp; &nbsp; &nbsp;     \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\",<br/>\n&nbsp; &nbsp; &nbsp;     \"start\": \" node app.js\"<br/>\n&nbsp;   },<br/>\n&nbsp;   \"author\": \"\",<br/>\n&nbsp;   \"license\": \"ISC\",<br/>\n&nbsp;   \"dependencies\": {<br/>\n&nbsp; &nbsp; &nbsp;     \"cors\": \"^2.8.5\",<br/>\n&nbsp; &nbsp; &nbsp;     \"crypto\": \"^1.0.1\",<br/>\n&nbsp; &nbsp; &nbsp;     \"dotenv\": \"^16.0.0\",<br/>\n&nbsp; &nbsp; &nbsp;     \"express\": \"^4.17.3\",<br/>\n&nbsp; &nbsp; &nbsp;     \"jsonwebtoken\": \"^8.5.1\",<br/>\n&nbsp; &nbsp; &nbsp;     \"mysql\": \"^2.18.1\"<br/>\n&nbsp; &nbsp; &nbsp;    }<br/>\n}<br/>",
+    "value": `
+{
+  "name": "api-authorization-nodejs-mysql",
+  "version": "1.0.0",
+  "description": "Tutorial for Multi Authoriazation In NodeJs And MySql.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": " node app.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.0.0",
+    "express": "^4.17.3",
+    "jsonwebtoken": "^8.5.1",
+    "mysql": "^2.18.1"
+    }
+}
+    `,
     "before_description": "Insert the following code to your package.json file. (package.json file must be in the under of project root.)",
     "after_description": "",
     "created_at": "2022-03-16 01:06:08",
@@ -1942,8 +1963,21 @@ export const mockArticleDetails = [
     "type": 3,
     "asc_index": 5,
     "title": "",
-    "value": "var options = {hour:\"numeric\",minute:\"numeric\", weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };<br/>\nexports.CustomDateFormatFunction = (dateObj) => {<br/>\n    // TODO implement<br/>\n    return new Date(dateObj).toLocaleDateString(\"en-US\", options);<br/>\n};<br/>",
-    "before_description": "let write some codes in file \"CustomDateFormatFunction\" . so create \"customDateFormat.js\" file and write the following code. \n",
+    "value": `
+const options = {
+    hour:"numeric",
+    minute:"numeric", 
+    weekday: 'long', 
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric' 
+};
+
+exports.customDateFormatFunction = (dateObj) => {
+    // TODO implement<br/>
+    return new Date(dateObj).toLocaleDateString("en-US", options);
+};`,
+    "before_description": "let write some codes in file \"customDateFormatFunction\" . so create \"customDateFormat.js\" file and write the following code. \n",
     "after_description": "",
     "created_at": "2022-03-26 02:51:00",
     "updated_at": "2022-03-26 02:51:00",
@@ -1994,7 +2028,20 @@ export const mockArticleDetails = [
     "type": 3,
     "asc_index": 9,
     "title": "Code for our DemoFunction .",
-    "value": "const {CustomDateFormatFunction} = require('/opt/customDateFormat.js');<br/>\nexports.handler = async (event) => {<br/>\n    // TODO implement<br/>\n    const response = {<br/>\n        statusCode: 200,<br/>\n        body: JSON.stringify(CustomDateFormatFunction(new Date())),<br/>\n    };<br/>\n    return response;<br/>\n};<br/>",
+    "value": `
+const {customDateFormatFunction} = require('/opt/customDateFormat.js');
+
+exports.handler = async (event) => {
+    // TODO implement
+
+    const response = {
+        statusCode: 200,
+        body: JSON.stringify(customDateFormatFunction(new Date())),
+    };
+
+    return response;
+};
+`,
     "before_description": "It is time to modify the index.js code with tthe following code.",
     "after_description": "then test your funciton.",
     "created_at": "2022-03-26 02:51:00",

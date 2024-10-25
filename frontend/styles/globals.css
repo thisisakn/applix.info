@@ -223,6 +223,16 @@ a {
 .marginBottom5px{
   margin-bottom:5px;
 }
+.codeBlock{
+  font-size:12px;
+  font-family: monospace;
+  color: #3f5c87;
+  background-color: #f1f1f1;
+  padding: 2px;
+
+  border-radius: 5px;
+  
+}
 .marginBottom3px{
   margin-bottom:3px;
 }

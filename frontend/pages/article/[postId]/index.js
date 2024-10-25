@@ -102,12 +102,13 @@ const ArticleDetailElements = (props) => {
         <div className="componentArticleDetail">
           <div className="hCaption marginTop5px">{_element.title}</div>
           <div className="marginBottom5px marginTop5px" >{_element.before_description}</div>
-          <div className={styles.DivCode} dangerouslySetInnerHTML={{
+          {/* <div className={styles.DivCode} dangerouslySetInnerHTML={{
             __html: replaceHtml(_element.value)
-          }} >
-          </div>
+          }} > */}
+          {/* </div> */}
+          <code className="codeBlock">{_element.value}</code>
           <div>{_element.after_description}</div>
-        </div>
+        </div >
 
       );
     case 4: // text
