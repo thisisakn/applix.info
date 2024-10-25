@@ -6,4 +6,4 @@ Disallow: /*.doc$
 User-agent: *
 Allow: /
 
-Sitemap: https://www.shareyourtech.com/sitemap.xml
+Sitemap: https://www.applix.info/sitemap.xml

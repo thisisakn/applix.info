@@ -121,7 +121,7 @@ function Home({ data }) {
                 <i className="fas fa-dice-d20" />
               </div>
               <div className={styles.banerAddressDetail}>
-                https://www.shareyourtech.com<br />
+                https://www.applix.info<br />
               </div>
             </div>
             {/* END Banner Address */}

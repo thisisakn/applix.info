@@ -10,7 +10,7 @@ module.exports = {
   //   return [
   //     {
   //       source: '/ads.txt',
-  //       destination: 'https://srv.adstxtmanager.com/29571/shareyouttech.com',
+  //       destination: 'https://srv.adstxtmanager.com/29571/applix.info',
   //       permanent: true,
   //     },
   //   ]

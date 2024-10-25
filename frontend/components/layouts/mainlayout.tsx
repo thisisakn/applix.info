@@ -110,7 +110,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                   <a className={styles.MenuLogoLink}>
 
                     <img src="media/logo.svg" height="70%" />
-                    <label>shareyouttech.com</label>
+                    <label>applix.info</label>
                   </a>
                 </Link>
               </div>
@@ -165,8 +165,8 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
 
             <div className={styles.footerColumn}>
 
-              <Link href="https://www.shareyourtech.com">
-                <a>https://www.shareyourtech.com</a>
+              <Link href="https://www.applix.info">
+                <a>https://www.applix.info</a>
               </Link> <br />
               &#169; All right Reserved. Inspired Codes...
 
@@ -176,7 +176,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
               <div className={styles.footerCaption}>Channel</div>
               <div className={styles.footerParagraph}>
                 <div className={styles.footerRow}>
-                  <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
+                  <Link href="https://www.youtube.com/@applixinfo">
                     <a>Youtube</a>
                   </Link>
                 </div>
