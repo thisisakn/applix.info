@@ -1539,7 +1539,10 @@ export const mockArticleDetails = [
     "type": 3,
     "asc_index": 5,
     "title": "Setup NodeJs Project",
-    "value": "mkdir api-authorization-nodejs-mysql <br/>\ncd api-authorization-nodejs-mysql<br/>\ntouch package.json<br/>",
+    "value": `mkdir api-authorization-nodejs-mysql 
+cd api-authorization-nodejs-mysql
+touch package.json
+`,
     "before_description": "",
     "after_description": "",
     "created_at": "2022-03-16 01:06:08",
@@ -1599,7 +1602,7 @@ export const mockArticleDetails = [
     "type": 1,
     "asc_index": 8,
     "title": "File structure",
-    "value": "https://d2y7r2fmr1u4v.cloudfront.net/article/api-authorization-with-jwt-token-in-nodejs-and-mysql/file-structure-after-all.png",
+    "value": "media/articles/file-structure-after-all.png",
     "before_description": "After we finished these tutorial, our file structure will be as the following image.",
     "after_description": "",
     "created_at": "2022-03-16 01:06:08",
@@ -1612,7 +1615,14 @@ export const mockArticleDetails = [
     "type": 3,
     "asc_index": 9,
     "title": ".env File",
-    "value": "SVR_PORT=3000<br/>\nSVR_IP=\"0.0.0.0\"<br/>\nDB_HOST=localhost<br/>\nDB_PORT=3306<br/>\nDB_USER=your-user<br/>\nDB_PASSWORD=your-password<br/>\nDB_NAME=your-database-name<br/>\nALLOW_FROM=http://localhost:3333",
+    "value": `SVR_PORT=3000
+SVR_IP="0.0.0.0"
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=your-user
+DB_PASSWORD=your-password
+DB_NAME=your-database-name
+ALLOW_FROM=http://localhost:3333`,
     "before_description": "Now create \"api-authorization-nodejs-mysql/.env\" file and add the following code.",
     "after_description": "Do not forget to replace with your information.",
     "created_at": "2022-03-16 01:06:08",
@@ -1625,7 +1635,22 @@ export const mockArticleDetails = [
     "type": 3,
     "asc_index": 10,
     "title": "Configuration file",
-    "value": "module.exports = { <br/>\n <br/>\n&nbsp; &nbsp;  Database:{ <br/>\n&nbsp; &nbsp; &nbsp;  HOST: process.env.DB_HOST, <br/>\n&nbsp; &nbsp; &nbsp;    PORT: process.env.DB_PORT, <br/>\n&nbsp; &nbsp; &nbsp;    USER: process.env.DB_USER, <br/>\n&nbsp; &nbsp; &nbsp;    PASSWORD: process.env.DB_PASSWORD, <br/>\n&nbsp; &nbsp; &nbsp;    DB: process.env.DB_NAME <br/>\n&nbsp; &nbsp; }, <br/>\n&nbsp; &nbsp;  Secret:{ <br/>\n&nbsp; &nbsp; &nbsp;    admin:\"789hjkty5^&YHTYUJHT^&*IKHUIHT&*UJHT^&UJTYUIjt678ijntuif56yhgde45tfsw456yhtyUIKGT&\", <br/>\n&nbsp; &nbsp; &nbsp;    user:\"kjy78ijgyuhg^&*U&*IKHU*IJY&*IJHG78ikjn8ikh8ijfe434567ujhgfdszxcvbnmkuytfdGU^%$EDFGH\" <br/>\n&nbsp; &nbsp; }, <br/>\n&nbsp; &nbsp; Origin:{ <br/>\n&nbsp; &nbsp; &nbsp;    allowFrom:process.env.ALLOW_FROM <br/>\n&nbsp; &nbsp;  } <br/>\n <br/> \n};",
+    "value": `module.exports = { 
+Database:{ 
+    HOST: process.env.DB_HOST, 
+    PORT: process.env.DB_PORT, 
+    USER: process.env.DB_USER, 
+    PASSWORD: process.env.DB_PASSWORD, 
+    DB: process.env.DB_NAME 
+  }, 
+  Secret:{ 
+    admin:"789hjkty5^&YHTYUJHT^&*IKHUIHT&*UJHT^&UJTYUIjt678ijntuif56yhgde45tfsw456yhtyUIKGT&", 
+    user:"kjy78ijgyuhg^&*U&*IKHU*IJY&*IJHG78ikjn8ikh8ijfe434567ujhgfdszxcvbnmkuytfdGU^%$EDFGH" 
+  }, 
+  Origin:{ 
+    allowFrom:process.env.ALLOW_FROM 
+  } 
+};`,
     "before_description": "let crete configuration fine \"api-authorization-nodejs-mysql/lib/config.js\", process.env will carry your data from .env file.",
     "after_description": "You should update the Secret.admin and Secret.user data with your choice.",
     "created_at": "2022-03-16 01:06:08",
@@ -1677,7 +1702,14 @@ export const mockArticleDetails = [
     "type": 3,
     "asc_index": 14,
     "title": "index.routes.js",
-    "value": "module.exports = app => {<br/>\n&nbsp; &nbsp; &nbsp;    let routePrefix = \"admin-api\";<br/>\n&nbsp; &nbsp; &nbsp;    //start Admin Routes<br>\n&nbsp; &nbsp; &nbsp;    // http://localhost:3000/admin-api/* -><br/>\n&nbsp; &nbsp; &nbsp;    require(\"./admin-api/admin.routes.js\")(app,routePrefix);<br/>\n&nbsp; &nbsp; &nbsp;    //end Admin Routes<br/>\n};<br/>",
+    "value": `module.exports = app => {
+  const routePrefix = "admin-api";
+  //start Admin Routes
+  // http://localhost:3000/admin-api/* ->
+  require("./admin-api/admin.routes.js")(app,routePrefix);
+  //end Admin Routes
+};
+`,
     "before_description": "create \"api-authorization-nodejs-mysql/routes/index.routes.js\" file with the following codes.",
     "after_description": "",
     "created_at": "2022-03-16 01:06:08",
@@ -1690,7 +1722,14 @@ export const mockArticleDetails = [
     "type": 3,
     "asc_index": 15,
     "title": "admin.routes.js",
-    "value": "module.exports = (app,prefix) => {<br/>\nconst AdminController = require(\"../../controllers/admin/admin.controller.js\");<br/>\n&nbsp; &nbsp;  // http://localhost:3000/admin-api/admin/* -><br/>\n&nbsp; &nbsp;  app.prefix(`/${prefix}/admin`, function (adminRoute) {<br/>\n&nbsp; &nbsp; &nbsp;    // http://localhost:3000/admin-api/admin/login -><br/>\n&nbsp; &nbsp; &nbsp;    adminRoute.route('/login').post(AdminController.login); <br/>\n&nbsp;  });<br/>\n};<br/>",
+    "value": `module.exports = (app,prefix) => {
+  const adminController = require("../../controllers/admin/admin.controller.js");
+  // http://localhost:3000/admin-api/admin/* ->
+  app.prefix(\`/\${ prefix }/admin\`, function (adminRoute) {
+    // http://localhost:3000/admin-api/admin/login ->
+    adminRoute.route('/login').post(adminController.login); 
+  });
+};`,
     "before_description": "create \"admin-api\" folder in \"api-authorization-nodejs-mysql\" then create \"api-authorization-nodejs-mysql/admin-api/admin.routes.js\" file with the following codes.",
     "after_description": "",
     "created_at": "2022-03-16 01:06:08",
@@ -1781,7 +1820,7 @@ export const mockArticleDetails = [
     "type": 1,
     "asc_index": 22,
     "title": "Test Admin Login Function",
-    "value": "https://d2y7r2fmr1u4v.cloudfront.net/article/api-authorization-with-jwt-token-in-nodejs-and-mysql/postman.png",
+    "value": "media/articles/postman.png",
     "before_description": "do not forget to restart your app. then test with postman as the figure show below.",
     "after_description": "your payload must be json format ( Body ->  raw -> json ). for the next we have to create \"user setup route\". we have to protect this \"user setup\" route with the valid jwt token.",
     "created_at": "2022-03-16 01:06:08",
@@ -1833,7 +1872,7 @@ export const mockArticleDetails = [
     "type": 1,
     "asc_index": 26,
     "title": "Test Setup user By Admin route",
-    "value": "https://d2y7r2fmr1u4v.cloudfront.net/article/api-authorization-with-jwt-token-in-nodejs-and-mysql/token.png",
+    "value": "media/articles/token.png",
     "before_description": "login to ur admin account from the http://localhost:3003/admin-api/admin/login , you will get the token. you have to create user account with this token as the figure show in below.",
     "after_description": "",
     "created_at": "2022-03-16 01:06:08",
@@ -1885,7 +1924,7 @@ export const mockArticleDetails = [
     "type": 1,
     "asc_index": 30,
     "title": "Test your user routes",
-    "value": "https://d2y7r2fmr1u4v.cloudfront.net/article/api-authorization-with-jwt-token-in-nodejs-and-mysql/userroutes.png",
+    "value": "media/articles/userroutes.png",
     "before_description": "Flow for user routes will be \" login and get the token\", then access getdetail route with these token.",
     "after_description": "",
     "created_at": "2022-03-16 01:06:08",
