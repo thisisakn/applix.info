@@ -103,13 +103,13 @@
 }
 .banerGreeting{
   color:#788EBA;
-  font-size:30px;
-  font-family:"Dancing Script";
+  font-size:20px;
+  font-family:"Dancing Grotesque";
 }
 .banerPosition{
   margin-top:5px;
   color:#788EBA;
-  font-size:25px;
+  font-size:20px;
   font-family:"Darker Grotesque";
 }
 /* END Banner.bannerDivInfo */

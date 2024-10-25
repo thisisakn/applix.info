@@ -3,7 +3,7 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import Script from 'next/script'
 import getConfig from 'next/config'
-const { serverRuntimeConfig,publicRuntimeConfig } = getConfig()
+const { serverRuntimeConfig, publicRuntimeConfig } = getConfig()
 import Gist from "react-gist";
 
 import MainLayout from '../../../components/layouts/mainlayout'
@@ -25,11 +25,10 @@ export async function getServerSideProps(context) {
   //  console.log(_parameters.length);
   //  console.log('context.params');
   let _categoryId = _parameters[0];
-  let _pageAt = _parameters.length>1?_parameters[1]:1;
-  _pageAt = !isNaN(_pageAt)?_pageAt:1;
-  let _url = serverRuntimeConfig.NEXT_PUBLIC_ApiDomain+'www/getcategorydetail/'+_categoryId+'?page_at='+_pageAt;
-  console.log(_url);
-  const res = await fetch(_url)
+  let _pageAt = _parameters.length > 1 ? _parameters[1] : 1;
+  _pageAt = !isNaN(_pageAt) ? _pageAt : 1;
+  let _url = serverRuntimeConfig.NEXT_PUBLIC_ApiDomain + 'api/v1/www/articlelist/bycategory/' + _categoryId + '?page_at=' + _pageAt;
+  const res = await fetch(_url, { method: 'POST' })
   const data = await res.json()
   //const outPout = jsonResult;
   //console.log(data)
@@ -41,13 +40,13 @@ export async function getServerSideProps(context) {
 }
 
 //const Category: NextPage = (output) => {
-function Category({data}){
+function Category({ data }) {
   const router = useRouter()
   const { parameters } = router.query
   let _parameters = parameters;
   let _categoryId = _parameters[0];
-  let _pageAt = _parameters.length>1?_parameters[1]:1;
-  _pageAt = !isNaN(_pageAt)?_pageAt:1;
+  let _pageAt = _parameters.length > 1 ? _parameters[1] : 1;
+  _pageAt = !isNaN(_pageAt) ? _pageAt : 1;
 
   console.log('router');
   console.log(_categoryId);
@@ -56,73 +55,77 @@ function Category({data}){
   // console.log('code');
   // console.log(jsonResult.code);
   // console.log('code');
-  if(jsonResult.code!==200){
-    return (
-      <MainLayout title="haha"
-      head={
-          <Header 
-            title="Article Not Found"
-            
-          />
-        }
-      >
-        <NotFound message="Category Not Found" />
-      </MainLayout>
-    )
-  }
+  // if (jsonResult.code !== 200) {
+  //   return (
+  //     <MainLayout title="haha"
+  //       head={
+  //         <Header
+  //           title="Article Not Found"
 
+  //         />
+  //       }
+  //     >
+  //       <NotFound message="Category Not Found" />
+  //     </MainLayout>
+  //   )
+  // }
+  console.log('jsonResult', jsonResult)
   let categoryDetail = jsonResult.data.categoryDetail;
   let articles = jsonResult.data.articles;
   let paginate = jsonResult.paginate;
 
-  if(articles.length % 3 == 1) articles = articles.concat([1,2]);
-  if(articles.length % 3 == 2) articles = articles.concat([1]); 
-  let articlesData = articles.map((element,index)=>{
-    if( Number.isInteger(element) ){
-      return <div key={"empty"+element} className="emptyContainer" ></div>
+  if (articles.length % 3 == 1) articles = articles.concat([1, 2]);
+  if (articles.length % 3 == 2) articles = articles.concat([1]);
+  let articlesData = articles.map((element, index) => {
+    if (Number.isInteger(element)) {
+      return <div key={"empty" + element} className="emptyContainer" ></div>
     }
-    else{
-      return <Article css="marginTop20px" item={element} key={"listiemsmall"+index} />
+    else {
+      return <Article css="marginTop20px" item={element} key={"listiemsmall" + index} />
     }
-    
+
   });
 
 
   return (
     <MainLayout title="haha"
-        head={
-        <Header 
-          title={categoryDetail.name+" Tutorial"}
+      head={
+        <Header
+          title={categoryDetail.name + " Tutorial"}
           description={categoryDetail.description}
-          image={NEXT_PUBLIC_ImageDomain+categoryDetail.image}
-          url={NEXT_PUBLIC_AppDomain+"category/"+_categoryId+"/"+_pageAt}
+          image={NEXT_PUBLIC_ImageDomain + categoryDetail.image}
+          url={NEXT_PUBLIC_AppDomain + "category/" + _categoryId + "/" + _pageAt}
         />
       }
     >
-    {/* Start Header */}
-    <div className={styles.CategoryDetailHeader}>
-      <div className={styles.CategoryeDetailHeaderInner}>
-        <div className={styles.CategoryTitle}>{categoryDetail.name} Tutorials</div>
-        <div className={styles.CategoryDescription}>{categoryDetail.description} Tutorials</div>
+      {/* Start Header */}
+      <div className={styles.CategoryDetailHeader}>
+        <div className={styles.CategoryeDetailHeaderInner}>
+          <div className={styles.CategoryTitle}>{categoryDetail.name} Tutorials</div>
+          <div className={styles.CategoryDescription}
+            dangerouslySetInnerHTML={{
+              __html: categoryDetail.description
+            }}
+          ></div>
+        </div>
       </div>
-    </div>
-    {/* End Header */}
-    <div className="bodyAdvertisement">
-          
-                    </div>
-    {/* Start Body */}
-    <div className={styles.CategoryBody}>
-      <div className={styles.CategoryBodyInner}>
-      {articlesData}
+      {/* End Header */}
+      <div className="bodyAdvertisement">
+
       </div>
-      
-    </div>
-    
-    <div className={styles.CategoryPaginationContainer}>
-        <Pagination paginate={paginate} styles={styles} root={"/category/"+_categoryId} page_at={_pageAt} />
-    </div>
-    {/* End Body */}
-    
+      {/* Start Body */}
+      <div className={styles.CategoryBody}>
+        <div className={styles.CategoryBodyInner}>
+          {articlesData}
+        </div>
+
+      </div>
+
+      <div className={styles.CategoryPaginationContainer}>
+        <Pagination paginate={paginate} styles={styles} root={"/category/" + _categoryId} page_at={_pageAt} />
+      </div>
+      {/* End Body */}
+
     </MainLayout>
   )
 }

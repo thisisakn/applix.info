@@ -10,7 +10,8 @@ const routers = new Routers();
 
 import {
   getHomeDataMock, articleDetailMock,
-  Articles
+  Articles,
+  Categories
 
 } from '@/mocks/www.mocks';
 const testFun = (req: Request, res: Response, next?: NextFunction) => {
@@ -21,6 +22,7 @@ const testFun1 = (req: Request, res: Response, next?: NextFunction) => {
 }
 const articleDetailFun = (req: Request, res: Response, next?: NextFunction) => {
   const { link } = req.params;
+
   const articleDetail = Articles.find(article => article.link === link);
 
   res.status(200).json({
@@ -32,11 +34,31 @@ const articleDetailFun = (req: Request, res: Response, next?: NextFunction) => {
   })
 }
 
+const getArticleListByCategory = (req: Request, res: Response, next?: NextFunction) => {
+  const { id } = req.params;
+  const categoryDetail = Categories.find(category => category.name.toLowerCase() === id.toLowerCase());
+  const articleList = Articles.filter(article => {
+    return true;
+  });
+
+  res.status(200).json({
+    message: '',
+    paginate: {
+      total_page: 10,
+    },
+    data: {
+      categoryDetail,
+      articles: articleList
+    }
+  }
+  )
+}
+
 export default routers
   .addPrefix('/api/v1/www', (routers) => {
     routers
       .addRoute([POST], '/gethomedata', [testFun])
-      .addRoute([POST], '/articlelist/bycategory/{id}', [testFun1])
+      .addRoute([POST], '/articlelist/bycategory/:id', [getArticleListByCategory])
       .addRoute([POST], '/article/:link', [articleDetailFun])
     // .addRoute([GET], '/profile', [isAuthorizeAccess, testFun])
     return routers;

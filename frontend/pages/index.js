@@ -72,7 +72,7 @@ function Home({ data }) {
               </div>
               <div className={styles.bannerRowRight}>
                 <div className={styles.banerGreeting}>
-                  Hello!<br />
+                  Hello There!<br />
                   I'm Aung Kyaw Nyunt (AKN).
                 </div>
               </div>
@@ -144,7 +144,7 @@ function Home({ data }) {
 
               </div>
               <div className={styles.banerAddressDetail}>
-                <br /> My attitude is to deliver high quality work by honest for either small or huge.
+                <br /> My commitment is to deliver high-quality work with integrity, regardless of the project's size.
               </div>
             </div>
 

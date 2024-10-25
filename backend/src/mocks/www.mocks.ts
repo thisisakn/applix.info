@@ -3,7 +3,7 @@ import { mockArticleDetails } from './articleDetail.mocks'
 import { mockArticles } from './article.mocks'
 import { mockAuthors } from './author.mocks'
 import { mockCategories } from './category.mocks'
-
+export const Categories = mockCategories;
 type TArticle = {
   id: number;
   title: string;
@@ -33,7 +33,6 @@ export const Articles = mockArticles.map((article: TArticle): TArticle => {
     else {
       return false;
     }
-    return tmpCategories;
   })
 
   article.articleDetail = mockArticleDetails.filter(articleDetail => articleDetail.article_id === article.id)
