@@ -83,7 +83,7 @@ export const mockArticleDetails = [
     "type": 4,
     "asc_index": 7,
     "title": "",
-    "value": "I hope this article would help your need.<br/>\nThanks for reading and your time.",
+    "value": "I hope this article would help your need.<br/>\nThank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
     "before_description": "",
     "after_description": "",
     "created_at": "2022-02-06 23:30:03",
@@ -657,7 +657,7 @@ export const mockArticleDetails = [
     "title": "Congrats!! ",
     "value": "You have successfully mounted your S3 bucket to your EC2 instance.",
     "before_description": "",
-    "after_description": "Thanks for reading my blog. I hope it will help for your need.",
+    "after_description": "Thank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
     "created_at": "2022-02-11 20:26:52",
     "updated_at": "2022-02-11 20:26:52",
     "deleted_at": ""
@@ -735,7 +735,7 @@ export const mockArticleDetails = [
     "title": "Congrulation!",
     "value": "You have successfully combine you next.js and google analytics.",
     "before_description": "",
-    "after_description": "Thanks for reading my article. I hope this blog would help u.",
+    "after_description": "Thank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
     "created_at": "2022-02-11 20:26:52",
     "updated_at": "2022-02-11 20:26:52",
     "deleted_at": ""
@@ -1305,7 +1305,11 @@ export const mockArticleDetails = [
     "type": 3,
     "asc_index": 8,
     "title": "",
-    "value": "akn@Aungs-MacBook-Pro deployerTask % dep pwdCommand -- production <br/>\n\u00e2\u017e\u00a4 Executing task pwdCommand<br/>\n/var/www/html/production<br/>\n/var/www/html/production<br/>\n\u00e2\u0153\u201d Ok<br/>",
+    "value": `$ dep pwdCommand -- production
+Executing task pwdCommand
+/var/www/html/production
+/var/www/html/production
+Ok`,
     "before_description": "OutPut",
     "after_description": "for the next, let's study why \"Demo - Public subnet\" become \"public\". why? ",
     "created_at": "2022-02-26 09:32:57",
@@ -1346,7 +1350,7 @@ export const mockArticleDetails = [
     "title": "Execute deploy command",
     "value": "dep deploy -- production",
     "before_description": "from now we can deploy to production stage or testing stage as the following command",
-    "after_description": "Thank you for reading my article. I hope it will help u. or pls contact me.",
+    "after_description": "Thank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
     "created_at": "2022-02-26 09:32:57",
     "updated_at": "2022-02-26 09:32:57",
     "deleted_at": ""
@@ -1475,7 +1479,7 @@ export const mockArticleDetails = [
     "asc_index": 10,
     "title": "",
     "value": "",
-    "before_description": "Thanks for reading my article.",
+    "before_description": "Thank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
     "after_description": "",
     "created_at": "2022-02-27 11:10:29",
     "updated_at": "2022-02-27 11:10:29",
@@ -1562,7 +1566,7 @@ touch package.json
   "description": "Tutorial for Multi Authoriazation In NodeJs And MySql.",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "echo \\"Error: no test specified\\" && exit 1",
     "start": " node app.js"
   },
   "author": "",
@@ -1937,7 +1941,7 @@ Database:{
     "type": 4,
     "asc_index": 31,
     "title": "Conslusion",
-    "value": "There are two section Admin and User.<br/>\nso we separate routes , controlles and we define two middle for admin and user.<br/>\nfor Admin Section <br/>\n<ul>\n    <li>admin.routes.js</li>\n    <li>admin.model.js</li>\n    <li>middleware.functions.js -> AdminAuthMiddleWare</li>\n    <li>admin.controller.js</li>\n</ul><br/>\nfor User Section<br/>\n<ul>\n    <li>user.routes.js</li>\n    <li>user.model.js</li>\n    <li>middleware.functions.js -> UserAuthMiddleWare</li>\n    <li>user.controller.js</li>\n</ul><br/>\n\nIn the AdminAuthMiddleWare function and UserAuthMiddleWare function, there is \"req.authType\" property.<br/>\nso we can define it is admin or user token.<br/>\nYou can get full source code on my github . pls visit there -> https://github.com/helloakn/api-authorization-nodejs-mysql <br/>\nThanks for reading my article.",
+    "value": "There are two section Admin and User.<br/>\nso we separate routes , controlles and we define two middle for admin and user.<br/>\nfor Admin Section <br/>\n<ul>\n    <li>admin.routes.js</li>\n    <li>admin.model.js</li>\n    <li>middleware.functions.js -> AdminAuthMiddleWare</li>\n    <li>admin.controller.js</li>\n</ul><br/>\nfor User Section<br/>\n<ul>\n    <li>user.routes.js</li>\n    <li>user.model.js</li>\n    <li>middleware.functions.js -> UserAuthMiddleWare</li>\n    <li>user.controller.js</li>\n</ul><br/>\n\nIn the AdminAuthMiddleWare function and UserAuthMiddleWare function, there is \"req.authType\" property.<br/>\nso we can define it is admin or user token.<br/>\nYou can get full source code on my github . pls visit there -> https://github.com/helloakn/api-authorization-nodejs-mysql <br/>\nThank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
     "before_description": "",
     "after_description": "",
     "created_at": "2022-03-16 01:06:08",
