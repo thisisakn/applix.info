@@ -1264,7 +1264,7 @@ or
     "type": 1,
     "asc_index": 3,
     "title": "Understanding Deployment Process",
-    "value": "https://d2y7r2fmr1u4v.cloudfront.net/article/deployer-tutorial/deployment-process1.png",
+    "value": "media/articles/deployer-tutorial/deployment-process1.png",
     "before_description": "Flow is very simple. first ssh login to servers then git clone and make some instruction.",
     "after_description": "In this diagram, we have multi production servers and multi testing server.",
     "created_at": "2022-02-26 09:32:57",
