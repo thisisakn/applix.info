@@ -17,13 +17,11 @@ import {
 const testFun = (req: Request, res: Response, next?: NextFunction) => {
   res.status(200).json(getHomeDataMock)
 }
-const testFun1 = (req: Request, res: Response, next?: NextFunction) => {
-  res.status(200).json(getHomeDataMock)
-}
+
 const articleDetailFun = (req: Request, res: Response, next?: NextFunction) => {
   const { link } = req.params;
 
-  const articleDetail = Articles.find(article => article.link === link);
+  const articleDetail = Articles.find(article => article.link === link && article.status === 1);
 
   res.status(200).json({
     result: {
