@@ -1,0 +1,125 @@
+@font-face {
+    font-family: 'Dancing Script'; /*a name to be used later*/
+    src: url('/fonts/DancingScript-Regular.ttf'); /*URL to font*/
+}
+@font-face {
+    font-family: 'Darker Grotesque'; /*a name to be used later*/
+    src: url('/fonts/DarkerGrotesque-Regular.ttf'); /*URL to font*/
+}  
+/*dae0e5*/
+/*
+linear-gradient(180deg, #D8E0E7 38.71%, rgba(235, 241, 247, 0.72) 100%)
+*/
+/*
+249ce9
+44B2C1
+*/
+:root {
+    --theme: #44B2C1;
+    --theme-icon-text: #ffffff;
+    --theme-background: #F0F5F9;
+    --theme-nav-background: #ffffff;
+    --theme-header: #424754;
+    --theme-header-secondary: #64B1BF;
+    --theme-container: #d6e0e8;
+    --theme-atag: #424754;
+    --theme-fcolor: #424754;
+    --white: #ffffff;
+    --white-secondary: #F0F5F9;
+    
+}
+html body{
+    margin:0 0 0 0;
+    font-family:"Darker Grotesque";
+    font-size:14px;
+}
+
+.textbox{
+    border:1px solid var(--theme);
+    padding:20px;
+    border-radius: 5px;
+    width:100%;
+}
+.selectbox{
+    border:1px solid var(--theme);
+    padding:20px;
+    border-radius: 5px;
+    width:100%;
+}
+
+
+.btn{
+    border-radius:5px;
+    padding:5px;
+    padding-right:20px;
+    padding-left:20px;
+    font-size:16px;
+
+    text-decoration:none;
+}
+.btn-primary{
+    background-color:var(--theme);
+    color:#ffffff;
+    cursor: pointer;
+}
+.btn-primary:hover{
+    border:1px solid var(--white);
+}
+.btn-warning{
+    background-color:#FFC008;
+    color:#ffffff;
+    cursor: pointer;
+}
+.btn-warning:hover{
+    border:1px solid var(--white);
+}
+.btn-danger{
+    background-color:#DC3545;
+    color:#ffffff;
+    cursor: pointer;
+}
+.btn-danger:hover{
+    border:1px solid var(--white);
+}
+.btn-info{
+    background-color:var(--theme);
+    color:#ffffff;
+    cursor: pointer;
+}
+.btn-info:hover{
+    border:1px solid var(--white);
+}
+
+.btn-light{
+    background-color:var(--theme-container);
+    border:1px solid var(--theme);
+    cursor: pointer;
+}
+.btn-light:hover{
+    border:1px solid var(--white);
+    background-color:var(--theme);
+    color:var(--white)
+}
+
+.btn-secondary{
+    background-color:#8495a3;
+    color:#ffffff;
+    cursor: pointer;
+}
+.btn-secondary:hover{
+    border:1px solid var(--white);
+}
+
+.formControl{
+    width:95%;
+    padding-top:10px;
+    padding-bottom:10px;
+    padding-left:5px;
+}
+
+.inputError{
+    border:1px solid red !important;
+}
+.textError{
+    color:red;
+}

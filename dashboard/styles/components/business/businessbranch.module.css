@@ -1,0 +1,171 @@
+.mainContainer{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:row;
+    justify-content: center;
+    align-items: center;
+}
+.header{
+    background-color: var(--theme-header);
+    color:white;
+    width:100%;
+    border-top-left-radius:5px;
+    border-top-right-radius:5px;
+    padding-top:10px;
+    padding-bottom:10px;
+}
+.header .caption{
+    margin-left:10px;
+}
+.branchListContainer{
+    display:flex;
+    width:70%;
+    height:100%;
+
+    flex-wrap: nowrap;
+    overflow-x: auto;
+
+    align-items: center;
+
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;
+
+}
+.addBranchContainer{
+    width:30%;
+    height:100%;
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.addBranch{
+    width:200px;
+    height:200px;
+
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border:1px solid var(--theme-header);
+    border-radius:5px;
+    background-color:var(--theme-container);
+    
+
+    cursor:pointer;
+}
+
+.addBranch:hover{
+    background-color:var(--theme);
+    color:var(--white);
+    border:1px solid var(--white);
+}
+
+.branchContainer{
+    flex: 0 0 auto;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+
+    width:700px;
+    height:90%;
+    background-color:var(--theme-container);
+    margin-left:10px;
+    margin-right:10px;
+    border-radius: 5px;
+}
+
+/* --- --- --- */
+
+.flexContainerColCenterLeft{
+    display:flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+}
+.flexContainerColCenterCenter{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.flexContainerColCenterRight{
+    display:flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-end;
+
+}
+
+.marginLeft10px{
+    margin-top:10px;
+}
+
+.marginLeft20px{
+    margin-left:20px;
+}
+
+.leftRight{
+    display:flex;
+    flex-direction:row;
+}
+.upDown{
+    display:flex;
+    flex-direction:column;
+}
+.marginTop30px{
+    margin-top:30px;
+}
+.marginTop20px{
+    margin-top:20px;
+}
+.marginTop10px{
+    margin-top:10px;
+}
+
+.col100{
+    width:100%;
+}
+.col90{
+    width:90%;
+}
+.col80{
+    width:80%;
+}
+.col70{
+    width:70%;
+}
+.col60{
+    width:60%;
+}
+.col50{
+    width:50%;
+}
+.col40{
+    width:40%;
+}
+.col30{
+    width:30%;
+}
+.col20{
+    width:20%;
+}
+.col10{
+    width:10%;
+}
+
+.formControl{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 5px;
+    border: 1px solid var(--theme);
+    
+    border-radius: 5px;
+    width: 100%;
+}
