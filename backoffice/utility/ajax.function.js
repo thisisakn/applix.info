@@ -37,7 +37,7 @@ setData(data)
 */
 export const getData = async (_parameters, _serviceName) => {
 
-  const _url = publicRuntimeConfig.NEXT_PUBLIC_ApiDomain + _serviceName + "/list";
+  const _url = publicRuntimeConfig.NEXT_PUBLIC_ApiDomain + _serviceName;
   console.log('_url=>', _url)
   _parameters.row_count = 10;
 

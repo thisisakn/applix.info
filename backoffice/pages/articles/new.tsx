@@ -40,10 +40,38 @@ export default function Article({ query }) {
 
   const [showLoadingBox, setShowLoadingBox] = useState(false);
   const [title, setTitle] = useState('');
+  const [link, setLink] = useState('');
+  const [status, setStatus] = useState(1);
+  const [metaTag, setMetaTag] = useState('');
+  const [intro, setIntro] = useState('');
+  const [description, setDescription] = useState('');
   const [state, setState] = React.useState();
   const [category_image, setCategoryImage] = useState("")
   const [categoryImageFile, setCategoryImageFile] = useState(null);
   const [activeTag, setActiveTag] = useState('infoElements');
+
+  const [categoryList, setCategoryList] = useState([]);
+  const [selectedCategoryList, setSelectedCategoryList] = useState<string[]>([]);
+
+  useEffect(() => {
+    async function fetCategory() {
+      let _parameters = {
+        // page_at: __pageAt,
+        // orderBy: 1,
+        // orderType: 'desc',
+        // search: '',
+      }
+      const { data } = await getData(_parameters, 'v1/dashboard/category/list');
+      console.log('category', data)
+      setCategoryList(data)
+    }
+
+    fetCategory()
+  }, [])
+
+  function onStatusChange(value) {
+    setStatus(value);
+  }
 
   function handleChange(e: { target: { value: any; }; }) {
     setTitle(e.target.value || "");
@@ -73,12 +101,12 @@ export default function Article({ query }) {
             <label>* Link</label>
             <input
               type="text"
-              value={title}
+              value={link}
               placeholder="Link"
               className={'formControl textbox'}
               name="category_name"
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                setTitle(e.target.value)
+                setLink(e.target.value)
               }}
             />
           </div>
@@ -89,11 +117,11 @@ export default function Article({ query }) {
             <label>* Status</label>
             <div className={styles.leftRight}>
               <div>
-                <input type="radio" id="Draft" name="fav_language" value="HTML" />
+                <input type="radio" id="Draft" name="fav_language" value="1" onChange={() => setStatus(1)} />
                 <label htmlFor="html">Draft</label><br />
               </div>
               <div>
-                <input type="radio" id="Publish" name="fav_language" value="HTML" />
+                <input type="radio" id="Publish" name="fav_language" value="2" onChange={() => setStatus(2)} />
                 <label htmlFor="Publish">Publish</label><br />
               </div>
             </div>
@@ -125,12 +153,12 @@ export default function Article({ query }) {
         <label>* Meta Tag</label><br />
         <input
           type="text"
-          value={title}
+          value={metaTag}
           placeholder="Meta tag for SEO"
           className={'formControl textbox'}
-          name="category_name"
+          name="metatag"
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            setTitle(e.target.value)
+            setMetaTag(e.target.value)
           }}
         />
       </div>
@@ -141,12 +169,12 @@ export default function Article({ query }) {
         <label>* Intro</label><br />
         <textarea
           type="text"
-          value={title}
+          value={intro}
           placeholder="Introduction"
           className={'formControl textbox'}
-          name="category_name"
+          name="intro"
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            setTitle(e.target.value)
+            setIntro(e.target.value)
           }}
         />
       </div>
@@ -158,37 +186,53 @@ export default function Article({ query }) {
         <label>* Description</label><br />
         <textarea
           type="text"
-          value={title}
+          value={description}
           placeholder="Description"
           className={'formControl textbox'}
-          name="category_name"
+          name="description"
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            setTitle(e.target.value)
+            setDescription(e.target.value)
           }}
         />
       </div>
-    </div></>
-
-  const categoryElements = <>
-    <div className={`${styles.row} ${styles.leftRight} ${styles.marginTop20px}`}>
-      <div className={styles.col50}>
-        <input type="checkbox" id="checkboxProgramming" />
-        <label htmlFor='checkboxProgramming'>Programming</label>
-      </div>
-    </div>
-    <div className={`${styles.row} ${styles.leftRight} ${styles.marginTop20px}`}>
-      <div className={styles.col50}>
-        <input type="checkbox" id="checkboxAws" />
-        <label htmlFor='checkboxAws'>AWS</label>
-      </div>
-    </div>
-    <div className={`${styles.row} ${styles.leftRight} ${styles.marginTop20px}`}>
-      <div className={styles.col50}>
-        <input type="checkbox" id="checkboxDevops" />
-        <label htmlFor='checkboxDevops'>Devops</label>
-      </div>
     </div>
   </>
+
+  type ICategory = {
+    id: 1,
+    name: string,
+    image: string,
+    description: string,
+    meta: string,
+    parent_id: number,
+    created_at: string,
+    updated_at: string,
+    deleted_at: string
+  }
+
+  const categoryListElements = (categoryList || []).map((category: ICategory) => {
+    const id = 'checkbox' + category.name;
+    return <div className={`${styles.row} ${styles.leftRight} ${styles.marginTop20px}`}>
+      <div className={styles.col50}>
+        <input type="checkbox" id={id} value={category.id} onChange={(e) => {
+          console.log(e.target.checked)
+          console.log(e.target.value)
+          if (e.target.checked) {
+            setSelectedCategoryList([...selectedCategoryList, e.target.value])
+          }
+          else {
+            const index = selectedCategoryList.indexOf(e.target.value);
+            if (index > -1) { // only splice array when item is found
+              selectedCategoryList.splice(index, 1); // 2nd parameter means remove one item only
+            }
+            setSelectedCategoryList([...selectedCategoryList])
+          }
+        }} />
+        <label htmlFor={id}>{category.name}</label>
+      </div>
+    </div>
+  });
+
   const detailsElements = <>
   </>
   const previewElements = <>
@@ -196,7 +240,7 @@ export default function Article({ query }) {
   type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
   const Tags = {
     infoElements: infoElements,
-    categoryElements: categoryElements,
+    categoryElements: categoryListElements,
     detailsElements: detailsElements,
     previewElements: previewElements
   }
