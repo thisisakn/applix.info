@@ -1,0 +1,99 @@
+.mainContainer{
+    width:98%;
+    height:97%;
+    overflow-y:scroll;
+    color:var(--theme-fcolor);
+    border-radius:5px;
+
+    display:flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items:center;
+}
+
+.mainContainerHead{
+    width:100%;
+    height:10%;
+    background-color: var(--theme-container);
+
+    border-radius:5px;
+
+    display:flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items:center;
+}
+.mainContainerHeadLeft{
+    width:70%;
+    height:100%;
+
+    display:flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding-left:20px;  
+    align-items:center;
+}
+.mainContainerHeadRight{
+    width:30%;
+    height:100%;
+
+    display:flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items:center;
+    padding-right:20px; 
+}
+
+.mainContainerBody{
+    width:100%;
+    height:88%;
+    overflow-y:scroll;
+
+    background-color:  var(--theme-container);
+
+    border-radius:5px;
+
+    display:flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items:center;
+}
+
+.tblListing{
+    width:98%;
+    border-radius:5px;
+    margin-top:10px;
+}
+.tblListing th{
+    background-color: var(--theme);
+    color:var(--white);
+    font-weight: bold;
+    font-size:16px;
+    padding-top:10px;
+    padding-bottom:10px;
+
+}
+.tblListing tr td:first-child,
+.tblListing tr td:last-child {
+    text-align:center;
+}
+.tblListing td{
+    padding-top:10px;
+    padding-bottom:10px;
+
+    -moz-transition: padding-top  .3s ease-in, padding-bottom  .3s ease-in, font-size .3s ease-in;
+    -o-transition: padding-top  .3s ease-in, padding-bottom  .3s ease-in, font-size .3s ease-in;
+    -webkit-transition: padding-top  .3s ease-in, padding-bottom  .3s ease-in, font-size .3s ease-in;
+    transition: padding-top  .3s ease-in, padding-bottom  .3s ease-in, font-size .3s ease-in;
+}
+
+.tblListing tr:nth-child(even) {background: var(--white-secondary)}
+
+.tblListing tr:hover td{
+    cursor:pointer;
+    padding-top:11px;
+    padding-bottom:11px;
+    background-color:var(--white);
+    color:var(--theme);
+    font-size:16px;
+}
