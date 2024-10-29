@@ -21,7 +21,7 @@ export default function newArticleContainer({ ...props }) {
     detailsElements: <DetailContainer controller={controller} />,
     previewElements: <div></div>
   }
-  return (<MainLayout
+  return <MainLayout
     head={header}
     showLoadingBox={controller.showLoadingBox}
   >
@@ -89,10 +89,8 @@ export default function newArticleContainer({ ...props }) {
             document.location = `/articles/new`;
           }}
         />
-
-
       </footer>
 
     </main>
-  </MainLayout>);
+  </MainLayout>
 }

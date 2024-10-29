@@ -59,11 +59,11 @@ export default function IntroContainer({ ...props }) {
     <div className={styles.col50}>
       <div className={`${styles.row} ${styles.leftRight} ${styles.marginTop10px}`}>
         <div className={styles.col50}>
-          {/* <ImagePicker
-            setState={setState}
-            setCategoryImage={controller.categoryImage}
-            setImageFile={setCategoryImageFile}
-          /> */}
+          <ImagePicker
+          // setState={setState}
+          // setCategoryImage={controller.categoryImage}
+          // setImageFile={setCategoryImageFile}
+          />
         </div>
       </div>
     </div>

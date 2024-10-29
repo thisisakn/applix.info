@@ -3,9 +3,10 @@ import type { Request, Response, NextFunction } from 'express';
 import { isAuthorizeAccess } from '@/app/middlewares';
 
 import Routers from '@/core/route'
-import { REQUEST_METHODS } from '@/config';
+import { REQUEST_METHODS, HTTP_CONFIG } from '@/config';
 
 const { GET, POST, DELETE, PUT } = REQUEST_METHODS;
+const { UPLOAD_FILE_DIR } = HTTP_CONFIG;
 const routers = new Routers();
 
 import {
@@ -50,14 +51,40 @@ const getCategoryList = (req: Request, res: Response, next?: NextFunction) => {
   )
 }
 
+const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
+  const files = req.files;
+  type TFile = {
+    name?: string,
+    mimetype: string,
+    data: Buffer
+    mv: any
+  };
+  let tmpfile = files?.imgFile as any as TFile;
+  let extenstions = {
+    'image/png': '.png',
+    'image/jpg': '.jpg',
+    'image/jpeg': '.jpeg'
+  }
+
+  // let tmpExt = extenstions[tmpfile.mimetype] ? extenstions[tmpfile.mimetype] : '.png';
+  if (tmpfile) {
+    const fileName = UPLOAD_FILE_DIR + tmpfile.name;
+    tmpfile.mv(fileName);
+    res.status(200).json({
+      message: '',
+      fileName,
+      tmpfile
+    })
+  }
+
+}
+
+
 export default routers
-  .addPrefix('/api/v1/dashboard/article', (routers) => {
+  .addPrefix('/api/v1/dashboard', (routers) => {
     routers
-      .addRoute([POST], '/list', [getArticleList])
-    return routers;
-  })
-  .addPrefix('/api/v1/dashboard/category', (routers) => {
-    routers
-      .addRoute([POST], '/list', [getCategoryList])
+      .addRoute([POST], '/article/list', [getArticleList])
+      .addRoute([POST], '/category/list', [getCategoryList])
+      .addRoute([POST], '/image/upload', [uploadImage])
     return routers;
   })

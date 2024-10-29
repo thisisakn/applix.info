@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 
 import styles from '@/styles/components/imagepicker.module.css';
 
-
 export default function ImagePicker({ ...props }) {
 
   const textInput = useRef(null);
@@ -26,7 +25,7 @@ export default function ImagePicker({ ...props }) {
   const pickerOnChange = (e) => {
     e.preventDefault();
     readURL(inputFileRef.current, imageContainer.current);
-    props.onImageUpload(inputFileRef.current);
+    // props.onImageUpload(inputFileRef.current);
   }
   const btnClick = (e) => {
     e.preventDefault();
@@ -39,7 +38,7 @@ export default function ImagePicker({ ...props }) {
     let index = 0;
     if (input.files && input.files[0]) {
       let file = input.files[0];
-      props.setImageFile(file);
+      // props.setImageFile(file);
       ///console.log(file.name);
       if (file.type.match('image.*')) {
         var reader = new FileReader();
@@ -76,8 +75,8 @@ export default function ImagePicker({ ...props }) {
           image.src = e.target.result;
 
           divContainer.style.backgroundImage = "url('" + e.target.result + "')";
-          props.setState({ pickerImg: e.target.result });
-          props.setCategoryImage(e.target.result);
+          // props.setState({ pickerImg: e.target.result });
+          // props.setCategoryImage(e.target.result);
 
         }
 

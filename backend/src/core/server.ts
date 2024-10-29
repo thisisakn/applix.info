@@ -6,7 +6,7 @@ import http from 'http';
 import cors from 'cors';
 import dotenv from 'dotenv';
 dotenv.config();
-
+import fileUpload from 'express-fileupload'
 import type { IRouter } from '@/core/route';
 
 import { HTTP_CONFIG } from '@/config';
@@ -73,6 +73,7 @@ export class Server {
 
   configureSetting() {
     this.httpSvr.use(bodyparser.json());
+    this.httpSvr.use(fileUpload());
     this.httpSvr.use(bodyparser.urlencoded({ extended: true })); // to support URL-encoded bodies
     this.httpSvr.use(cors());
     this.httpSvr.use(express.json({ limit: '1000MB' }));
