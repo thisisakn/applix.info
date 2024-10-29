@@ -26,6 +26,7 @@ const getArticleList = (req: Request, res: Response, next?: NextFunction) => {
   res.status(200).json({
     message: '',
     paginate: {
+      page_at: 1,
       total_page: 10,
     },
     data: articleList

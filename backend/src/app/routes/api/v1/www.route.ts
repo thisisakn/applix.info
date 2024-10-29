@@ -43,6 +43,7 @@ const getArticleListByCategory = (req: Request, res: Response, next?: NextFuncti
     message: '',
     paginate: {
       total_page: 10,
+      page_at: 1
     },
     data: {
       categoryDetail,
