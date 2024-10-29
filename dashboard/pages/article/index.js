@@ -26,7 +26,7 @@ export async function getServerSideProps(context) {
 
 export default function Article({ query }) {
   const _activeLink = "article";
-  const _serviceName = "v1/dashboard/article";
+  const _serviceName = "api/v1/dashboard/article";
 
   const _header = {
     "title": "Article List",

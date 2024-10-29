@@ -111,8 +111,8 @@
       background-color: var(--theme-background);
 
       color:var(--theme);
-      overflow-y:scroll;
-      overflow-x:hidden;
+      overflow-y:hidden;
+      overflow-x:scroll;
 
       display:flex;
       flex-direction:row;

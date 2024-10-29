@@ -228,13 +228,15 @@ a {
   font-family: monospace;
   color: #3f5c87;
   background-color: #f1f1f1;
-  padding: 2px;
+  padding: 10px;
+  line-height: 1.6;
 
   border-radius: 5px;
   
   padding-top:10px;
   padding-bottom: 10px;;
 }
+
 .marginBottom3px{
   margin-bottom:3px;
 }

@@ -241,9 +241,10 @@
   justify-content: flex-start;
   align-items:center;
   font-size:16px;
+
 }
 .divLine{
-  width:100%;
+  width:98%;
   height:5px;
 }
 .divHeader{
@@ -256,7 +257,7 @@
   flex-direction: row;
   justify-content: flex-start;
   align-items:center; 
-  padding-left:20px;
+  /* padding-left:20px; */
 }
 .divTab{
   padding:5px;
@@ -271,7 +272,7 @@
 
 
 .divBody{
-  width:99%;
+  width:100%;
   height:5px;
 
   background-color: var(--theme-container);
@@ -279,11 +280,12 @@
   height:calc(100% - 20% - 10px);
 
   overflow-y: auto;
-  padding-left:20px;
+  overflow-x: hidden;
+  /* padding-left:20px; */
 }
 
 .divFooter{
-  width:100%;
+  width: 100%;
   height:10%;
   background-color: var(--theme-container);
   border-radius: 5px;
@@ -292,8 +294,64 @@
   flex-direction: row;
   justify-content: flex-end;
   align-items:center; 
-  padding-right:10px;
   gap: 10px;
 }
 
+
+.detailMainContainer{
+  width:100%;
+  height:100%;
+  /* background-color:var(--theme-background); */
+
+  padding:0px;
+}
+
+
+
+.detailContainer{
+  width:90%;
+  /* background-color:silver; */
+  display:flex;
+  flex-direction:column;
+  justify-content: center;
+  align-items: center;
+  gap:20px;
+  padding:10px 10px 10px 10px;
+
+  border-radius: 5px;
+  border:1px solid white;
+}
+
+.articleDetailMainContainer{
+  width:100%;
+  height:100%;
+  display:column;
+  flex-direction: row;
+}
+  .articleDetailListContainer{
+    width:100%;
+    height:calc(90% - 20px);
+    /* background-color:red; */
+
+    display:flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap:20px;
+
+    padding-top:20px;
+    overflow-y: scroll;
+  }
+  .articleDetailListFooter{
+    width: 100%;
+    height:10%;
+    background-color: var(--theme-container);
+    border-radius: 5px;
+
+    display:flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items:center; 
+    gap: 10px;
+  }
 
