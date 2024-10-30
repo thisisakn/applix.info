@@ -52,6 +52,18 @@ const getCategoryList = (req: Request, res: Response, next?: NextFunction) => {
 }
 
 const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
+
+  //ALLOW ALL ORIGIN
+  // res.setHeader('Access-Control-Allow-Origin', '*');
+
+  //ALLOW SPECIFIC ORIGIN
+  //http://localhost:4001/api/v1/dashboard/image/upload
+  //http://localhost:4001/api/v1/dashboard/image/upload
+  // http://localhost:4003/
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
+
+  res.header('Access-Control-Allow-Origin', 'http://localhost:4003');
+  console.log('req.', req.body)
   const files = req.files;
   type TFile = {
     name?: string,
@@ -60,11 +72,11 @@ const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
     mv: any
   };
   let tmpfile = files?.imgFile as any as TFile;
-  let extenstions = {
-    'image/png': '.png',
-    'image/jpg': '.jpg',
-    'image/jpeg': '.jpeg'
-  }
+  // let extenstions = {
+  //   'image/png': '.png',
+  //   'image/jpg': '.jpg',
+  //   'image/jpeg': '.jpeg'
+  // }
 
   // let tmpExt = extenstions[tmpfile.mimetype] ? extenstions[tmpfile.mimetype] : '.png';
   if (tmpfile) {
@@ -72,8 +84,8 @@ const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
     tmpfile.mv(fileName);
     res.status(200).json({
       message: '',
-      fileName,
-      tmpfile
+      fileName: tmpfile.name,
+      // tmpfile
     })
   }
 

@@ -37,25 +37,28 @@ export default function ImagePicker({ ...props }) {
   }
 
   const readURL = (input, divContainer) => {
-    let uploadFilebase64 = "";
-    let uploadFilebase64Name = "";
-    let index = 0;
+    // let uploadFilebase64 = "";
+    // let uploadFilebase64Name = "";
+    // let index = 0;
     if (input.files && input.files[0]) {
-      let file = input.files[0];
+      const file = input.files[0];
+      // console.log(file);
       // props.setImageFile(file);
       ///console.log(file.name);
       if (file.type.match('image.*')) {
-        var reader = new FileReader();
-        uploadFilebase64Name = file.name;
+        const reader = new FileReader();
+        // uploadFilebase64Name = file.name;
         reader.onload = function (e) {
-          //console.log(e.target.result);
-          var image = new Image();
-          image.onload = function (imageEvent) {
+          // parent component will handle setfileinfo
+
+
+          const image = new Image();
+          image.onload = function () {
             // Resize the image
-            var canvas = document.createElement('canvas'),
-              max_size = 540,// TODO : pull max size from a site config
-              width = image.width,
-              height = image.height;
+            const canvas = document.createElement('canvas');
+            const max_size = 540; // TODO : pull max size from a site config
+            let width = image.width
+            let height = image.height;
             if (width > height) {
               if (width > max_size) {
                 height *= max_size / width;
@@ -70,10 +73,10 @@ export default function ImagePicker({ ...props }) {
             canvas.width = width;
             canvas.height = height;
             canvas.getContext('2d').drawImage(image, 0, 0, width, height);
-            var dataUrl = canvas.toDataURL('image/jpeg');
+            // const dataUrl = canvas.toDataURL('image/jpeg');
 
 
-            uploadFilebase64 = dataUrl;
+            // uploadFilebase64 = dataUrl;
 
           }
           image.src = e.target.result;
@@ -81,6 +84,8 @@ export default function ImagePicker({ ...props }) {
           divContainer.style.backgroundImage = "url('" + e.target.result + "')";
           // props.setState({ pickerImg: e.target.result });
           // props.setCategoryImage(e.target.result);
+          // props.setFileInfo({ name: file.name, content: e.target.result })
+          props.callBack({ name: file.name, content: e.target.result });
 
         }
 

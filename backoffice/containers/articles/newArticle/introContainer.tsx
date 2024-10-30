@@ -1,9 +1,19 @@
+import React, { useEffect, useState } from "react";
+
 import ImagePicker from '@/components/images/imagepicker.component';
 
 import styles from './introContainer.module.css';
 
 export default function IntroContainer({ ...props }) {
   const { controller } = props;
+  type TFileInfo = {
+    name: string,
+    content: string
+  }
+  const uploadImage = (fileInfo: TFileInfo) => {
+    console.log('this is callback')
+    console.log('image info', fileInfo)
+  }
   return (<>
     <div className={styles.mainContainer}>
       <div className={styles.mainUp}>
@@ -68,9 +78,9 @@ export default function IntroContainer({ ...props }) {
         </div>
         <div className={styles.imageContainer}>
           <ImagePicker
-            // setState={setState}
             // setCategoryImage={controller.categoryImage}
-            // setImageFile={setCategoryImageFile}
+            // setFileInfo={setFileInfo}
+            callBack={controller.uploadImage}
             imgWidth="80%"
             imgHeight="80%"
           />

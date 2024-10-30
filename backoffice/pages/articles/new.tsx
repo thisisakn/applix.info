@@ -1,11 +1,10 @@
-import Image from 'next/image'
 import React, { useEffect, useState } from "react";
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
 import NewArticleContainer from '@/containers/articles/newArticle/newArticle.container';
 import { RestApi } from '@/utility/restApi';
-
+import { b64toBlob } from '@/utility/ajax.function'
 interface IProps {
   query: any
 }
@@ -24,9 +23,6 @@ interface INewArticle {
 }
 
 export default function NewArticle({ serverSideCategoryList }: INewArticle) {
-  const _activeLink = "article";
-  const _serviceName = "v1/dashboard/article";
-
   const header = {
     title: "Report List",
     description: "this is description",
@@ -65,9 +61,14 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
   const [_selectedCategoryList, setSelectedCategoryList] = useState<string[]>([]);
   const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>([]);
 
+  type TFileInfo = {
+    name: string,
+    content: string
+  }
+
   const controller = {
     get showLoadingBox() { return _showLoadingBox },
-    setShowLoadingBox(value) { setShowLoadingBox(value) },
+    setShowLoadingBox(value: boolean) { setShowLoadingBox(value) },
 
     get title() { return _title },
     setTitle(value: string) { setTitle(value) },
@@ -79,28 +80,28 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
     setStatus(value) { setStatus(value) },
 
     get metaTag() { return _metaTag },
-    setMetaTag(value) { setMetaTag(value) },
+    setMetaTag(value: string) { setMetaTag(value) },
 
     get intro() { return _intro },
-    setIntro(value) { setIntro(value) },
+    setIntro(value: string) { setIntro(value) },
 
     get description() { return _description },
-    setDescription(value) { setDescription(value) },
+    setDescription(value: string) { setDescription(value) },
 
     get categoryImage() { return _categoryImage },
-    setCategoryImage(value) { setCategoryImage(value) },
+    setCategoryImage(value: string) { setCategoryImage(value) },
 
     get categoryImageFile() { return _categoryImageFile },
-    setCategoryImageFile(value) { setCategoryImageFile(value) },
+    setCategoryImageFile(value: string) { setCategoryImageFile(value) },
 
     get activeTag() { return _activeTag },
-    setActiveTag(value) { setActiveTag(value) },
+    setActiveTag(value: TType) { setActiveTag(value) },
 
     get categoryList() { return _categoryList },
     setCategoryList(value) { setCategoryList(value) },
 
     get selectedCategoryList() { return _selectedCategoryList },
-    setSelectedCategoryList(value) { setSelectedCategoryList(value) },
+    setSelectedCategoryList(value: string[]) { setSelectedCategoryList(value) },
 
     get articleDetails() { return _articleDetails },
     setArticleDetails(value: TArticleDetail[]) {
@@ -117,6 +118,29 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
         after_description: 'string',
       }]
       setArticleDetails(details)
+    },
+
+    uploadImage(fileInfo: TFileInfo) {
+      console.log('this is callback')
+      console.log('image info', fileInfo)
+
+      const block = fileInfo.content.split(";");
+      // Get the content type of the image
+      const contentType = block[0].split(":")[1];// In this case "image/gif"
+      // get the real base64 content of the file
+      const realData = block[1].split(",")[1];// In this case "R0lGODlhPQBEAPeoAJosM...."
+      console.log('realData, contentType', realData, contentType)
+      const blob = b64toBlob(realData, contentType);
+      const payLoad = new FormData();
+      payLoad.append('imgFile', blob, fileInfo.name);
+      // RestApi.post('api/v1/dashboard/image/upload', payLoad)
+      console.log('blob', blob)
+      // const payLoad = {
+      //   name: fileInfo.name,
+      //   blob
+
+      // }
+      RestApi.upload('api/v1/dashboard/image/upload', payLoad)
     },
 
 
