@@ -36,15 +36,19 @@ html body{
 
 .textbox{
   border:1px solid var(--theme);
-  padding:20px;
+  /* padding:20px; */
   border-radius: 5px;
-  width:100%;
+  width:99%;
+  padding-top:10px;
+  padding-bottom:10px;
 }
 .selectbox{
   border:1px solid var(--theme);
-  padding:20px;
+  /* padding:20px; */
   border-radius: 5px;
-  width:100%;
+  width:99%;
+  padding-top:10px;
+  padding-bottom:10px;
 }
 
 
@@ -111,10 +115,10 @@ html body{
 }
 
 .formControl{
-  width:90%;
-  padding-top:10px;
+  width:100%;
+  /* padding-top:10px;
   padding-bottom:10px;
-  padding-left:5px;
+  padding-left:5px; */
 }
 
 .inputError{

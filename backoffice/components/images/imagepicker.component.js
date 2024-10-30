@@ -6,7 +6,11 @@ export default function ImagePicker({ ...props }) {
 
   const textInput = useRef(null);
 
-  let dimension = props.dimension || 200;
+  // let dimension = props.dimension || 200;
+  // const { imgWidth, imgHeight } = props;
+  const imgWidth = props.imgWidth || '400px';
+  const imgHeight = props.imgHeight || '200px';
+
 
   const inputFileRef = useRef(null);
   const imageContainer = useRef(null);
@@ -99,7 +103,7 @@ export default function ImagePicker({ ...props }) {
 
       <div
         className={`${styles.container}`}
-        style={{ width: dimension, height: dimension }}
+        style={{ width: imgWidth, height: imgHeight }}
         onClick={btnClick}
         ref={imageContainer}
       >
