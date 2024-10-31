@@ -60,14 +60,15 @@ export class MongodbModel<T> {
     }
   }
 
-  async update(data: TSchema<T>, _id: TId) {
+  async update(data: TSchema<T>, _id: ObjectId) {
     console.log('updating')
     const doc: Collection = await getCollection(this.constructor.name)
-    const query = { _id: ObjectId(_id) };
+    // const query = { _id: ObjectId(_id) };
     const options = { upsert: false };
     // const record = await doc.updateOne(query, { $set: data as TSchema<T> }, options);
-    console.log('update data', data, 'query', query)
-    const record = await doc.updateOne(query, { $set: data }, options);
+    // console.log('update data', data, 'query', query)
+    console.log('data', _id, data)
+    const record = await doc.updateOne({ "_id": new ObjectId(_id) }, { $set: data }, options);
     // const record = await doc.updateOne(query, data as TSchema<T>, options);
     return { ...record, _id };
   }
