@@ -9,7 +9,6 @@ interface IProps {
   query: any
 }
 
-
 export async function getServerSideProps(context: IProps) {
   // const query = context.query;
   const parameters = {};
@@ -22,9 +21,10 @@ export async function getServerSideProps(context: IProps) {
 interface INewArticle {
   serverSideCategoryList: unknown
 }
-
+type TArticle = {
+  _id: string,
+}
 export default function NewArticle({ serverSideCategoryList }: INewArticle) {
-  console.log('serverSideCategoryList', serverSideCategoryList)
   const header = {
     title: "Report List",
     description: "this is description",
@@ -48,17 +48,17 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
 
   };
   const [_showLoadingBox, setShowLoadingBox] = useState(false);
+  const [_id, setId] = useState('');
   const [_title, setTitle] = useState('');
+  const [_articleImage, setArticleImage] = useState('');
   const [_link, setLink] = useState('');
   const [_status, setStatus] = useState(1);
   const [_metaTag, setMetaTag] = useState('');
   const [_intro, setIntro] = useState('');
   const [_description, setDescription] = useState('');
-  // const [_state, setState] = React.useState();
   const [_categoryImage, setCategoryImage] = useState("")
   const [_categoryImageFile, setCategoryImageFile] = useState(null);
   const [_activeTag, setActiveTag] = useState<TType>('infoElements');
-
   const [_categoryList, setCategoryList] = useState(serverSideCategoryList);
   const [_selectedCategoryList, setSelectedCategoryList] = useState<string[]>([]);
   const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>([
@@ -81,8 +81,13 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
     get showLoadingBox() { return _showLoadingBox },
     setShowLoadingBox(value: boolean) { setShowLoadingBox(value) },
 
+    get id() { return _id },
+    setId(value: string) { setId(value) },
     get title() { return _title },
     setTitle(value: string) { setTitle(value) },
+
+    get articleImage() { return _articleImage },
+    setArticleImage(value: string) { setArticleImage(value) },
 
     get link() { return _link },
     setLink(value: string) { setLink(value) },
@@ -137,26 +142,11 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
     },
     updateArticleDetail(index: number, key: string, value: string | number) {
       const details = [..._articleDetails];
-      // const detail = details[index];
-      // // if (['article_id', 'id', 'asc_index'].includes(key)) {
-      // detail[key] = value;
-      // details[index] = detail;
-      // if (key == 'title') {
-      //   console.log('inedx', index)
-      //   details[index]['title'] = value as string;
-
-      // }
       details[index][key] = value;
-      // console.log(details)
       setArticleDetails(details);
-      // }
-      // else {
-      //   detail[key] = value as unknown as string;
-      // }
     },
 
-    uploadImage(fileInfo: TFileInfo) {
-
+    async uploadImage(fileInfo: TFileInfo) {
       const block = fileInfo.content.split(";");
       // Get the content type of the image
       const contentType = block[0].split(":")[1];// In this case "image/gif"
@@ -165,17 +155,27 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       const blob = b64toBlob(realData, contentType);
       const payLoad = new FormData();
       payLoad.append('imgFile', blob, fileInfo.name);
-      // RestApi.post('api/v1/dashboard/image/upload', payLoad)
-      // const payLoad = {
-      //   name: fileInfo.name,
-      //   blob
-
-      // }
-      RestApi.upload('api/v1/dashboard/image/upload', payLoad)
+      type TResult = {
+        message: string,
+        fileName: string,
+      }
+      const result: TResult = await RestApi.upload('api/v1/dashboard/image/upload', payLoad) as TResult;
+      setArticleImage(result.fileName)
     },
-
-
-
+    async submitArticle() {
+      const payLoad = {
+        _id: _id,
+        title: _title,
+        link: _link,
+        status: _status,
+        metaTag: _metaTag,
+        intro: _intro,
+        description: _description,
+        image: _articleImage
+      }
+      const result: TArticle = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TArticle
+      setId(result._id);
+    }
   }
   return (
     <NewArticleContainer

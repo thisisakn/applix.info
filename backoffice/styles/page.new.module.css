@@ -255,18 +255,42 @@
 
   display:flex;
   flex-direction: row;
+  justify-content: space-between;
+  align-items:center;   
+}
+.divTagHeader{
+  background-color: var(--theme-container);
+  border-radius: 5px;
+
+  display:flex;
+  flex-direction: row;
   justify-content: flex-start;
   align-items:center; 
   /* padding-left:20px; */
+  background-color: var(--theme);
+  margin-left:20px;
+  margin-right:20px;
+}
+.divHeaderChild{
+  background-color: var(--theme-container);
+  border-radius: 5px;
+
+  display:flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items:center; 
+  margin-left:20px;
+  margin-right:20px;
 }
 .divTab{
   padding:5px;
   padding-left:20px;
   padding-right:20px;
   cursor: pointer;
+  color: var(--theme-background)
 }
 .divTabActive{
-  border-bottom:2px solid var(--theme);
+  border-bottom:2px solid var(--theme-fcolor);
   
 }
 

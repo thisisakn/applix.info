@@ -52,14 +52,6 @@ const getCategoryList = (req: Request, res: Response, next?: NextFunction) => {
 }
 
 const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
-
-  //ALLOW ALL ORIGIN
-  // res.setHeader('Access-Control-Allow-Origin', '*');
-
-  //ALLOW SPECIFIC ORIGIN
-  //http://localhost:4001/api/v1/dashboard/image/upload
-  //http://localhost:4001/api/v1/dashboard/image/upload
-  // http://localhost:4003/
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
 
   res.header('Access-Control-Allow-Origin', 'http://localhost:4003');
@@ -71,7 +63,7 @@ const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
     data: Buffer
     mv: any
   };
-  let tmpfile = files?.imgFile as any as TFile;
+  const tmpfile = files?.imgFile as any as TFile;
   // let extenstions = {
   //   'image/png': '.png',
   //   'image/jpg': '.jpg',
@@ -91,12 +83,19 @@ const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
 
 }
 
+import ArticleDashboardController from '@/app/controllers/api/v1/dashboard/articleDashboardController'
 
 export default routers
   .addPrefix('/api/v1/dashboard', (routers) => {
     routers
-      .addRoute([POST], '/article/list', [getArticleList])
+      // .addRoute([POST], '/article/list', [getArticleList])
       .addRoute([POST], '/category/list', [getCategoryList])
       .addRoute([POST], '/image/upload', [uploadImage])
+      .addPrefix('/article', (routers) => {
+        routers
+          .addRoute([POST], '/list', [getArticleList])
+          .addRoute([POST], '/save', [ArticleDashboardController.saveArticle])
+        return routers;
+      })
     return routers;
   })

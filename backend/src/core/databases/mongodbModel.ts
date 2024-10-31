@@ -4,7 +4,7 @@ import { MONGO_CONFIG } from '@/config';
 const { SVR_URL, DB_NAME } = MONGO_CONFIG;
 
 type TSchema<T> = { [K in keyof T]: T[K] };
-
+type TId = { _id: string }
 const DB = (async function connectDb() {
   console.log('connecting to ', SVR_URL)
 
@@ -47,6 +47,7 @@ export class MongodbModel<T> {
   }
 
   async save(data: TSchema<T> | undefined = undefined) {
+    console.log('inserting')
     const doc: Collection = await getCollection(this.constructor.name)
     if (data === undefined) {
       const record = await doc.insertOne(this['$record'] as TSchema<T>);
@@ -54,7 +55,17 @@ export class MongodbModel<T> {
     }
     else {
       const record = await doc.insertOne(data as TSchema<T>);
+      console.log(data, record)
       return { ...data, _id: record.insertedId };
     }
+  }
+
+  async update(data: TSchema<T>, _id: TId) {
+    console.log('updating')
+    const doc: Collection = await getCollection(this.constructor.name)
+    const query = { _id: _id };
+    const options = { upsert: false };
+    const record = await doc.updateOne(query, { $set: data as TSchema<T> }, options);
+    return { ...record, _id };
   }
 }

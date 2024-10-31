@@ -82,9 +82,13 @@ export class Server {
     this.httpSvr.use(errorHandler);
   }
 
-  init() {
-    this.configureSetting();
+  async setupDb() {
 
+  }
+
+  async init() {
+    this.configureSetting();
+    await this.setupDb();
     http.createServer(this.httpSvr).listen(this.PORT, () => {
       console.log(`Server is running on PORT : ${this.PORT}`);
     })

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+
 import MainLayout from '@/layouts/mainLayout';
 
 import IntroContainer from './introContainer';
@@ -17,19 +17,6 @@ export default function NewArticleContainer({ ...props }) {
 
   type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
 
-
-  // const ActiveContainer = useMemo(() => {
-  //   const Tags = {
-  //     infoElements: <IntroContainer controller={controller} />,
-  //     categoryElements: <CategoryListContainer controller={controller} />,
-  //     detailsElements: <DetailContainer controller={controller} />,
-  //     previewElements: <div></div>
-  //   }
-  //   return Tags[activeTag as TType]
-  // }, [
-  //   controller,
-  //   activeTag
-  // ]);
   const Tags = {
     infoElements: <IntroContainer controller={controller} />,
     categoryElements: <CategoryListContainer controller={controller} />,
@@ -37,65 +24,97 @@ export default function NewArticleContainer({ ...props }) {
     previewElements: <div></div>
   }
   const ActiveContainer = Tags[activeTag as TType]
+
+  const nextButton = controller.activeTag !== 'previewElements' ?
+    <Btn
+      caption="Next"
+      btnType="btn-primary"
+      icon="step-forward"
+      clickEvent={async () => {
+        //'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements'
+        if (controller.activeTag === 'infoElements') {
+          const result = await controller.submitArticle();
+          console.log('result', result)
+          controller.setActiveTag('categoryElements')
+
+        }
+        else if (controller.activeTag === 'categoryElements') {
+          controller.setActiveTag('detailsElements')
+        }
+        else if (controller.activeTag === 'detailsElements') {
+          controller.setActiveTag('previewElements')
+        }
+
+      }}
+    />
+    : <></>
+
+  const previousButton = controller.activeTag !== 'infoElements' ?
+    <Btn
+      caption="Previous"
+      btnType="btn-primary"
+      icon="step-backward"
+      clickEvent={() => {
+        //'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements'
+        if (controller.activeTag === 'categoryElements') {
+          controller.setActiveTag('infoElements')
+        }
+        else if (controller.activeTag === 'detailsElements') {
+          controller.setActiveTag('categoryElements')
+        }
+        else if (controller.activeTag === 'previewElements') {
+          controller.setActiveTag('detailsElements')
+        }
+
+      }}
+    />
+    : <></>
+
   return <MainLayout
     head={header}
     showLoadingBox={controller.showLoadingBox}
   >
     <main className={styles.mainContainer}>
       <header className={styles.divHeader}>
-        <div className={controller.activeTag === 'infoElements' ? activeTagCssName : inactiveTagCssName}
-          onClick={() => { controller.setActiveTag('infoElements') }}
-        >Info</div>
-        <div className={activeTag === 'categoryElements' ? activeTagCssName : inactiveTagCssName}
-          onClick={() => { controller.setActiveTag('categoryElements') }}
-        >Categories</div>
-        <div className={controller.activeTag === 'detailsElements' ? activeTagCssName : inactiveTagCssName}
-          onClick={() => { controller.setActiveTag('detailsElements') }}
-        >Details</div>
-        <div className={activeTag === 'previewElements' ? activeTagCssName : inactiveTagCssName}
-          onClick={() => { controller.setActiveTag('previewElements') }}
-        >Preview</div>
+        <div className={styles.divTagHeader}>
+          <div className={controller.activeTag === 'infoElements' ? activeTagCssName : inactiveTagCssName}
+            onClick={() => { controller.setActiveTag('infoElements') }}
+          >Info</div>
+          <div className={activeTag === 'categoryElements' ? activeTagCssName : inactiveTagCssName}
+            onClick={() => { controller.setActiveTag('categoryElements') }}
+          >Categories</div>
+          <div className={controller.activeTag === 'detailsElements' ? activeTagCssName : inactiveTagCssName}
+            onClick={() => { controller.setActiveTag('detailsElements') }}
+          >Details</div>
+          <div className={activeTag === 'previewElements' ? activeTagCssName : inactiveTagCssName}
+            onClick={() => { controller.setActiveTag('previewElements') }}
+          >Preview</div>
+        </div>
+        <div className={styles.divHeaderChild}>
+          <Btn
+            caption="Back"
+            btnType="btn-secondary"
+            icon="step-backward"
+            clickEvent={() => {
+              document.location = `/articles`;
+            }}
+          />
+        </div>
       </header>
 
       <line className={styles.divLine} />
 
       <div className={styles.divBody}>
-
         {ActiveContainer}
-
-
       </div>
 
       <line className={styles.divLine} />
 
       <footer className={styles.divFooter}>
 
-        <Btn
-          caption="Back"
-          btnType="btn-secondary"
-          icon="step-forward"
-          clickEvent={() => {
-            document.location = `/articles`;
-          }}
-        />
+        {previousButton}
 
-        <Btn
-          caption="Previous"
-          btnType="btn-primary"
-          icon="step-backward"
-          clickEvent={() => {
-            document.location = `/articles/new`;
-          }}
-        />
-
-        <Btn
-          caption="Next"
-          btnType="btn-secondary"
-          icon="step-forward"
-          clickEvent={() => {
-            document.location = `/articles/new`;
-          }}
-        />
+        {nextButton}
 
         <Btn
           caption="Save"

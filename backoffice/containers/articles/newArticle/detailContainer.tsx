@@ -1,4 +1,4 @@
-// import { useRef, useEffect } from 'react'
+import { useRef, useEffect } from 'react'
 import styles from './detailContainer.module.css';
 
 import Btn from '@/components/buttons/btn.component';
@@ -135,16 +135,24 @@ type TArticleDetail = {
 };
 
 export default function DetailContainer({ ...props }) {
+  const listRef = useRef(null);
   const { controller } = props;
   const { articleDetails } = controller;
   console.log('articleDetails', articleDetails)
 
-  const articleDetailElement = articleDetails.map((articleDetail: TArticleDetail, index: number) => {
-    return <SubElements key={'subElm' + index} controller={controller} articleDetail={articleDetail} index={index} ></SubElements>
-  })
+  const articleDetailElement =
+    articleDetails.map((articleDetail: TArticleDetail, index: number) =>
+      <SubElements key={'subElm' + index} controller={controller} articleDetail={articleDetail} index={index} ></SubElements>
+    )
+
+  useEffect(() => {
+    //3️⃣ bring the last item into view        
+    listRef.current.scrollTop = listRef.current.scrollHeight;
+  }, [articleDetailElement]);
+
   return <>
     <div className={styles.articleDetailMainContainer}>
-      <div key={'articleDetailListContainer'} className={styles.articleDetailListContainer}>
+      <div key={'articleDetailListContainer'} className={styles.articleDetailListContainer} ref={listRef}>
         {articleDetailElement}
 
       </div>
