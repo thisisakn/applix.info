@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import MainLayout from '@/layouts/mainLayout';
 
 import IntroContainer from './introContainer';
@@ -7,7 +8,7 @@ import DetailContainer from './detailContainer';
 import Btn from '@/components/buttons/btn.component';
 import styles from '@/styles/page.new.module.css';
 
-export default function newArticleContainer({ ...props }) {
+export default function NewArticleContainer({ ...props }) {
   const { controller, header } = props;
   const { activeTag } = controller;
 
@@ -15,12 +16,27 @@ export default function newArticleContainer({ ...props }) {
   const inactiveTagCssName = [styles.divTab].join(' ');
 
   type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
+
+
+  // const ActiveContainer = useMemo(() => {
+  //   const Tags = {
+  //     infoElements: <IntroContainer controller={controller} />,
+  //     categoryElements: <CategoryListContainer controller={controller} />,
+  //     detailsElements: <DetailContainer controller={controller} />,
+  //     previewElements: <div></div>
+  //   }
+  //   return Tags[activeTag as TType]
+  // }, [
+  //   controller,
+  //   activeTag
+  // ]);
   const Tags = {
     infoElements: <IntroContainer controller={controller} />,
     categoryElements: <CategoryListContainer controller={controller} />,
     detailsElements: <DetailContainer controller={controller} />,
     previewElements: <div></div>
   }
+  const ActiveContainer = Tags[activeTag as TType]
   return <MainLayout
     head={header}
     showLoadingBox={controller.showLoadingBox}
@@ -45,7 +61,7 @@ export default function newArticleContainer({ ...props }) {
 
       <div className={styles.divBody}>
 
-        {Tags[activeTag as TType]}
+        {ActiveContainer}
 
 
       </div>

@@ -1,91 +1,111 @@
 // import { useRef, useEffect } from 'react'
-import styles from '@/styles/page.new.module.css';
+import styles from './detailContainer.module.css';
 
 import Btn from '@/components/buttons/btn.component';
+import ImagePicker from '@/components/images/imagepicker.component';
 
 function SubElements({ ...props }) {
-  const { controller, articleDetail } = props;
+  const { controller, articleDetail, index } = props;
+  console.log('articleDetail', articleDetail)
+  let elementValue = <>
+    <label>Value</label><br />
+    <input
+      type="text"
+      value={controller.link}
+      placeholder="Value"
+      className={'formControl textbox'}
+      name="category_name"
+      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+        controller.setLink(e.target.value)
+      }}
+    /></>
+  if (articleDetail.type === 'image') {
+    elementValue = <ImagePicker
+      callBack={controller.uploadImage}
+      imgWidth="500px"
+      imgHeight="300px"
+    />
+  }
 
-  return <div className={styles.detailContainer}>
+  return <div key={'subdetail' + index} className={styles.detailContainer}>
     <div className={styles.detailContainerLeft}>
-      <div className={styles.col100}>
-        <label>Type</label><br />
-        <select className='formControl textbox' onChange={(e) => {
-          alert(e.target.value)
-        }}>
-          <option value="image">Image</option>
-          <option value="code">code</option>
-          <option value="single code">single code</option>
-          <option value="text">text</option>
-        </select>
-      </div>
-      <div className={styles.col100}>
-        <label>Title</label><br />
-        <input
-          type="text"
-          value={articleDetail.title}
-          placeholder="Title"
-          className={'formControl textbox'}
-          name="category_name"
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            controller.setLink(e.target.value)
-          }}
-        />
-      </div>
-      <div className={styles.col100}>
-        <label>Index</label><br />
-        <input
-          type="text"
-          value={controller.link}
-          placeholder="Title"
-          className={'formControl textbox'}
-          name="category_name"
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            controller.setLink(e.target.value)
-          }}
-        />
-      </div>
-
-      <div className={styles.col100}>
-        <label>Before Description</label><br />
-        <textarea
-          type="text"
-          value={controller.link}
-          placeholder="Before Description"
-          className={'formControl textbox'}
-          name="category_name"
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            controller.setLink(e.target.value)
-          }}
-        />
+      <div className={styles.row}>
+        <div className={styles.divInput}>
+          <label>Type</label><br />
+          <select className='formControl textbox' value={articleDetail.type} onChange={(e) => {
+            controller.updateArticleDetail(index, 'type', e.target.value);
+          }}>
+            <option value="image" >Image</option>
+            <option value="code">code</option>
+            <option value="single code">single code</option>
+            <option value="text">text</option>
+          </select>
+        </div>
+        <div className={styles.divInput}>
+          <label>Title</label><br />
+          <input
+            type="text"
+            value={articleDetail.title}
+            placeholder="Title"
+            className={'formControl textbox'}
+            name="category_name"
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              // controller.setLink(e.target.value)
+              controller.updateArticleDetail(index, 'title', e.target.value)
+            }}
+          />
+        </div>
+        <div className={styles.divInput}>
+          <label>Index</label><br />
+          <input
+            type="text"
+            value={controller.asc_index}
+            placeholder="index"
+            className={'formControl textbox'}
+            name="category_name"
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              controller.setLink(e.target.value)
+            }}
+          />
+        </div>
       </div>
 
-
-      <div className={styles.col100}>
-        <label>Value</label><br />
-        <input
-          type="text"
-          value={controller.link}
-          placeholder="Value"
-          className={'formControl textbox'}
-          name="category_name"
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            controller.setLink(e.target.value)
-          }}
-        />
+      <div className={styles.row}>
+        <div className={styles.fullColumn}>
+          <label>Before Description</label><br />
+          <textarea
+            type="text"
+            value={controller.link}
+            placeholder="Before Description"
+            className={'formControl textbox'}
+            name="category_name"
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              controller.setLink(e.target.value)
+            }}
+          />
+        </div>
       </div>
 
-      <div className={styles.col100}>
-        <label>After Description</label><br />
-        <textarea
-          value={controller.link}
-          placeholder="After Description"
-          className={'formControl textbox'}
-          name="category_name"
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            return controller.setLink(e.target.value);
-          }}
-        />
+
+      <div className={styles.row}>
+        <div className={styles.fullColumn}>
+          {elementValue}
+        </div>
+      </div>
+
+      <div className={styles.row}>
+        <div className={styles.fullColumn}>
+          <label>After Description</label><br />
+          <textarea
+            value={controller.link}
+            placeholder="After Description"
+            className={'formControl textbox'}
+            name="category_name"
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              return controller.setLink(e.target.value);
+            }}
+          />
+        </div>
       </div>
     </div>
 
@@ -94,7 +114,7 @@ function SubElements({ ...props }) {
         caption="Remove"
         btnType="btn-danger"
         icon="trash-alt"
-        clickEvent={controller.addArticleDetail}
+        clickEvent={() => controller.removeArticleDetail(index)}
       />
     </div>
   </div>
@@ -117,35 +137,26 @@ type TArticleDetail = {
 export default function DetailContainer({ ...props }) {
   const { controller } = props;
   const { articleDetails } = controller;
+  console.log('articleDetails', articleDetails)
 
-  if (articleDetails.length == 0) {
-    const details = [...articleDetails, {
-      type: 'code',
-      asc_index: articleDetails.length,
-      title: 'tittlleee',
-      value: 'value',
-      before_description: 'string',
-      after_description: 'string',
-    }]
-    controller.setArticleDetails(details)
-  }
-
-  const articleDetailElement = articleDetails.map((articleDetail: TArticleDetail) => {
-    return <SubElements key={articleDetail.id} controller={controller} articleDetail={articleDetails} ></SubElements>
+  const articleDetailElement = articleDetails.map((articleDetail: TArticleDetail, index: number) => {
+    return <SubElements key={'subElm' + index} controller={controller} articleDetail={articleDetail} index={index} ></SubElements>
   })
-  return <div className={styles.articleDetailMainContainer}>
-    <div className={styles.articleDetailListContainer}>
-      {articleDetailElement}
+  return <>
+    <div className={styles.articleDetailMainContainer}>
+      <div key={'articleDetailListContainer'} className={styles.articleDetailListContainer}>
+        {articleDetailElement}
 
-    </div>
-    <div className={styles.articleDetailListFooter}>
+      </div>
+      <div className={styles.articleDetailListFooter}>
 
-      <Btn
-        caption="Add More Article Detail"
-        btnType="btn-primary"
-        icon="plus"
-        clickEvent={controller.addArticleDetail}
-      />
+        <Btn
+          caption="Add More Article Detail"
+          btnType="btn-primary"
+          icon="plus"
+          clickEvent={controller.addArticleDetail}
+        />
+      </div>
     </div>
-  </div>
+  </>
 }

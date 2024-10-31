@@ -53,11 +53,11 @@ export default function IntroContainer({ ...props }) {
 
             <div className={styles.radioContainers}>
               <div>
-                <input type="radio" id="Draft" name="fav_language" value="1" onChange={() => setStatus(1)} />
+                <input type="radio" id="Draft" name="fav_language" value="1" onChange={() => controller.setStatus(1)} />
                 <label htmlFor="html">Draft</label><br />
               </div>
               <div>
-                <input type="radio" id="Publish" name="fav_language" value="2" onChange={() => setStatus(2)} />
+                <input type="radio" id="Publish" name="fav_language" value="2" onChange={() => controller.setStatus(2)} />
                 <label htmlFor="Publish">Publish</label><br />
               </div>
             </div>

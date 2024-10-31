@@ -9,11 +9,12 @@ interface IProps {
   query: any
 }
 
+
 export async function getServerSideProps(context: IProps) {
   // const query = context.query;
   const parameters = {};
 
-  const { data: serverSideCategoryList } = await RestApi.post('api/v1/dashboard/article/list', parameters) //getData(_parameters, 'api/v1/dashboard/article/list');
+  const { data: serverSideCategoryList } = await RestApi.post('api/v1/dashboard/category/list', parameters) //getData(_parameters, 'api/v1/dashboard/article/list');
 
   return { props: { serverSideCategoryList } }
 
@@ -23,6 +24,7 @@ interface INewArticle {
 }
 
 export default function NewArticle({ serverSideCategoryList }: INewArticle) {
+  console.log('serverSideCategoryList', serverSideCategoryList)
   const header = {
     title: "Report List",
     description: "this is description",
@@ -31,7 +33,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
   };
 
   type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
-  type TArticleDetail = {
+  interface TArticleDetail {
     id?: number,
     article_id?: number,
     type?: string,
@@ -57,9 +59,18 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
   const [_categoryImageFile, setCategoryImageFile] = useState(null);
   const [_activeTag, setActiveTag] = useState<TType>('infoElements');
 
-  const [_categoryList, setCategoryList] = useState([]);
+  const [_categoryList, setCategoryList] = useState(serverSideCategoryList);
   const [_selectedCategoryList, setSelectedCategoryList] = useState<string[]>([]);
-  const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>([]);
+  const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>([
+    {
+      type: 'code',
+      asc_index: 1,
+      title: '',
+      value: '',
+      before_description: '',
+      after_description: '',
+    }
+  ]);
 
   type TFileInfo = {
     name: string,
@@ -112,29 +123,49 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       const details: TArticleDetail[] = [..._articleDetails, {
         type: 'code',
         asc_index: _articleDetails.length,
-        title: 'tittlleee',
-        value: 'value',
-        before_description: 'string',
-        after_description: 'string',
+        title: '',
+        value: '',
+        before_description: '',
+        after_description: '',
       }]
       setArticleDetails(details)
     },
 
+    removeArticleDetail(index: number) {
+      _articleDetails.splice(index, 1);
+      setArticleDetails([..._articleDetails.splice(index, 1)]);
+    },
+    updateArticleDetail(index: number, key: string, value: string | number) {
+      const details = [..._articleDetails];
+      // const detail = details[index];
+      // // if (['article_id', 'id', 'asc_index'].includes(key)) {
+      // detail[key] = value;
+      // details[index] = detail;
+      // if (key == 'title') {
+      //   console.log('inedx', index)
+      //   details[index]['title'] = value as string;
+
+      // }
+      details[index][key] = value;
+      // console.log(details)
+      setArticleDetails(details);
+      // }
+      // else {
+      //   detail[key] = value as unknown as string;
+      // }
+    },
+
     uploadImage(fileInfo: TFileInfo) {
-      console.log('this is callback')
-      console.log('image info', fileInfo)
 
       const block = fileInfo.content.split(";");
       // Get the content type of the image
       const contentType = block[0].split(":")[1];// In this case "image/gif"
       // get the real base64 content of the file
       const realData = block[1].split(",")[1];// In this case "R0lGODlhPQBEAPeoAJosM...."
-      console.log('realData, contentType', realData, contentType)
       const blob = b64toBlob(realData, contentType);
       const payLoad = new FormData();
       payLoad.append('imgFile', blob, fileInfo.name);
       // RestApi.post('api/v1/dashboard/image/upload', payLoad)
-      console.log('blob', blob)
       // const payLoad = {
       //   name: fileInfo.name,
       //   blob
