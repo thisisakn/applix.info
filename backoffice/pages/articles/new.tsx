@@ -161,7 +161,20 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
 
       }
       else if (_activeTag === 'categoryElements') {
-        controller.setActiveTag('detailsElements')
+        if (_selectedCategoryList.length === 0) {
+          Swal.fire({
+            title: "Validation!",
+            text: "Please choose a least one category!",
+            icon: "error"
+          });
+        }
+
+        else {
+          console.log('category select id', _selectedCategoryList)
+          // const result: TArticle = await controller.submitArticleCategory() as TArticle;
+          controller.setActiveTag('detailsElements')
+        }
+
       }
       else if (_activeTag === 'detailsElements') {
         controller.setActiveTag('previewElements')
@@ -208,6 +221,16 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
         image: _articleImage
       }
       const result: TArticle = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TArticle
+      setId(result._id);
+      return result;
+    },
+
+    async submitArticleCategory() {
+      const payLoad = {
+        _id: _id,
+        categories: _selectedCategoryList
+      }
+      const result: TArticle = await RestApi.post('api/v1/dashboard/article/category/save', payLoad) as TArticle
       setId(result._id);
       return result;
     }

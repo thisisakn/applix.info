@@ -84,18 +84,29 @@ const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
 }
 
 import ArticleDashboardController from '@/app/controllers/api/v1/dashboard/articleDashboardController'
+import CategoryDashboardController from '@/app/controllers/api/v1/dashboard/categoryDashboardController';
 
 export default routers
   .addPrefix('/api/v1/dashboard', (routers) => {
     routers
       // .addRoute([POST], '/article/list', [getArticleList])
-      .addRoute([POST], '/category/list', [getCategoryList])
+      // .addRoute([POST], '/category/list', [getCategoryList])
       .addRoute([POST], '/image/upload', [uploadImage])
+
       .addPrefix('/article', (routers) => {
         routers
           .addRoute([POST], '/list', [getArticleList])
           .addRoute([POST], '/save', [ArticleDashboardController.saveArticle])
         return routers;
       })
+
+      .addPrefix('/category', (routers) => {
+        routers
+          // .addRoute([POST], '/list', [getArticleList])
+          .addRoute([POST], '/list', [CategoryDashboardController.getCategoryList])
+          .addRoute([POST], '/save', [CategoryDashboardController.saveCategory])
+        return routers;
+      })
+
     return routers;
   })

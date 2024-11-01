@@ -72,4 +72,27 @@ export class MongodbModel<T> {
     // const record = await doc.updateOne(query, data as TSchema<T>, options);
     return { ...data, _id };
   }
+
+  async getAll(query: any) {
+    console.log('retrieving')
+    const doc: Collection = await getCollection(this.constructor.name)
+    const options = { upsert: false };
+    // console.log('data', _id, data)
+    // return new Promise((resolve, reject) => {
+    //   doc.find({})
+    //     .toArray(function (err: any, result: unknown) {
+    //       if (err) {
+    //         // res.send(err);
+    //         reject(err)
+    //       } else {
+    //         resolve(result)
+    //         // res.send(JSON.stringify(result));
+    //       }
+    //     });
+    // });
+
+    const result = await doc.find({}).toArray();
+    console.log('result=====>', this.constructor.name, result)
+    return result;
+  }
 }
