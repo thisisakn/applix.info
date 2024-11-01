@@ -171,7 +171,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
 
         else {
           console.log('category select id', _selectedCategoryList)
-          // const result: TArticle = await controller.submitArticleCategory() as TArticle;
+          const result: TArticle = await controller.submitArticleCategory() as TArticle;
           controller.setActiveTag('detailsElements')
         }
 
@@ -228,9 +228,9 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
     async submitArticleCategory() {
       const payLoad = {
         _id: _id,
-        categories: _selectedCategoryList
+        categories: _selectedCategoryList.map((_id) => ({ categoryId: _id }))
       }
-      const result: TArticle = await RestApi.post('api/v1/dashboard/article/category/save', payLoad) as TArticle
+      const result: TArticle = await RestApi.post('api/v1/dashboard/article/attach/category', payLoad) as TArticle
       setId(result._id);
       return result;
     }

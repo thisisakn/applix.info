@@ -4,11 +4,11 @@ class GetAllArticles {
   async execute() {
 
     return await (new Article({} as any as IArticle)).aggregate([
-      {
-        $match: {
-          _id: new ObjectId("6723add82e95bb512fa2b312"),
-        },
-      },
+      // {
+      //   $match: {
+      //     _id: new ObjectId("6723add82e95bb512fa2b312"),
+      //   },
+      // },
       {
         $lookup: {
           from: "Category",
@@ -28,7 +28,7 @@ class GetAllArticles {
       {
         $lookup: {
           from: "ArticleDetail",
-          localField: "details.articleDetailId",
+          localField: "articleDetails.articleDetailId",
           foreignField: "_id",
           pipeline: [
             {
