@@ -15,8 +15,8 @@ export async function getServerSideProps(context: IProps) {
   // const query = context.query;
   const parameters = {};
 
-  const { data: serverSideCategoryList } = await RestApi.post('api/v1/dashboard/category/list', parameters) //getData(_parameters, 'api/v1/dashboard/article/list');
-
+  const serverSideCategoryList = await RestApi.post('api/v1/dashboard/category/list', parameters) //getData(_parameters, 'api/v1/dashboard/article/list');
+  console.log('serverSideCategoryList', serverSideCategoryList)
   return { props: { serverSideCategoryList } }
 
 }

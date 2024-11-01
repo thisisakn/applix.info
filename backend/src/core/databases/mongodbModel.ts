@@ -47,7 +47,6 @@ export class MongodbModel<T> {
   }
 
   async save(data: TSchema<T> | undefined = undefined) {
-    console.log('inserting')
     const doc: Collection = await getCollection(this.constructor.name)
     if (data === undefined) {
       const record = await doc.insertOne(this['$record'] as TSchema<T>);
@@ -55,44 +54,26 @@ export class MongodbModel<T> {
     }
     else {
       const record = await doc.insertOne(data as TSchema<T>);
-      console.log(data, record)
       return { ...data, _id: record.insertedId };
     }
   }
 
   async update(data: TSchema<T>, _id: ObjectId) {
-    console.log('updating')
     const doc: Collection = await getCollection(this.constructor.name)
-    // const query = { _id: ObjectId(_id) };
     const options = { upsert: false };
-    // const record = await doc.updateOne(query, { $set: data as TSchema<T> }, options);
-    // console.log('update data', data, 'query', query)
-    console.log('data', _id, data)
-    const record = await doc.updateOne({ "_id": new ObjectId(_id) }, { $set: data }, options);
-    // const record = await doc.updateOne(query, data as TSchema<T>, options);
+    await doc.updateOne({ "_id": new ObjectId(_id) }, { $set: data }, options);
     return { ...data, _id };
   }
 
   async getAll(query: any) {
-    console.log('retrieving')
     const doc: Collection = await getCollection(this.constructor.name)
-    const options = { upsert: false };
-    // console.log('data', _id, data)
-    // return new Promise((resolve, reject) => {
-    //   doc.find({})
-    //     .toArray(function (err: any, result: unknown) {
-    //       if (err) {
-    //         // res.send(err);
-    //         reject(err)
-    //       } else {
-    //         resolve(result)
-    //         // res.send(JSON.stringify(result));
-    //       }
-    //     });
-    // });
-
     const result = await doc.find({}).toArray();
-    console.log('result=====>', this.constructor.name, result)
+    return result;
+  }
+
+  async aggregate(query: any) {
+    const doc: Collection = await getCollection(this.constructor.name)
+    const result = await doc.aggregate(query).toArray();
     return result;
   }
 }

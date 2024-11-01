@@ -89,14 +89,14 @@ import CategoryDashboardController from '@/app/controllers/api/v1/dashboard/cate
 export default routers
   .addPrefix('/api/v1/dashboard', (routers) => {
     routers
-      // .addRoute([POST], '/article/list', [getArticleList])
-      // .addRoute([POST], '/category/list', [getCategoryList])
       .addRoute([POST], '/image/upload', [uploadImage])
 
       .addPrefix('/article', (routers) => {
         routers
-          .addRoute([POST], '/list', [getArticleList])
+          // .addRoute([POST], '/list', [getArticleList])
+          .addRoute([POST], '/list', [ArticleDashboardController.getAllArticles])
           .addRoute([POST], '/save', [ArticleDashboardController.saveArticle])
+          .addRoute([POST], '/attach/category', [ArticleDashboardController.attachCategory])
         return routers;
       })
 
