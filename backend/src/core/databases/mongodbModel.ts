@@ -70,6 +70,6 @@ export class MongodbModel<T> {
     console.log('data', _id, data)
     const record = await doc.updateOne({ "_id": new ObjectId(_id) }, { $set: data }, options);
     // const record = await doc.updateOne(query, data as TSchema<T>, options);
-    return { ...record, _id };
+    return { ...data, _id };
   }
 }

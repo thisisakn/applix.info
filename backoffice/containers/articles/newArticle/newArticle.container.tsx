@@ -1,4 +1,3 @@
-
 import MainLayout from '@/layouts/mainLayout';
 
 import IntroContainer from './introContainer';
@@ -7,6 +6,7 @@ import DetailContainer from './detailContainer';
 
 import Btn from '@/components/buttons/btn.component';
 import styles from '@/styles/page.new.module.css';
+
 
 export default function NewArticleContainer({ ...props }) {
   const { controller, header } = props;
@@ -30,22 +30,23 @@ export default function NewArticleContainer({ ...props }) {
       caption="Next"
       btnType="btn-primary"
       icon="step-forward"
-      clickEvent={async () => {
-        //'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements'
-        if (controller.activeTag === 'infoElements') {
-          const result = await controller.submitArticle();
-          console.log('result', result)
-          controller.setActiveTag('categoryElements')
+      // clickEvent={async () => {
+      //   //'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements'
+      //   // if (controller.activeTag === 'infoElements') {
+      //   //   const result = await controller.submitArticle();
+      //   //   console.log('result', result)
+      //   //   controller.setActiveTag('categoryElements')
 
-        }
-        else if (controller.activeTag === 'categoryElements') {
-          controller.setActiveTag('detailsElements')
-        }
-        else if (controller.activeTag === 'detailsElements') {
-          controller.setActiveTag('previewElements')
-        }
+      //   // }
+      //   // else if (controller.activeTag === 'categoryElements') {
+      //   //   controller.setActiveTag('detailsElements')
+      //   // }
+      //   // else if (controller.activeTag === 'detailsElements') {
+      //   //   controller.setActiveTag('previewElements')
+      //   // }
 
-      }}
+      // }}
+      clickEvent={controller.clickNext}
     />
     : <></>
 

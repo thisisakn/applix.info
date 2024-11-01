@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
+import Swal from 'sweetalert2';
+
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
@@ -23,6 +25,11 @@ interface INewArticle {
 }
 type TArticle = {
   _id: string,
+  intro: string
+}
+type TResult = {
+  message: string,
+  fileName: string,
 }
 export default function NewArticle({ serverSideCategoryList }: INewArticle) {
   const header = {
@@ -90,7 +97,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
     setArticleImage(value: string) { setArticleImage(value) },
 
     get link() { return _link },
-    setLink(value: string) { setLink(value) },
+    setLink(value: string) { setLink(value.replace(' ', '-')) },
 
     get status() { return _status },
     setStatus(value) { setStatus(value) },
@@ -135,7 +142,31 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       }]
       setArticleDetails(details)
     },
+    async clickNext() {
+      if (_activeTag === 'infoElements') {
+        if (_title === '' || _link === '' || _metaTag === '' || _articleImage === '' || _description === '' || _intro === '') {
+          Swal.fire({
+            title: "Validation!",
+            text: "Please fill up all necessary inputs",
+            icon: "error"
+          });
+        }
 
+        else {
+          const result: TArticle = await controller.submitArticle() as TArticle;
+          console.log('result', result)
+          controller.setIntro(result.intro)
+          controller.setActiveTag('categoryElements')
+        }
+
+      }
+      else if (_activeTag === 'categoryElements') {
+        controller.setActiveTag('detailsElements')
+      }
+      else if (_activeTag === 'detailsElements') {
+        controller.setActiveTag('previewElements')
+      }
+    },
     removeArticleDetail(index: number) {
       _articleDetails.splice(index, 1);
       setArticleDetails([..._articleDetails.splice(index, 1)]);
@@ -145,8 +176,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       details[index][key] = value;
       setArticleDetails(details);
     },
-
-    async uploadImage(fileInfo: TFileInfo) {
+    async upload(fileInfo: TFileInfo) {
       const block = fileInfo.content.split(";");
       // Get the content type of the image
       const contentType = block[0].split(":")[1];// In this case "image/gif"
@@ -155,12 +185,16 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       const blob = b64toBlob(realData, contentType);
       const payLoad = new FormData();
       payLoad.append('imgFile', blob, fileInfo.name);
-      type TResult = {
-        message: string,
-        fileName: string,
-      }
-      const result: TResult = await RestApi.upload('api/v1/dashboard/image/upload', payLoad) as TResult;
+
+      return await RestApi.upload('api/v1/dashboard/image/upload', payLoad) as TResult;
+    },
+    async uploadImage(fileInfo: TFileInfo) {
+      const result: TResult = await controller.upload(fileInfo) as TResult;
       setArticleImage(result.fileName)
+    },
+    async uploadArticleDetail(fileInfo: TFileInfo, index: number) {
+      const result: TResult = await this.upload(fileInfo) as TResult;
+      this.updateArticleDetail(index, 'value', result.fileName);
     },
     async submitArticle() {
       const payLoad = {
@@ -175,6 +209,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       }
       const result: TArticle = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TArticle
       setId(result._id);
+      return result;
     }
   }
   return (

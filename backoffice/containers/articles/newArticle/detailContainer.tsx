@@ -3,6 +3,10 @@ import styles from './detailContainer.module.css';
 
 import Btn from '@/components/buttons/btn.component';
 import ImagePicker from '@/components/images/imagepicker.component';
+type TFileInfo = {
+  name: string,
+  content: string
+}
 
 function SubElements({ ...props }) {
   const { controller, articleDetail, index } = props;
@@ -11,17 +15,17 @@ function SubElements({ ...props }) {
     <label>Value</label><br />
     <input
       type="text"
-      value={controller.link}
+      value={articleDetail.value}
       placeholder="Value"
       className={'formControl textbox'}
       name="category_name"
       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-        controller.setLink(e.target.value)
+        controller.updateArticleDetail(index, 'value', e.target.value);
       }}
     /></>
   if (articleDetail.type === 'image') {
     elementValue = <ImagePicker
-      callBack={controller.uploadImage}
+      callBack={(fileInfo: TFileInfo) => { controller.uploadArticleDetail(fileInfo, index) }}
       imgWidth="500px"
       imgHeight="300px"
     />
@@ -59,12 +63,11 @@ function SubElements({ ...props }) {
           <label>Index</label><br />
           <input
             type="text"
-            value={controller.asc_index}
+            value={articleDetail.asc_index}
             placeholder="index"
             className={'formControl textbox'}
-            name="category_name"
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-              controller.setLink(e.target.value)
+              controller.updateArticleDetail(index, 'asc_index', e.target.value)
             }}
           />
         </div>
@@ -75,12 +78,12 @@ function SubElements({ ...props }) {
           <label>Before Description</label><br />
           <textarea
             type="text"
-            value={controller.link}
+            value={articleDetail.before_description}
             placeholder="Before Description"
             className={'formControl textbox'}
             name="category_name"
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-              controller.setLink(e.target.value)
+              controller.updateArticleDetail(index, 'before_description', e.target.value)
             }}
           />
         </div>
@@ -97,12 +100,12 @@ function SubElements({ ...props }) {
         <div className={styles.fullColumn}>
           <label>After Description</label><br />
           <textarea
-            value={controller.link}
+            value={articleDetail.after_description}
             placeholder="After Description"
             className={'formControl textbox'}
             name="category_name"
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-              return controller.setLink(e.target.value);
+              controller.updateArticleDetail(index, 'before_description', e.target.value)
             }}
           />
         </div>
