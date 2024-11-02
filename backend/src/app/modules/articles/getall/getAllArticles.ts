@@ -3,6 +3,11 @@ import { ObjectId } from 'mongodb';
 class GetAllArticles {
   async execute() {
 
+    const data = await this.query();
+    return { data, paginate: {} }
+  }
+
+  async query() {
     return await (new Article({} as any as IArticle)).aggregate([
       // {
       //   $match: {
@@ -42,7 +47,6 @@ class GetAllArticles {
 
       },
     ]);
-
   }
 }
 

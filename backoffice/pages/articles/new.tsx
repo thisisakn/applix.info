@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import Swal from 'sweetalert2';
 
-import getConfig from 'next/config';
-const { publicRuntimeConfig } = getConfig();
+// import getConfig from 'next/config';
+// const { publicRuntimeConfig } = getConfig();
 
 import NewArticleContainer from '@/containers/articles/newArticle/newArticle.container';
 import { RestApi } from '@/utility/restApi';
@@ -16,7 +16,6 @@ export async function getServerSideProps(context: IProps) {
   const parameters = {};
 
   const serverSideCategoryList = await RestApi.post('api/v1/dashboard/category/list', parameters) //getData(_parameters, 'api/v1/dashboard/article/list');
-  console.log('serverSideCategoryList', serverSideCategoryList)
   return { props: { serverSideCategoryList } }
 
 }
@@ -132,15 +131,35 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
     },
 
     addArticleDetail() {
-      const details: TArticleDetail[] = [..._articleDetails, {
-        type: 'code',
-        asc_index: _articleDetails.length,
-        title: '',
-        value: '',
-        before_description: '',
-        after_description: '',
-      }]
-      setArticleDetails(details)
+      const addMore = () => {
+        const details: TArticleDetail[] = [..._articleDetails, {
+          type: 'code',
+          asc_index: _articleDetails.length,
+          title: '',
+          value: '',
+          before_description: '',
+          after_description: '',
+        }]
+        setArticleDetails(details)
+      }
+      if (_articleDetails.length === 0) {
+        addMore();
+      }
+      else {
+        const lastIndex = _articleDetails.length - 1;
+        const lastElement = _articleDetails[lastIndex];
+
+        if (lastElement.value === '') {
+          Swal.fire({
+            title: "Validation!",
+            text: "Please fill up all necessary inputs",
+            icon: "error"
+          });
+        }
+        else {
+          addMore();
+        }
+      }
     },
     async clickNext() {
       if (_activeTag === 'infoElements') {
@@ -151,14 +170,11 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
             icon: "error"
           });
         }
-
         else {
           const result: TArticle = await controller.submitArticle() as TArticle;
-          console.log('result', result)
           controller.setIntro(result.intro)
           controller.setActiveTag('categoryElements')
         }
-
       }
       else if (_activeTag === 'categoryElements') {
         if (_selectedCategoryList.length === 0) {
@@ -168,13 +184,10 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
             icon: "error"
           });
         }
-
         else {
-          console.log('category select id', _selectedCategoryList)
           const result: TArticle = await controller.submitArticleCategory() as TArticle;
           controller.setActiveTag('detailsElements')
         }
-
       }
       else if (_activeTag === 'detailsElements') {
         controller.setActiveTag('previewElements')
@@ -222,6 +235,13 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       }
       const result: TArticle = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TArticle
       setId(result._id);
+      return result;
+    },
+    async submitArticleDetail(index: number) {
+      const selectedElement = _articleDetails[index];
+      const result: TArticle = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement) as TArticle
+      // setId(result._id);
+      controller.updateArticleDetail(index, '_id', result._id)
       return result;
     },
 

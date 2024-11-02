@@ -1,21 +1,32 @@
-import type { Request, Response, NextFunction } from 'express';
+import type { Request, Response } from 'express';
 import { HTTP_STATUS_CODE } from '@/config';
 
 import saveArticle from '@/app/modules/articles/save/saveArticle';
+import saveArticleDetail from '@/app/modules/articles/saveArticleDetail/saveArticleDetail';
 import attachCategories from '@/app/modules/articles/attachCategories/attachCategories';
 import getAllArticles from '@/app/modules/articles/getall/getAllArticles';
+import attachArticleDetails from '@/app/modules/articles/attachArticleDetails/attachArticleDetails';
 
 export default class ArticleDashboardController {
-  static async saveArticle(req: Request, res: Response, next?: NextFunction) {
-    const { _id, title, status, metaTag, intro, description, image } = req.body;
-    const input = { _id, title, status, metaTag, intro, description, image };
+  static async saveArticle(req: Request, res: Response) {
+    const { _id, title, status, metaTag, intro, description, image, link } = req.body;
+    const input = { _id, title, status, metaTag, intro, description, image, link };
 
     const result = await saveArticle.execute(input);
 
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 
-  static async attachCategory(req: Request, res: Response, next?: NextFunction) {
+  static async saveArticleDetail(req: Request, res: Response) {
+    const { _id, type, asc_index, title, value, before_description, after_description } = req.body;
+    const input = { _id, type, asc_index, title, value, before_description, after_description };
+
+    const result = await saveArticleDetail.execute(input);
+
+    res.status(HTTP_STATUS_CODE.OK).json(result)
+  }
+
+  static async attachCategory(req: Request, res: Response) {
     const { _id, categories } = req.body;
     const input = { _id, categories };
 
@@ -24,7 +35,16 @@ export default class ArticleDashboardController {
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 
-  static async getAllArticles(req: Request, res: Response, next?: NextFunction) {
+  static async attachArticleDetails(req: Request, res: Response) {
+    const { _id, articleDetails } = req.body;
+    const input = { _id, articleDetails };
+
+    const result = await attachArticleDetails.execute(input);
+
+    res.status(HTTP_STATUS_CODE.OK).json(result)
+  }
+
+  static async getAllArticles(req: Request, res: Response) {
     // const { _id, categories } = req.body;
     // const input = { _id, categories };
 

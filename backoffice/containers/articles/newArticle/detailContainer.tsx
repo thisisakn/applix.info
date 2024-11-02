@@ -10,7 +10,6 @@ type TFileInfo = {
 
 function SubElements({ ...props }) {
   const { controller, articleDetail, index } = props;
-  console.log('articleDetail', articleDetail)
   let elementValue = <>
     <label>Value</label><br />
     <input
@@ -32,6 +31,7 @@ function SubElements({ ...props }) {
   }
 
   return <div key={'subdetail' + index} className={styles.detailContainer}>
+
     <div className={styles.detailContainerLeft}>
       <div className={styles.row}>
         <div className={styles.divInput}>
@@ -105,7 +105,7 @@ function SubElements({ ...props }) {
             className={'formControl textbox'}
             name="category_name"
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-              controller.updateArticleDetail(index, 'before_description', e.target.value)
+              controller.updateArticleDetail(index, 'after_description', e.target.value)
             }}
           />
         </div>
@@ -118,6 +118,18 @@ function SubElements({ ...props }) {
         btnType="btn-danger"
         icon="trash-alt"
         clickEvent={() => controller.removeArticleDetail(index)}
+      />
+      <Btn
+        caption="Save"
+        btnType="btn-green"
+        icon="save"
+        clickEvent={() => controller.submitArticleDetail(index)}
+      />
+      <Btn
+        caption="Save & Add More Article Detail"
+        btnType="btn-primary"
+        icon="plus"
+        clickEvent={controller.addArticleDetail}
       />
     </div>
   </div>
@@ -141,7 +153,6 @@ export default function DetailContainer({ ...props }) {
   const listRef = useRef(null);
   const { controller } = props;
   const { articleDetails } = controller;
-  console.log('articleDetails', articleDetails)
 
   const articleDetailElement =
     articleDetails.map((articleDetail: TArticleDetail, index: number) =>
@@ -151,7 +162,7 @@ export default function DetailContainer({ ...props }) {
   useEffect(() => {
     //3️⃣ bring the last item into view        
     listRef.current.scrollTop = listRef.current.scrollHeight;
-  }, [articleDetailElement]);
+  }, [articleDetails.length]);
 
   return <>
     <div className={styles.articleDetailMainContainer}>
@@ -159,15 +170,7 @@ export default function DetailContainer({ ...props }) {
         {articleDetailElement}
 
       </div>
-      <div className={styles.articleDetailListFooter}>
 
-        <Btn
-          caption="Add More Article Detail"
-          btnType="btn-primary"
-          icon="plus"
-          clickEvent={controller.addArticleDetail}
-        />
-      </div>
     </div>
   </>
 }
