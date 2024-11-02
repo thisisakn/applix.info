@@ -1,13 +1,16 @@
 import type { Request, Response } from 'express';
 import { HTTP_STATUS_CODE } from '@/config';
 
-import saveArticle from '@/app/modules/articles/save/saveArticle';
+import { Validate } from '@/core/decorators';
+
+import saveArticle, { SaveArticlevalidator } from '@/app/modules/articles/save/saveArticle';
 import saveArticleDetail from '@/app/modules/articles/saveArticleDetail/saveArticleDetail';
 import attachCategories from '@/app/modules/articles/attachCategories/attachCategories';
 import getAllArticles from '@/app/modules/articles/getall/getAllArticles';
 import attachArticleDetails from '@/app/modules/articles/attachArticleDetails/attachArticleDetails';
 
 export default class ArticleDashboardController {
+  @Validate<SaveArticlevalidator>(SaveArticlevalidator)
   static async saveArticle(req: Request, res: Response) {
     const { _id, title, status, metaTag, intro, description, image, link } = req.body;
     const input = { _id, title, status, metaTag, intro, description, image, link };
@@ -18,8 +21,8 @@ export default class ArticleDashboardController {
   }
 
   static async saveArticleDetail(req: Request, res: Response) {
-    const { _id, type, asc_index, title, value, before_description, after_description } = req.body;
-    const input = { _id, type, asc_index, title, value, before_description, after_description };
+    const { _id, type, asc_index, title, value, before_description, after_description, articleId } = req.body;
+    const input = { _id, type, asc_index, title, value, before_description, after_description, articleId };
 
     const result = await saveArticleDetail.execute(input);
 

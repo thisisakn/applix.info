@@ -1,8 +1,17 @@
+import { ObjectId } from 'mongodb';
 import ArticleDetail, { IArticleDetail } from '@/app/models/articleDetail.models';
+import Article, { IArticle } from '@/app/models/article.models';
 // export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
 class SaveArticleDetail<T extends Record<string, any>> {
   async execute(input: T) {
+    const { articleId } = input;
+    const result = await this.saveDetail(input);
+    this.attachToArticle(articleId, result._id);
+    return result;
+  }
+
+  async saveDetail(input: T) {
     const { _id, type, asc_index, title, value, before_description, after_description } = input;
 
     const articleDetail = new ArticleDetail({} as any as IArticleDetail);
@@ -21,6 +30,27 @@ class SaveArticleDetail<T extends Record<string, any>> {
       } as any as T
       return await articleDetail.save(data as any as IArticleDetail);
     }
+  }
+
+  async attachToArticle(articleId: ObjectId, articleDetailId: ObjectId) {
+    const article = new Article({} as any as IArticle);
+    const articleResult = await article.findOneById(articleId);
+    let articleDetails: any[] = [];
+    if (articleResult.articleDetails) {
+      const hasRecord = articleResult.articleDetails
+        // .find((obj: { articleDetailId: ObjectId }) => new ObjectId(obj.articleDetailId) === new ObjectId(articleDetailId))
+        .find((obj: { articleDetailId: ObjectId }) => obj.articleDetailId == articleDetailId)
+      console.log('hasRecord', hasRecord)
+      if (!hasRecord) {
+        articleDetails = [...articleResult.articleDetails, { articleDetailId: new ObjectId(articleDetailId) }]
+        article.update({ articleDetails } as any as IArticle, articleId)
+      }
+    }
+    else {
+      articleDetails = [{ articleDetailId: new ObjectId(articleDetailId) }]
+      article.update({ articleDetails } as any as IArticle, articleId)
+    }
+
   }
 }
 

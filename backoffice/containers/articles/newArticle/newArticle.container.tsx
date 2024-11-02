@@ -117,14 +117,14 @@ export default function NewArticleContainer({ ...props }) {
 
         {nextButton}
 
-        <Btn
+        {/* <Btn
           caption="Save"
           btnType="btn-green"
           icon="plus-circle"
           clickEvent={() => {
             document.location = `/articles/new`;
           }}
-        />
+        /> */}
       </footer>
 
     </main>

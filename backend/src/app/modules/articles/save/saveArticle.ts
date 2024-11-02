@@ -1,5 +1,5 @@
 import Article, { IArticle } from '@/app/models/article.models';
-// export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
+export { SaveArticlevalidator } from '@/app/modules/articles/save/saveArticle.validator';
 
 class SaveArticle<T extends Record<string, any>> {
   async execute(input: T) {

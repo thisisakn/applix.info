@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
 
+import { TApiResponse, TDic } from '@/types';
 // import getConfig from 'next/config';
 // const { publicRuntimeConfig } = getConfig();
 
@@ -31,6 +32,7 @@ type ICategory = {
 interface INewArticle {
   serverSideCategoryList: ICategory[]
 }
+
 type TArticle = {
   _id: string,
   intro: string
@@ -39,6 +41,7 @@ type TResult = {
   message: string,
   fileName: string,
 }
+
 
 export default function NewArticle({ serverSideCategoryList }: INewArticle) {
   console.log('serverSideCategoryList', serverSideCategoryList)
@@ -183,9 +186,8 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
           });
         }
         else {
-          const result: TArticle = await controller.submitArticle() as TArticle;
-          controller.setIntro(result.intro)
-          controller.setActiveTag('categoryElements')
+          await controller.submitArticle() as TArticle;
+
         }
       }
       else if (_activeTag === 'categoryElements') {
@@ -248,9 +250,38 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
         description: _description,
         image: _articleImage
       }
-      const result: TArticle = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TArticle
-      setId(result._id);
-      return result;
+      try {
+        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TApiResponse<TArticle>
+        console.log('result', result)
+        if (result.statusCode == 200) {
+          const data: TArticle = result.data as TArticle;
+          // setId(result._id);
+          setId(data._id);
+          controller.setIntro(data.intro)
+          controller.setActiveTag('categoryElements')
+          return result;
+        }
+        else {
+          const message: TDic = result.message as TDic;
+          let htmlMessage: string[] = [];
+          Object.keys(message).map((key) => {
+            console.log('key', key, 'value', (message[key] as string[]).join('x'))
+            htmlMessage.push(`${key} : ${(message[key] as string[]).join('<br/>')}`)
+          })
+          Swal.fire({
+            title: "Validation!",
+            html: htmlMessage.join('<br/>'),
+            icon: "error"
+          });
+
+        }
+
+      }
+      catch (e) {
+        console.log('e', e)
+        alert(e)
+      }
+
     },
     async submitArticleDetail(index: number) {
       const selectedElement = { ..._articleDetails[index], articleId: _id };

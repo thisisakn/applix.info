@@ -58,6 +58,23 @@ export class MongodbModel<T> {
     }
   }
 
+  async findById(_id: ObjectId) {
+    const doc: Collection = await getCollection(this.constructor.name);
+    return doc.find({ '_id': new ObjectId(_id) }).toArray();
+  }
+
+  async findOneById(_id: ObjectId) {
+    const doc: Collection = await getCollection(this.constructor.name);
+    const result: any[] = await doc.find({ '_id': new ObjectId(_id) }).toArray();
+    if (result.length === 0) {
+      return null;
+    }
+    else {
+      return result[0]
+    }
+
+  }
+
   async update(data: TSchema<T>, _id: ObjectId) {
     const doc: Collection = await getCollection(this.constructor.name)
     const options = { upsert: false };
