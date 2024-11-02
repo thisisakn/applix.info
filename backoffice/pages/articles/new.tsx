@@ -44,7 +44,6 @@ type TResult = {
 
 
 export default function NewArticle({ serverSideCategoryList }: INewArticle) {
-  console.log('serverSideCategoryList', serverSideCategoryList)
   const header = {
     title: "Report List",
     description: "this is description",
@@ -252,7 +251,6 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       }
       try {
         const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TApiResponse<TArticle>
-        console.log('result', result)
         if (result.statusCode == 200) {
           const data: TArticle = result.data as TArticle;
           // setId(result._id);
@@ -265,7 +263,6 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
           const message: TDic = result.message as TDic;
           let htmlMessage: string[] = [];
           Object.keys(message).map((key) => {
-            console.log('key', key, 'value', (message[key] as string[]).join('x'))
             htmlMessage.push(`${key} : ${(message[key] as string[]).join('<br/>')}`)
           })
           Swal.fire({
@@ -278,7 +275,6 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
 
       }
       catch (e) {
-        console.log('e', e)
         alert(e)
       }
 

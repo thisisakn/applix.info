@@ -21,7 +21,6 @@ export default function CategoryListContainer({ ...props }) {
   const { categoryList, selectedCategoryList } = controller;
   const renderElements = useMemo(() => {
     const isChecked = (id: string) => {
-      console.log('controller.selectedCategoryList', id, selectedCategoryList)
       return controller.selectedCategoryList.includes(id);
     }
     return (categoryList || []).map((category: ICategory) => {

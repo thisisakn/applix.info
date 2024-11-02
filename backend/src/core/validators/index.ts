@@ -8,7 +8,7 @@ export interface IValidator {
   [key: string]: TFunctions | any
 }
 
-class Validator {
+export default class Validator {
   [key: string]: any
   private $inputValue: TAny[] = [];
   private $attribute: string = '';
@@ -17,6 +17,7 @@ class Validator {
 
   constructor() {
     for (const [key, fn] of Object.entries(functions)) {
+      console.log('key', key, 'fn', fn)
       this[key] = function (...value: any[]) {
         let result = true;
         const executeFun = (fun: any, ...arg: any[]) => fun(...arg);
@@ -42,6 +43,10 @@ class Validator {
     }
   }
 
+  custom() {
+
+  }
+
   input(value: TAny[], attribute?: string): Validator {
     this.$attribute = attribute || '';
     this.$inputValue = value;
@@ -63,7 +68,7 @@ class Validator {
   }
 }
 
-export default Validator;
+// export default Validator;
 
 // usage and response
 // Validator.isEmail() => true false;
