@@ -28,11 +28,17 @@ const _orderBy = [
 export default function ArticleListContainer({ ...props }) {
   const { header, showLoadingBox, serverSideResult, controller } = props;
   const { data, paginate } = serverSideResult;
-  console.log('paginate', paginate)
-  const articleRow = data.map((x, i) => {
+  type TArticle = {
+    _id: string,
+    title: string,
+    image: string,
+    created_at: string,
+    updated_at: string,
+  }
+  const articleRow = data.map((x: TArticle, i: number) => {
     return (
       <tr key={"keytr" + i}>
-        <td style={{ width: "7%" }}>{x.id}</td>
+        <td style={{ width: "7%" }}>{x._id}</td>
         <td style={{ width: "10%" }}>&nbsp;&nbsp;
           <Image
             // src={publicRuntimeConfig.NEXT_PUBLIC_ImageDomain + x.image + '-100' + x.file_extenstion}
@@ -53,8 +59,8 @@ export default function ArticleListContainer({ ...props }) {
               caption="Detail"
               btnType="btn-secondary"
               icon="info-circle"
-              clickEvent={(e) => {
-                document.location = `/articles/${x.id}`;
+              clickEvent={() => {
+                document.location = `/articles/${x._id}`;
               }}
             />
           </div>
@@ -73,7 +79,6 @@ export default function ArticleListContainer({ ...props }) {
   return (
     <MainLayout
       head={header}
-      title={"article"}
       showLoadingBox={showLoadingBox}
     >
       <div className={styles.mainContainer}>
@@ -102,7 +107,7 @@ export default function ArticleListContainer({ ...props }) {
               caption="New"
               btnType="btn-primary"
               icon="plus-circle"
-              clickEvent={(e) => {
+              clickEvent={() => {
                 document.location = `/articles/new`;
               }}
             />

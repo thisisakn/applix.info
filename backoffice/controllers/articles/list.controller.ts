@@ -28,12 +28,12 @@
 // })();
 
 class ListController {
-  _useState;
-  private __searchWord: string;
-  constructor(useState) {
-    this._useState = useState;
-  }
-  get searchWord() { return __searchWord; }
-  set searchWord(value) { setSearchWord(value) }
+  // _useState;
+  // private __searchWord: string;
+  // constructor(useState) {
+  //   this._useState = useState;
+  // }
+  // get searchWord() { return __searchWord; }
+  // set searchWord(value) { setSearchWord(value) }
 }
 export default ListController;

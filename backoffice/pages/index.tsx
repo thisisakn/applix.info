@@ -1,15 +1,14 @@
 import Head from "next/head";
-import Image from "next/image";
-import localFont from "next/font/local";
-import styles from "@/styles/Home.module.css";
 import MainLayout from '@/layouts/mainLayout';
 
 export default function Home() {
   const head = {
     title: 'this is title',
-    description: 'this is description'
+    description: 'this is description',
+    activeLink: '',
+    pageName: 'homepage'
   }
-  let showLoadingBox = false;
+  const showLoadingBox = false;
   return (
     <>
       <Head>

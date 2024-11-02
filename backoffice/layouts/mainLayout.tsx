@@ -10,8 +10,12 @@ interface Props {
   head: {
     title: string
     description: string
+    activeLink: string
+    pageName: string
   },
   showLoadingBox: boolean
+  dialogBox?: ReactNode
+
   // any props that come into the component
 }
 
@@ -32,6 +36,7 @@ export default function DashboardLayout({ children, ...props }: Props) {
   const { head } = props;
 
   // console.log(head.activeLink)
+  type TNavigationKey = "General" | "People" | "Role & Permission" | "SetUp" | "Location" | "Articles";
   const navigations = {
     "General": [
       { "icon": "crown", "name": "Shop", "link": "shop" },
@@ -73,20 +78,33 @@ export default function DashboardLayout({ children, ...props }: Props) {
   }, [
     props.showLoadingBox
   ]);
-  const NavigationToggle = (e) => {
+  const NavigationToggle = () => {
     alert('haha');
   }
-  let NavigationList = [];
-  for (var key in navigations) {
-    // console.log(props.activeLinks)
-    // console.log((navigations[key].find(element=>element.link==head.activeLink)?true:false))
-    NavigationList.push(
-      <NavContainer key={key + "navcontainer"} activeLink={
-        (navigations[key].find(element => element.link == head.activeLink) ? true : false)
-      }
-        title={key} items={navigations[key]} />
-    );
-  }
+  // let NavigationList: string | number | bigint | boolean | React.ReactElement<any, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | Promise<React.AwaitedReactNode> | React.JSX.Element[] | null | undefined = [];
+
+  // for (const key: TNavigationKey in navigations) {
+  //   NavigationList.push(
+  //     <NavContainer key={key + "navcontainer"} activeLink={
+  //       (navigations[key].find(element => element.link == head.activeLink) ? true : false)
+  //     }
+  //       title={key} items={navigations[key]} />
+  //   );
+  // }
+  // Object.keys(navigations).forEach(key => {
+  //   NavigationList.push(
+  //     <NavContainer key={key + "navcontainer"} activeLink={
+  //       (navigations[key as TNavigationKey].find(element => element.link == head.activeLink) ? true : false)
+  //     }
+  //       title={key} items={navigations[key as TNavigationKey]} />
+  //   );
+  // })
+  let NavigationList = Object.keys(navigations).map((key) => {
+    return <NavContainer key={key + "navcontainer"} activeLink={
+      (navigations[key as TNavigationKey].find(element => element.link == head.activeLink) ? true : false)
+    }
+      title={key} items={navigations[key as TNavigationKey]} />
+  })
   return (
     <>
       <Head>
@@ -112,7 +130,7 @@ export default function DashboardLayout({ children, ...props }: Props) {
             <div className={styles.headerContainer}>
               <div className={styles.headerContainerLeft}>
                 <span style={{ marginLeft: 0 }}>
-                  <i className={`fas fa-align-justify ${styles.iHover}`} onClick={(e) => NavigationToggle(e)} />
+                  <i className={`fas fa-align-justify ${styles.iHover}`} onClick={() => NavigationToggle()} />
                 </span>
                 <span>
                   {head.pageName}
@@ -120,8 +138,8 @@ export default function DashboardLayout({ children, ...props }: Props) {
               </div>
               <div className={styles.headerContainerRight}>
 
-                <i className={'fas fa-bell'} style={{ fontSize: 25, marginBottom: 10 }} onClick={(e) => NavigationToggle(e)} />
-                <i className={'fas fa-power-off'} style={{ fontSize: 25, marginBottom: 10, color: "red" }} onClick={(e) => NavigationToggle(e)} />
+                <i className={'fas fa-bell'} style={{ fontSize: 25, marginBottom: 10 }} onClick={() => NavigationToggle()} />
+                <i className={'fas fa-power-off'} style={{ fontSize: 25, marginBottom: 10, color: "red" }} onClick={() => NavigationToggle()} />
 
               </div>
             </div>

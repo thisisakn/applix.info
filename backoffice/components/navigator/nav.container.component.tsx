@@ -1,19 +1,30 @@
-import React, { useEffect, useState } from "react";
+import React, { ReactNode, useState } from "react";
 import Link from 'next/link'
 
 import { chunkArray } from '@/utility/chunkarray.function';
 
 import styles from '@/styles/components/navigator.module.css';
 
-export default function NavContainer({ children, ...props }) {
+interface INavItem {
+  icon: string
+  name: string
+  link: string
+};
+interface INavContainer {
+  children?: ReactNode
+  activeLink?: boolean
+  items: INavItem[]
+  title: string
+}
+export default function NavContainer({ ...props }: INavContainer) {
 
   // console.log('activelink',props.activeLink)
   const [isShow, setShow] = useState(props.activeLink ? true : false);
   const { items } = props;
-  let chunkItems = chunkArray(items, 2);
+  const chunkItems = chunkArray(items, 2);
 
-  let itemList = chunkItems.map((rows, ii) => {
-    let colList = rows.map((col, iii) => {
+  const itemList = chunkItems.map((rows, ii) => {
+    const colList = rows.map((col, iii) => {
       return (<div key={"itemlistdivkey" + ii + "itemlistchild" + iii} className={styles.col} >
 
         <Link key={"linkkey" + ii} href={"/" + col.link}>
@@ -38,30 +49,30 @@ export default function NavContainer({ children, ...props }) {
 
   //let isShow = props.isActiveLink;
 
-  const onTitleClick = e => {
+  const onTitleClick = () => {
     //isShow = !isShow;
     setShow(!isShow);
   }
-  let icon = "";
-  switch (props.title) {
-    case "General":
-      icon = "home";
-      break;
-    case "People":
-      icon = "users";
-      break;
-    case "Role & Permission":
-      icon = "users-cog";
-      break;
-    case "SetUp":
-      icon = "cube";
-      break;
-    case "Location":
-      icon = "map-marked-alt";
-      break;
-    default:
-      break;
-  }
+  // let icon = "";
+  // switch (props.title) {
+  //   case "General":
+  //     icon = "home";
+  //     break;
+  //   case "People":
+  //     icon = "users";
+  //     break;
+  //   case "Role & Permission":
+  //     icon = "users-cog";
+  //     break;
+  //   case "SetUp":
+  //     icon = "cube";
+  //     break;
+  //   case "Location":
+  //     icon = "map-marked-alt";
+  //     break;
+  //   default:
+  //     break;
+  // }
   // <i className={ " fas fa-"+icon} style={{fontSize:20,color:"var(--white)"}} />
   return (
     <div className={styles.container}>

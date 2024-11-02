@@ -91,28 +91,26 @@ export default function IntroContainer({ ...props }) {
         <div className={styles.row}>
           <label>* Intro</label>
           <textarea
-            type="text"
             value={controller.intro}
             placeholder="Title"
             className={'textbox'}
             name="category_name"
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+            onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
               controller.setIntro(e.target.value)
             }}
-            rows="5"
+            rows={4}
           />
         </div>
         <div className={styles.row}>
           <label>* Description</label>
           <textarea
-            type="text"
             value={controller.description}
             placeholder="Title"
             className={'textbox'}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+            onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
               controller.setDescription(e.target.value)
             }}
-            rows="5"
+            rows={5}
           />
         </div>
       </div>

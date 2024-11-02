@@ -8,6 +8,21 @@ type TFileInfo = {
   content: string
 }
 
+interface TArticleDetail {
+  _id?: string,
+  article_id?: string,
+  type?: string,
+  asc_index?: number,
+  title?: string,
+  value?: string,
+  before_description?: string,
+  after_description?: string,
+  created_at?: string,
+  updated_at?: string,
+  deleted_at?: string,
+
+};
+
 function SubElements({ ...props }) {
   const { controller, articleDetail, index } = props;
   let elementValue = <>
@@ -77,12 +92,11 @@ function SubElements({ ...props }) {
         <div className={styles.fullColumn}>
           <label>Before Description</label><br />
           <textarea
-            type="text"
             value={articleDetail.before_description}
             placeholder="Before Description"
             className={'formControl textbox'}
             name="category_name"
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+            onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
               controller.updateArticleDetail(index, 'before_description', e.target.value)
             }}
           />
@@ -103,8 +117,7 @@ function SubElements({ ...props }) {
             value={articleDetail.after_description}
             placeholder="After Description"
             className={'formControl textbox'}
-            name="category_name"
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+            onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
               controller.updateArticleDetail(index, 'after_description', e.target.value)
             }}
           />
@@ -135,22 +148,22 @@ function SubElements({ ...props }) {
   </div>
 }
 
-type TArticleDetail = {
-  id?: number,
-  article_id?: number,
-  type?: number,
-  asc_index?: number,
-  title?: string,
-  value?: string,
-  before_description?: string,
-  after_description?: string,
-  created_at?: string,
-  updated_at?: string,
-  deleted_at?: string,
-};
+// type TArticleDetail = {
+//   id?: number,
+//   article_id?: number,
+//   type?: number,
+//   asc_index?: number,
+//   title?: string,
+//   value?: string,
+//   before_description?: string,
+//   after_description?: string,
+//   created_at?: string,
+//   updated_at?: string,
+//   deleted_at?: string,
+// };
 
 export default function DetailContainer({ ...props }) {
-  const listRef = useRef(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const { controller } = props;
   const { articleDetails } = controller;
 
@@ -160,8 +173,10 @@ export default function DetailContainer({ ...props }) {
     )
 
   useEffect(() => {
-    //3️⃣ bring the last item into view        
-    listRef.current.scrollTop = listRef.current.scrollHeight;
+    //3️⃣ bring the last item into view    
+    if (listRef.current !== null) {
+      listRef.current.scrollTop = listRef.current.scrollHeight;
+    }
   }, [articleDetails.length]);
 
   return <>

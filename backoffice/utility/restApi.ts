@@ -21,7 +21,7 @@ const makeRequest = async (method: TMethods, url: string, data: unknown) => {
   });
 }
 
-const upload = async (method: TMethods, url: string, data: unknown) => {
+const upload = async (method: TMethods, url: string, data: any) => {
   return await new Promise((resolve) => {
     const _url = publicRuntimeConfig.NEXT_PUBLIC_ApiDomain + url;
     fetch(_url, {

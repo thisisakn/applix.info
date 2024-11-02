@@ -1,6 +1,6 @@
-import Image from 'next/image'
-import React, { useEffect, useState } from "react";
-import getConfig from 'next/config';
+
+import React, { useState } from "react";
+// import getConfig from 'next/config';
 // const { publicRuntimeConfig } = getConfig();
 
 
@@ -10,13 +10,14 @@ import ArticleListContainer from '@/containers/articles/listArticle.container';
 
 // end custom
 
-interface IProps {
-  query: any
-}
+// interface IProps {
+//   query: any
+// }
 import { RestApi } from '@/utility/restApi';
 
-export async function getServerSideProps(context: IProps) {
-  const query = context.query;
+// export async function getServerSideProps(context: IProps) {
+export async function getServerSideProps() {
+  // const query = context.query;
   const parameters = {
     page_at: 1,
     orderBy: 1,
@@ -24,16 +25,16 @@ export async function getServerSideProps(context: IProps) {
     search: '',
   }
   const serverSideResult = await RestApi.post('api/v1/dashboard/article/list', parameters) //getData(_parameters, 'api/v1/dashboard/article/list');
-  console.log('serverSideResult', serverSideResult)
-  return { props: { query, serverSideResult } }
+
+  return { props: { serverSideResult } }
 
 }
 interface IArticleList {
-  query: unknown,
+  query?: unknown,
   serverSideResult: unknown
 }
 
-export default function ArticleList({ query, serverSideResult }: IArticleList) {
+export default function ArticleList({ serverSideResult }: IArticleList) {
   const header = {
     title: "Article List",
     description: "this is description",
@@ -42,11 +43,10 @@ export default function ArticleList({ query, serverSideResult }: IArticleList) {
   };
 
   const [_showLoadingBox, setShowLoadingBox] = useState(false);
-  const [data, setData] = useState(null);
   const [__searchWord, setSearchWord] = useState("");
-  const [__orderBy, setOrderBy] = useState(1);
-  const [__orderType, setOrderType] = useState("desc");
-  const [__pageAt, setPageAt] = useState(1);
+  // const [__orderBy, setOrderBy] = useState(1);
+  // const [__orderType, setOrderType] = useState("desc");
+  // const [__pageAt, setPageAt] = useState(1);
 
   const controller = {
     get searchWord() { return __searchWord; },
@@ -56,13 +56,13 @@ export default function ArticleList({ query, serverSideResult }: IArticleList) {
     set showLoadingBox(value) { setShowLoadingBox(value) },
 
 
-    onSearchChange: (e) => {
+    onSearchChange: (e: { target: { value: React.SetStateAction<string>; }; }) => {
       setSearchWord(e.target.value);
     },
-    onSearchClick: (e) => {
+    onSearchClick: () => {
       alert('hi')
     },
-    onPaginateClick: (e) => {
+    onPaginateClick: (e: { preventDefault: () => void; }) => {
       e.preventDefault();
 
       // setPageAt(i);

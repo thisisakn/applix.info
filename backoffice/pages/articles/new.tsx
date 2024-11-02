@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Swal from 'sweetalert2';
 
 // import getConfig from 'next/config';
@@ -7,11 +7,12 @@ import Swal from 'sweetalert2';
 import NewArticleContainer from '@/containers/articles/newArticle/newArticle.container';
 import { RestApi } from '@/utility/restApi';
 import { b64toBlob } from '@/utility/ajax.function'
-interface IProps {
-  query: any
-}
+// interface IProps {
+//   query: any
+// }
 
-export async function getServerSideProps(context: IProps) {
+// export async function getServerSideProps(context: IProps) {
+export async function getServerSideProps() {
   // const query = context.query;
   const parameters = {};
 
@@ -19,8 +20,16 @@ export async function getServerSideProps(context: IProps) {
   return { props: { serverSideCategoryList } }
 
 }
+type ICategory = {
+  _id: string,
+  name: string,
+  description: string,
+  meta: string,
+  parent_id: number,
+  deleted_at: string
+}
 interface INewArticle {
-  serverSideCategoryList: unknown
+  serverSideCategoryList: ICategory[]
 }
 type TArticle = {
   _id: string,
@@ -30,7 +39,9 @@ type TResult = {
   message: string,
   fileName: string,
 }
+
 export default function NewArticle({ serverSideCategoryList }: INewArticle) {
+  console.log('serverSideCategoryList', serverSideCategoryList)
   const header = {
     title: "Report List",
     description: "this is description",
@@ -39,9 +50,10 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
   };
 
   type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
+  // type TArticleDetailKey = "_id" | "article_id" | "type" | "asc_index" | "title" | "value" | "before_description" | "after_description" | "created_at" | "updated_at" | "deleted_at"
   interface TArticleDetail {
-    id?: number,
-    article_id?: number,
+    _id?: string,
+    article_id?: string,
     type?: string,
     asc_index?: number,
     title?: string,
@@ -58,14 +70,14 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
   const [_title, setTitle] = useState('');
   const [_articleImage, setArticleImage] = useState('');
   const [_link, setLink] = useState('');
-  const [_status, setStatus] = useState(1);
+  const [_status, setStatus] = useState<number>(1);
   const [_metaTag, setMetaTag] = useState('');
   const [_intro, setIntro] = useState('');
   const [_description, setDescription] = useState('');
   const [_categoryImage, setCategoryImage] = useState("")
-  const [_categoryImageFile, setCategoryImageFile] = useState(null);
+  const [_categoryImageFile, setCategoryImageFile] = useState<string>("");
   const [_activeTag, setActiveTag] = useState<TType>('infoElements');
-  const [_categoryList, setCategoryList] = useState(serverSideCategoryList);
+  const [_categoryList, setCategoryList] = useState<ICategory[]>(serverSideCategoryList);
   const [_selectedCategoryList, setSelectedCategoryList] = useState<string[]>([]);
   const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>([
     {
@@ -99,7 +111,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
     setLink(value: string) { setLink(value.replace(' ', '-')) },
 
     get status() { return _status },
-    setStatus(value) { setStatus(value) },
+    setStatus(value: number) { setStatus(value) },
 
     get metaTag() { return _metaTag },
     setMetaTag(value: string) { setMetaTag(value) },
@@ -120,7 +132,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
     setActiveTag(value: TType) { setActiveTag(value) },
 
     get categoryList() { return _categoryList },
-    setCategoryList(value) { setCategoryList(value) },
+    setCategoryList(value: ICategory[]) { setCategoryList(value) },
 
     get selectedCategoryList() { return _selectedCategoryList },
     setSelectedCategoryList(value: string[]) { setSelectedCategoryList(value) },
@@ -185,7 +197,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
           });
         }
         else {
-          const result: TArticle = await controller.submitArticleCategory() as TArticle;
+          await controller.submitArticleCategory() as TArticle;
           controller.setActiveTag('detailsElements')
         }
       }
@@ -197,10 +209,13 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       _articleDetails.splice(index, 1);
       setArticleDetails([..._articleDetails.splice(index, 1)]);
     },
-    updateArticleDetail(index: number, key: string, value: string | number) {
-      const details = [..._articleDetails];
-      details[index][key] = value;
-      setArticleDetails(details);
+    updateArticleDetail<T>(index: number, key: keyof T, value: T[keyof T]) {
+      const details: T[] = [..._articleDetails] as T[];
+
+      if (index >= 0 && index < _articleDetails.length) {
+        details[index][key] = value;
+      }
+      setArticleDetails(details as TArticleDetail[]);
     },
     async upload(fileInfo: TFileInfo) {
       const block = fileInfo.content.split(";");
@@ -238,7 +253,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       return result;
     },
     async submitArticleDetail(index: number) {
-      const selectedElement = _articleDetails[index];
+      const selectedElement = { ..._articleDetails[index], articleId: _id };
       const result: TArticle = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement) as TArticle
       // setId(result._id);
       controller.updateArticleDetail(index, '_id', result._id)

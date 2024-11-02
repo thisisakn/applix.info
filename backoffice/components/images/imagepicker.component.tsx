@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 import styles from '@/styles/components/imagepicker.module.css';
 
 export default function ImagePicker({ ...props }) {
 
-  const textInput = useRef(null);
+  // const textInput = useRef(null);
 
   // let dimension = props.dimension || 200;
   // const { imgWidth, imgHeight } = props;
@@ -12,35 +12,43 @@ export default function ImagePicker({ ...props }) {
   const imgHeight = props.imgHeight || '200px';
 
 
-  const inputFileRef = useRef(null);
-  const imageContainer = useRef(null);
+  const inputFileRef = useRef<HTMLInputElement>(null);
+  const imageContainer = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     async function LoadImage() {
       if (props.image && imageContainer) {
         //alert(props.image);
-        imageContainer.current.style.backgroundImage = "url('" + props.image + "')";
+        if (imageContainer.current != null) {
+          imageContainer.current.style.backgroundImage = "url('" + props.image + "')";
+        }
+
       }
     }
     LoadImage()
 
 
   })
-  const pickerOnChange = (e) => {
+  const pickerOnChange = (e: { preventDefault: () => void; }) => {
     e.preventDefault();
-    readURL(inputFileRef.current, imageContainer.current);
+    if (inputFileRef.current != null && imageContainer.current != null) {
+      readURL(inputFileRef.current, imageContainer.current);
+    }
     // props.onImageUpload(inputFileRef.current);
   }
-  const btnClick = (e) => {
+  const btnClick = (e: { preventDefault: () => void; }) => {
     e.preventDefault();
-    inputFileRef.current.click();
+    if (inputFileRef.current != null) {
+      inputFileRef.current.click();
+    }
+
   }
 
-  const readURL = (input, divContainer) => {
+  const readURL = (input: HTMLInputElement, divContainer: HTMLDivElement) => {
     // let uploadFilebase64 = "";
     // let uploadFilebase64Name = "";
     // let index = 0;
-    if (input.files && input.files[0]) {
+    if (input && input.files && input.files[0]) {
       const file = input.files[0];
       // console.log(file);
       // props.setImageFile(file);
@@ -48,44 +56,50 @@ export default function ImagePicker({ ...props }) {
       if (file.type.match('image.*')) {
         const reader = new FileReader();
         // uploadFilebase64Name = file.name;
-        reader.onload = function (e) {
+        reader.onload = function (e: ProgressEvent<FileReader>) {
           // parent component will handle setfileinfo
 
 
-          const image = new Image();
-          image.onload = function () {
-            // Resize the image
-            const canvas = document.createElement('canvas');
-            const max_size = 540; // TODO : pull max size from a site config
-            let width = image.width
-            let height = image.height;
-            if (width > height) {
-              if (width > max_size) {
-                height *= max_size / width;
-                width = max_size;
-              }
-            } else {
-              if (height > max_size) {
-                width *= max_size / height;
-                height = max_size;
-              }
-            }
-            canvas.width = width;
-            canvas.height = height;
-            canvas.getContext('2d').drawImage(image, 0, 0, width, height);
-            // const dataUrl = canvas.toDataURL('image/jpeg');
+          const image: HTMLImageElement = new Image() as HTMLImageElement;
+          // image.onload = function () {
+          //   // Resize the image
+          //   const canvas: HTMLCanvasElement = document.createElement('canvas') as HTMLCanvasElement;
+          //   const max_size = 540; // TODO : pull max size from a site config
+          //   let width = image.width
+          //   let height = image.height;
+          //   if (width > height) {
+          //     if (width > max_size) {
+          //       height *= max_size / width;
+          //       width = max_size;
+          //     }
+          //   } else {
+          //     if (height > max_size) {
+          //       width *= max_size / height;
+          //       height = max_size;
+          //     }
+          //   }
+          //   canvas.width = width;
+          //   canvas.height = height;
+          //   canvas.getContext('2d').drawImage(image, 0, 0, width, height);
 
 
-            // uploadFilebase64 = dataUrl;
+          //   // const dataUrl = canvas.toDataURL('image/jpeg');
 
+
+          //   // uploadFilebase64 = dataUrl;
+
+          // }
+          if (image.src != null && e.target != null) {
+            image.src = e.target.result as string;
+
+
+
+            divContainer.style.backgroundImage = "url('" + e.target.result + "')";
+            // props.setState({ pickerImg: e.target.result });
+            // props.setCategoryImage(e.target.result);
+            // props.setFileInfo({ name: file.name, content: e.target.result })
+            props.callBack({ name: file.name, content: e.target.result });
           }
-          image.src = e.target.result;
-
-          divContainer.style.backgroundImage = "url('" + e.target.result + "')";
-          // props.setState({ pickerImg: e.target.result });
-          // props.setCategoryImage(e.target.result);
-          // props.setFileInfo({ name: file.name, content: e.target.result })
-          props.callBack({ name: file.name, content: e.target.result });
 
         }
 
