@@ -28,10 +28,10 @@ export class SaveArticlevalidator extends Validator {
     this.input(image, 'image')
       .required("Image is required.");
 
-    const callBack = () => {
+    // const callBack = () => {
 
-    }
-    this.custom(callBack)
+    //}
+    // this.custom(callBack)
     // .custom("Image is required.", () => {
     //   console.log('executed call back')
     // });

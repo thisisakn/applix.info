@@ -81,24 +81,7 @@ export default function DashboardLayout({ children, ...props }: Props) {
   const NavigationToggle = () => {
     alert('haha');
   }
-  // let NavigationList: string | number | bigint | boolean | React.ReactElement<any, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | Promise<React.AwaitedReactNode> | React.JSX.Element[] | null | undefined = [];
 
-  // for (const key: TNavigationKey in navigations) {
-  //   NavigationList.push(
-  //     <NavContainer key={key + "navcontainer"} activeLink={
-  //       (navigations[key].find(element => element.link == head.activeLink) ? true : false)
-  //     }
-  //       title={key} items={navigations[key]} />
-  //   );
-  // }
-  // Object.keys(navigations).forEach(key => {
-  //   NavigationList.push(
-  //     <NavContainer key={key + "navcontainer"} activeLink={
-  //       (navigations[key as TNavigationKey].find(element => element.link == head.activeLink) ? true : false)
-  //     }
-  //       title={key} items={navigations[key as TNavigationKey]} />
-  //   );
-  // })
   let NavigationList = Object.keys(navigations).map((key) => {
     return <NavContainer key={key + "navcontainer"} activeLink={
       (navigations[key as TNavigationKey].find(element => element.link == head.activeLink) ? true : false)
@@ -113,9 +96,6 @@ export default function DashboardLayout({ children, ...props }: Props) {
         <title>{head.title || "Admin Dashboard"}</title>
         <base href={publicRuntimeConfig.NEXT_PUBLIC_AppDomain} />
         <meta name="description" content={head.description || "This is Admin Dashboard"} />
-
-
-
       </Head>
       <div>
         {props.dialogBox}

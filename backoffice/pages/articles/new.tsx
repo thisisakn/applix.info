@@ -48,7 +48,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
     title: "Report List",
     description: "this is description",
     pageName: "Report : List",
-    activeLink: "article"
+    activeLink: "articles"
   };
 
   type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
