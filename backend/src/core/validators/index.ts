@@ -8,36 +8,40 @@ export interface IValidator {
   [key: string]: TFunctions | any
 }
 
+const executeFun = async (fun: any, ...arg: any[]) => await fun(...arg);
+
 export default class Validator {
   [key: string]: any
   private $inputValue: TAny[] = [];
   private $attribute: string = '';
   private $message: { [key: string]: any } = {};
   private $isValidate: boolean = true;
+  private $operation: Promise<any>[] = []
 
   constructor() {
-    for (const [key, fn] of Object.entries(functions)) {
-      console.log('key', key, 'fn', fn)
-      this[key] = function (...value: any[]) {
-        let result = true;
-        const executeFun = (fun: any, ...arg: any[]) => fun(...arg);
-
-        if (value.length == 0) result = executeFun(fn, this.$inputValue)
-        else if (value.length == 1) result = executeFun(fn, this.$inputValue) // need to put default error message
-        else result = executeFun(fn, ...[this.$inputValue, ...value]);
-
-        if (!result) {
-
-          let errorMessage: string = value.length === 0
-            ? `${key} function : Losing Error Message Here.`
-            : value[value.length - 1];
-
-          this.$isValidate = false;
-          if (!(this.$attribute in this.$message)) {
-            this.$message[this.$attribute] = []
+    for (const [funName, fn] of Object.entries(functions)) {
+      console.log('funName, fn', funName, fn)
+      this[funName] = function (...parameter: any[]) {
+        console.log('funName,parameter', funName, parameter)
+        this.$operation.push(new Promise(async resolved => {
+          const attribute = this.$attribute;
+          if (parameter.length === 0 || parameter.length === 1) {
+            // no error message
+            const result = await executeFun(fn, this.$inputValue)
+            resolved({ attribute, operationStatus: result, message: 'this is no error message' });
           }
-          (this.$message[this.$attribute] as Array<string>).push(errorMessage);
-        }
+          // else if (parameter.length == 1) {
+          //   // include message
+          //   const result = await executeFun(fn, this.$inputValue)
+          //   resolved({ operationStatus: result, message: 'this is no error message' });
+          // }
+          else {
+            // include message and additional value
+            const result = await executeFun(fn, ...[this.$inputValue, ...parameter]);
+            resolved({ attribute, operationStatus: result, message: 'haha' });
+          }
+          //const result = await fn(this.$inputValue,)
+        }));
         return this;
       }
     }
@@ -53,9 +57,29 @@ export default class Validator {
     return this;
   }
 
-  isValidate(): boolean {
-    return this.$isValidate;
+  async isValidate(): Promise<boolean> {
+    console.log('operations', this.$operation);
+    this.$operation
+    await Promise.all(this.$operation).then((promiseValue: any) => {
+      console.log('promiseValue', promiseValue)
+      promiseValue.forEach((pv: { operationStatus: Boolean, message: string, attribute: string }) => {
+        if (pv.operationStatus == false) {
+          console.log('msg=>>>>>', pv.operationStatus)
+          // this.$isValidate = false;
+          // this.$isValidate = false;
+          // this.setValidate(false)
+          if (!(pv.attribute in this.$message)) {
+            this.$message[pv.attribute] = []
+          }
+          (this.$message[pv.attribute] as Array<string>).push(pv.message);
+        }
+      });
+
+    })
+    console.log('this.$message', this.$message)
+    return Object.keys(this.$message).length === 0;
   }
+
   setValidate(tf: boolean): void {
     this.$isValidate = tf;
   }

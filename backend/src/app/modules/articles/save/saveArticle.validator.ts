@@ -1,7 +1,7 @@
 import Validator from '@/core/validators';
 
 export class SaveArticlevalidator extends Validator {
-  validate(input: any) {
+  async validate(input: any) {
     const { req: { body: { _id, title, status, metaTag, intro, description, image, link } } } = input;
 
     this.input(title, 'title')
@@ -36,7 +36,9 @@ export class SaveArticlevalidator extends Validator {
     //   console.log('executed call back')
     // });
 
-    if (!this.isValidate()) {
+    const result = await this.isValidate();
+    console.log('fffff', result)
+    if (!result) {
       throw {
         code: 400,
         msg: this.message()
