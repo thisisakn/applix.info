@@ -15,7 +15,6 @@ export default class Validator {
   private $inputValue: TAny[] = [];
   private $attribute: string = '';
   private $message: { [key: string]: any } = {};
-  private $isValidate: boolean = true;
   private $operation: Promise<any>[] = []
 
   constructor() {

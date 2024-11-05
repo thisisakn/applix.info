@@ -15,7 +15,7 @@ const makeRequest = async (method: TMethods, url: string, data: unknown) => {
       method: method
     })
       .then(async (res) => {
-        console.log('res=>', res)
+        // console.log('res=>', res)
         // if (res.status === 400) {
         //   // process.exit(1)
         //   // throw { statusCode: 400, msg: res.json() }
@@ -26,7 +26,7 @@ const makeRequest = async (method: TMethods, url: string, data: unknown) => {
         // }
         const data = await res.json();
         if (res.status === 200) {
-          console.log('200')
+          // console.log('200')
           return { statusCode: res.status, data: data }
         }
         else {

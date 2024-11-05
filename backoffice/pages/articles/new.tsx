@@ -1,49 +1,28 @@
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
-
-import { TApiResponse, TDic } from '@/types';
-// import getConfig from 'next/config';
-// const { publicRuntimeConfig } = getConfig();
-
+import { TApiResponse, TDic, TArticle, ICategory, TArticleDetail } from '@/types';
 import NewArticleContainer from '@/containers/articles/newArticle/newArticle.container';
 import { RestApi } from '@/utility/restApi';
-import { b64toBlob } from '@/utility/ajax.function'
-// interface IProps {
-//   query: any
-// }
+import { b64toBlob } from '@/utility/ajax.function';
 
-// export async function getServerSideProps(context: IProps) {
 export async function getServerSideProps() {
-  // const query = context.query;
   const parameters = {};
-
-  const serverSideCategoryList = await RestApi.post('api/v1/dashboard/category/list', parameters) //getData(_parameters, 'api/v1/dashboard/article/list');
+  const result = await RestApi.post('api/v1/dashboard/category/list', parameters) as TApiResponse<TArticle>
+  const serverSideCategoryList = result.data;
   return { props: { serverSideCategoryList } }
+}
 
-}
-type ICategory = {
-  _id: string,
-  name: string,
-  description: string,
-  meta: string,
-  parent_id: number,
-  deleted_at: string
-}
-interface INewArticle {
+interface IProps {
   serverSideCategoryList: ICategory[]
 }
 
-type TArticle = {
-  _id: string,
-  intro: string
-}
 type TResult = {
   message: string,
   fileName: string,
 }
 
 
-export default function NewArticle({ serverSideCategoryList }: INewArticle) {
+export default function NewArticle({ serverSideCategoryList }: IProps) {
   const header = {
     title: "Report List",
     description: "this is description",
@@ -52,21 +31,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
   };
 
   type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
-  // type TArticleDetailKey = "_id" | "article_id" | "type" | "asc_index" | "title" | "value" | "before_description" | "after_description" | "created_at" | "updated_at" | "deleted_at"
-  interface TArticleDetail {
-    _id?: string,
-    article_id?: string,
-    type?: string,
-    asc_index?: number,
-    title?: string,
-    value?: string,
-    before_description?: string,
-    after_description?: string,
-    created_at?: string,
-    updated_at?: string,
-    deleted_at?: string,
 
-  };
   const [_showLoadingBox, setShowLoadingBox] = useState(false);
   const [_id, setId] = useState('');
   const [_title, setTitle] = useState('');
@@ -84,7 +49,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
   const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>([
     {
       type: 'code',
-      asc_index: 1,
+      asc_index: 0,
       title: '',
       value: '',
       before_description: '',
@@ -144,26 +109,28 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
       setArticleDetails(value)
     },
 
-    addArticleDetail() {
+    async addArticleDetail() {
       const addMore = () => {
         const details: TArticleDetail[] = [..._articleDetails, {
           type: 'code',
           asc_index: _articleDetails.length,
-          title: '',
+          title: 'xxxxx',
           value: '',
           before_description: '',
           after_description: '',
-        }]
-        setArticleDetails(details)
-      }
+        }];
+        setArticleDetails(details);
+        return details;
+      };
       if (_articleDetails.length === 0) {
         addMore();
+
+        // return true;
       }
       else {
         const lastIndex = _articleDetails.length - 1;
         const lastElement = _articleDetails[lastIndex];
-
-        if (lastElement.value === '') {
+        if (lastElement.value == '') {
           Swal.fire({
             title: "Validation!",
             text: "Please fill up all necessary inputs",
@@ -172,7 +139,9 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
         }
         else {
           addMore();
+          // return true;
         }
+
       }
     },
     async clickNext() {
@@ -185,8 +154,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
           });
         }
         else {
-          await controller.submitArticle() as TArticle;
-
+          await controller.submitArticle() as unknown as TArticle;
         }
       }
       else if (_activeTag === 'categoryElements') {
@@ -253,7 +221,6 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
         const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TApiResponse<TArticle>
         if (result.statusCode == 200) {
           const data: TArticle = result.data as TArticle;
-          // setId(result._id);
           setId(data._id);
           controller.setIntro(data.intro)
           controller.setActiveTag('categoryElements')
@@ -270,21 +237,22 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
             html: htmlMessage.join('<br/>'),
             icon: "error"
           });
-
         }
-
       }
       catch (e) {
         alert(e)
       }
-
     },
     async submitArticleDetail(index: number) {
-      const selectedElement = { ..._articleDetails[index], articleId: _id };
-      const result: TArticle = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement) as TArticle
-      // setId(result._id);
-      controller.updateArticleDetail(index, '_id', result._id)
-      return result;
+      const lastElement = _articleDetails[index];
+      if (lastElement.value != '') {
+        const selectedElement = { ..._articleDetails[index], articleId: _id };
+        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement) as TApiResponse<TArticle>;
+        controller.updateArticleDetail(index, '_id', result.data?._id);
+        return result;
+      }
+
+
     },
 
     async submitArticleCategory() {
@@ -293,7 +261,7 @@ export default function NewArticle({ serverSideCategoryList }: INewArticle) {
         categories: _selectedCategoryList.map((_id) => ({ categoryId: _id }))
       }
       const result: TArticle = await RestApi.post('api/v1/dashboard/article/attach/category', payLoad) as TArticle
-      setId(result._id);
+      // setId(result._id);
       return result;
     }
   }

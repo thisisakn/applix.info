@@ -34,9 +34,10 @@ class SaveArticleDetail<T extends Record<string, any>> {
 
   async attachToArticle(articleId: ObjectId, articleDetailId: ObjectId) {
     const article = new Article({} as any as IArticle);
-    const articleResult = await article.findOneById(articleId);
+    const articleResult = await article.findOneById(articleId) as IArticle;
     let articleDetails: any[] = [];
-    if (articleResult.articleDetails) {
+    console.log('articleResult', articleResult)
+    if (articleResult && articleResult.articleDetails) {
       const hasRecord = articleResult.articleDetails
         // .find((obj: { articleDetailId: ObjectId }) => new ObjectId(obj.articleDetailId) === new ObjectId(articleDetailId))
         .find((obj: { articleDetailId: ObjectId }) => obj.articleDetailId == articleDetailId)

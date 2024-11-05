@@ -66,6 +66,7 @@ export class MongodbModel<T> {
   async findOneById(_id: ObjectId) {
     const doc: Collection = await getCollection(this.constructor.name);
     const result: any[] = await doc.find({ '_id': new ObjectId(_id) }).toArray();
+    console.log('findOneById', this.constructor.name, result, _id)
     if (result.length === 0) {
       return null;
     }

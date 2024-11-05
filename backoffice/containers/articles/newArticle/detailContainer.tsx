@@ -3,28 +3,11 @@ import styles from './detailContainer.module.css';
 
 import Btn from '@/components/buttons/btn.component';
 import ImagePicker from '@/components/images/imagepicker.component';
-type TFileInfo = {
-  name: string,
-  content: string
-}
-
-interface TArticleDetail {
-  _id?: string,
-  article_id?: string,
-  type?: string,
-  asc_index?: number,
-  title?: string,
-  value?: string,
-  before_description?: string,
-  after_description?: string,
-  created_at?: string,
-  updated_at?: string,
-  deleted_at?: string,
-
-};
+import { TArticleDetail, TFileInfo } from '@/types'
+import { Capitalize } from '@/utility'
 
 function SubElements({ ...props }) {
-  const { controller, articleDetail, index } = props;
+  const { controller, articleDetail, index, isLastIndex } = props;
   let elementValue = <>
     <label>Value</label><br />
     <input
@@ -44,9 +27,40 @@ function SubElements({ ...props }) {
       imgHeight="300px"
     />
   }
+  if (articleDetail.type === 'code' || articleDetail.type === 'text') {
+    elementValue = <>
+      <label>{Capitalize(articleDetail.type)}</label><br />
+      <textarea
+        value={articleDetail.value}
+        placeholder="Value"
+        className={'formControl textbox'}
+        name="category_name"
+        onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
+          controller.updateArticleDetail(index, 'value', e.target.value);
+        }}
+        rows={4}
+      />
+    </>
+  }
+
+  let saveAndAdd = <></>
+  if (isLastIndex) {
+    saveAndAdd = <Btn
+      caption="Save & Add More Article Detail"
+      btnType="btn-primary"
+      icon="plus"
+      clickEvent={async () => {
+        // controller.addArticleDetail((details: TArticleDetail[]) => controller.submitArticleDetail(details, index));
+        console.log('index,', index, articleDetail)
+        await controller.submitArticleDetail(index)
+        controller.addArticleDetail();
+
+
+      }}
+    />
+  }
 
   return <div key={'subdetail' + index} className={styles.detailContainer}>
-
     <div className={styles.detailContainerLeft}>
       <div className={styles.row}>
         <div className={styles.divInput}>
@@ -67,9 +81,7 @@ function SubElements({ ...props }) {
             value={articleDetail.title}
             placeholder="Title"
             className={'formControl textbox'}
-            name="category_name"
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-              // controller.setLink(e.target.value)
               controller.updateArticleDetail(index, 'title', e.target.value)
             }}
           />
@@ -103,7 +115,6 @@ function SubElements({ ...props }) {
         </div>
       </div>
 
-
       <div className={styles.row}>
         <div className={styles.fullColumn}>
           {elementValue}
@@ -136,54 +147,41 @@ function SubElements({ ...props }) {
         caption="Save"
         btnType="btn-green"
         icon="save"
-        clickEvent={() => controller.submitArticleDetail(index)}
+        clickEvent={() => {
+          controller.submitArticleDetail(index)
+        }
+        }
       />
-      <Btn
-        caption="Save & Add More Article Detail"
-        btnType="btn-primary"
-        icon="plus"
-        clickEvent={controller.addArticleDetail}
-      />
+
+      {saveAndAdd}
     </div>
   </div>
 }
-
-// type TArticleDetail = {
-//   id?: number,
-//   article_id?: number,
-//   type?: number,
-//   asc_index?: number,
-//   title?: string,
-//   value?: string,
-//   before_description?: string,
-//   after_description?: string,
-//   created_at?: string,
-//   updated_at?: string,
-//   deleted_at?: string,
-// };
 
 export default function DetailContainer({ ...props }) {
   const listRef = useRef<HTMLDivElement>(null);
   const { controller } = props;
   const { articleDetails } = controller;
-
+  // console.log('articleDetails', articleDetails.length)
   const articleDetailElement =
-    articleDetails.map((articleDetail: TArticleDetail, index: number) =>
-      <SubElements key={'subElm' + index} controller={controller} articleDetail={articleDetail} index={index} ></SubElements>
-    )
-
-  useEffect(() => {
-    //3️⃣ bring the last item into view    
-    if (listRef.current !== null) {
-      listRef.current.scrollTop = listRef.current.scrollHeight;
+    articleDetails.map((articleDetail: TArticleDetail, index: number) => {
+      // console.log('index', index)
+      return <SubElements key={'subElm' + index} controller={controller} isLastIndex={index + 1 === articleDetails.length} articleDetail={articleDetail} index={index} ></SubElements>
     }
-  }, [articleDetails.length]);
+
+    )
+  // console.log('articleDetailElement', controller.articleDetails, articleDetails, articleDetailElement)
+  // useEffect(() => {
+  //   //3️⃣ bring the last item into view    
+  //   if (listRef.current !== null) {
+  //     listRef.current.scrollTop = listRef.current.scrollHeight;
+  //   }
+  // }, [articleDetails.length]);
 
   return <>
     <div className={styles.articleDetailMainContainer}>
       <div key={'articleDetailListContainer'} className={styles.articleDetailListContainer} ref={listRef}>
         {articleDetailElement}
-
       </div>
 
     </div>

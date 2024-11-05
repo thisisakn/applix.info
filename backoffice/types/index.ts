@@ -8,15 +8,36 @@ export type TApiResponse<T> = {
   message?: TDic
 }
 
+export type TArticle = {
+  _id: string,
+  intro: string
+}
 
-// {
-//   "statusCode": 400,
-//   "message": {
-//       "title": [
-//           "Title should be at lease 10 characters"
-//       ],
-//       "intro": [
-//           "Intro is required."
-//       ]
-//   }
-// }
+export interface TArticleDetail {
+  _id?: string,
+  article_id?: string,
+  type?: string,
+  asc_index?: number,
+  title?: string,
+  value?: string,
+  before_description?: string,
+  after_description?: string,
+  created_at?: string,
+  updated_at?: string,
+  deleted_at?: string,
+
+};
+
+export type ICategory = {
+  _id: string,
+  name: string,
+  description: string,
+  meta: string,
+  parent_id: number,
+  deleted_at: string
+}
+
+export type TFileInfo = {
+  name: string,
+  content: string
+}

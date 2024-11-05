@@ -1,5 +1,4 @@
 import MainLayout from '@/layouts/mainLayout';
-
 import IntroContainer from './introContainer';
 import CategoryListContainer from './categoryListContainer';
 import DetailContainer from './detailContainer';
@@ -7,6 +6,7 @@ import DetailContainer from './detailContainer';
 import Btn from '@/components/buttons/btn.component';
 import styles from '@/styles/page.new.module.css';
 
+type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
 
 export default function NewArticleContainer({ ...props }) {
   const { controller, header } = props;
@@ -14,8 +14,6 @@ export default function NewArticleContainer({ ...props }) {
 
   const activeTagCssName = [styles.divTab, styles.divTabActive].join(' ');
   const inactiveTagCssName = [styles.divTab].join(' ');
-
-  type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
 
   const Tags = {
     infoElements: <IntroContainer controller={controller} />,
@@ -30,22 +28,6 @@ export default function NewArticleContainer({ ...props }) {
       caption="Next"
       btnType="btn-primary"
       icon="step-forward"
-      // clickEvent={async () => {
-      //   //'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements'
-      //   // if (controller.activeTag === 'infoElements') {
-      //   //   const result = await controller.submitArticle();
-      //   //   console.log('result', result)
-      //   //   controller.setActiveTag('categoryElements')
-
-      //   // }
-      //   // else if (controller.activeTag === 'categoryElements') {
-      //   //   controller.setActiveTag('detailsElements')
-      //   // }
-      //   // else if (controller.activeTag === 'detailsElements') {
-      //   //   controller.setActiveTag('previewElements')
-      //   // }
-
-      // }}
       clickEvent={controller.clickNext}
     />
     : <></>
@@ -56,7 +38,6 @@ export default function NewArticleContainer({ ...props }) {
       btnType="btn-primary"
       icon="step-backward"
       clickEvent={() => {
-        //'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements'
         if (controller.activeTag === 'categoryElements') {
           controller.setActiveTag('infoElements')
         }
@@ -108,23 +89,11 @@ export default function NewArticleContainer({ ...props }) {
       <div className={styles.divBody}>
         {ActiveContainer}
       </div>
-
       <line className={styles.divLine} />
-
       <footer className={styles.divFooter}>
-
         {previousButton}
 
         {nextButton}
-
-        {/* <Btn
-          caption="Save"
-          btnType="btn-green"
-          icon="plus-circle"
-          clickEvent={() => {
-            document.location = `/articles/new`;
-          }}
-        /> */}
       </footer>
 
     </main>
