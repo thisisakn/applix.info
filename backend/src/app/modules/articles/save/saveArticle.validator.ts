@@ -1,17 +1,69 @@
+import { ObjectId } from 'mongodb';
 import Validator from '@/core/validators';
+import Article, { IArticle } from '@/app/models/article.models';
 
-export class SaveArticlevalidator extends Validator {
+export class SaveArticleValidator extends Validator {
   async validate(input: any) {
     const { req: { body: { _id, title, status, metaTag, intro, description, image, link } } } = input;
 
     this.input(title, 'title')
-      // .isPureString('it is not pure')
       .minLength(10, 'Title should be at lease 10 characters')
-      // .maxLength(10, 'mix value must be 20')
-      .required();
+      .required()
+      .custom(async () => {
+        let query: any[] = [];
+        if (_id) {
+          query = [
+            {
+              $match: {
+                "$and": [
+                  { "_id": { $ne: new ObjectId(_id) } },
+                  { "title": title }
+                ]
+              }
+            }
+          ]
+        }
+        else {
+          query = [
+            {
+              $match: {
+                title: title,
+              },
+            }
+          ]
+        }
+        const article: any[] = await (new Article({} as any as IArticle)).aggregate(query)
+        return article.length == 0;
+      }, 'The title already existed in the records.')
+      .custom(async () => {
+        let query: any[] = [];
+        if (_id) {
+          query = [
+            {
+              $match: {
+                "$and": [
+                  { "_id": { $ne: new ObjectId(_id) } },
+                  { "link": link }
+                ]
+              }
+            }
+          ]
+        }
+        else {
+          query = [
+            {
+              $match: {
+                link: link,
+              },
+            }
+          ]
+        }
+        const article: any[] = await (new Article({} as any as IArticle)).aggregate(query)
+        return article.length == 0;
+      }, 'The link already existed in the records.')
 
     this.input(status, 'status')
-      .isPureString()
+      // .isPureString()
       // .minLength(6, 'min value must be 6')
       .required('hay ');
 
@@ -28,16 +80,8 @@ export class SaveArticlevalidator extends Validator {
     this.input(image, 'image')
       .required("Image is required.");
 
-    // const callBack = () => {
-
-    //}
-    // this.custom(callBack)
-    // .custom("Image is required.", () => {
-    //   console.log('executed call back')
-    // });
-
     const result = await this.isValidate();
-    console.log('fffff', result)
+
     if (!result) {
       throw {
         code: 400,

@@ -3,14 +3,14 @@ import { HTTP_STATUS_CODE } from '@/config';
 
 import { Validate } from '@/core/decorators';
 
-import saveArticle, { SaveArticlevalidator } from '@/app/modules/articles/save/saveArticle';
+import saveArticle, { SaveArticleValidator } from '@/app/modules/articles/save/saveArticle';
 import saveArticleDetail from '@/app/modules/articles/saveArticleDetail/saveArticleDetail';
 import attachCategories from '@/app/modules/articles/attachCategories/attachCategories';
 import getAllArticles from '@/app/modules/articles/getall/getAllArticles';
 import attachArticleDetails from '@/app/modules/articles/attachArticleDetails/attachArticleDetails';
 
 export default class ArticleDashboardController {
-  @Validate<SaveArticlevalidator>(SaveArticlevalidator)
+  @Validate<SaveArticleValidator>(SaveArticleValidator)
   static async saveArticle(req: Request, res: Response) {
     const { _id, title, status, metaTag, intro, description, image, link } = req.body;
     const input = { _id, title, status, metaTag, intro, description, image, link };

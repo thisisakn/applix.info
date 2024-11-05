@@ -3,7 +3,7 @@ import * as functions from './functions';
 export * from './functions';
 
 type TFunctions = typeof functions[keyof typeof functions];
-
+type ICallback = () => Promise<boolean>
 export interface IValidator {
   [key: string]: TFunctions | any
 }
@@ -20,25 +20,25 @@ export default class Validator {
 
   constructor() {
     for (const [funName, fn] of Object.entries(functions)) {
-      console.log('funName, fn', funName, fn)
       this[funName] = function (...parameter: any[]) {
-        console.log('funName,parameter', funName, parameter)
         this.$operation.push(new Promise(async resolved => {
           const attribute = this.$attribute;
-          if (parameter.length === 0 || parameter.length === 1) {
+          if (parameter.length === 0) {
             // no error message
             const result = await executeFun(fn, this.$inputValue)
-            resolved({ attribute, operationStatus: result, message: 'this is no error message' });
+            resolved({ attribute, operationStatus: result, message: 'invalid' });
           }
-          // else if (parameter.length == 1) {
-          //   // include message
-          //   const result = await executeFun(fn, this.$inputValue)
-          //   resolved({ operationStatus: result, message: 'this is no error message' });
-          // }
+          else if (parameter.length == 1) {
+            // include message
+            const msg: string = parameter[parameter.length - 1];
+            const result = await executeFun(fn, this.$inputValue)
+            resolved({ operationStatus: result, message: msg });
+          }
           else {
             // include message and additional value
             const result = await executeFun(fn, ...[this.$inputValue, ...parameter]);
-            resolved({ attribute, operationStatus: result, message: 'haha' });
+            const msg: string = parameter[parameter.length - 1];
+            resolved({ attribute, operationStatus: result, message: msg });
           }
           //const result = await fn(this.$inputValue,)
         }));
@@ -47,8 +47,13 @@ export default class Validator {
     }
   }
 
-  custom() {
-
+  custom(callBack: ICallback, msg: string | null) {
+    this.$operation.push(new Promise(async resolved => {
+      const attribute = this.$attribute;
+      const result: boolean = await callBack();
+      resolved({ attribute, operationStatus: result, message: msg || 'invalid' });
+    }));
+    return this;
   }
 
   input(value: TAny[], attribute?: string): Validator {
@@ -58,16 +63,9 @@ export default class Validator {
   }
 
   async isValidate(): Promise<boolean> {
-    console.log('operations', this.$operation);
-    this.$operation
     await Promise.all(this.$operation).then((promiseValue: any) => {
-      console.log('promiseValue', promiseValue)
       promiseValue.forEach((pv: { operationStatus: Boolean, message: string, attribute: string }) => {
         if (pv.operationStatus == false) {
-          console.log('msg=>>>>>', pv.operationStatus)
-          // this.$isValidate = false;
-          // this.$isValidate = false;
-          // this.setValidate(false)
           if (!(pv.attribute in this.$message)) {
             this.$message[pv.attribute] = []
           }
@@ -76,7 +74,6 @@ export default class Validator {
       });
 
     })
-    console.log('this.$message', this.$message)
     return Object.keys(this.$message).length === 0;
   }
 
