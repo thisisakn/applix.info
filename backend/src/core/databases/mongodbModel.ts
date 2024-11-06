@@ -92,6 +92,7 @@ export class MongodbModel<T> {
   async aggregate(query: any) {
     const doc: Collection = await getCollection(this.constructor.name)
     const result = await doc.aggregate(query).toArray();
+    console.log('aggregate', result)
     return result;
   }
 }

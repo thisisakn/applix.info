@@ -27,6 +27,7 @@ const _orderBy = [
 export default function ArticleListContainer({ ...props }) {
   const { header, showLoadingBox, articleList, controller } = props;
   const { data, paginate } = articleList;
+  console.log('paginate', paginate)
   type TArticle = {
     _id: string,
     title: string,

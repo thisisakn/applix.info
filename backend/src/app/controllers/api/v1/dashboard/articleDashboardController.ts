@@ -53,7 +53,7 @@ export default class ArticleDashboardController {
 
     // const result = await attachCategories.execute(input);
     const result = await getAllArticles.execute();
-
+    console.log('result', result)
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 }

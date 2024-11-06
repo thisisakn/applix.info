@@ -228,7 +228,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
         }
         else {
           const message: TDic = result.message as TDic;
-          let htmlMessage: string[] = [];
+          const htmlMessage: string[] = [];
           Object.keys(message).map((key) => {
             htmlMessage.push(`${key} : ${(message[key] as string[]).join('<br/>')}`)
           })
