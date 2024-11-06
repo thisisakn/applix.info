@@ -96,6 +96,7 @@ export default routers
           // .addRoute([POST], '/list', [getArticleList])
           .addRoute([POST], '/list', [ArticleDashboardController.getAllArticles])
           .addRoute([POST], '/save', [ArticleDashboardController.saveArticle])
+          .addRoute([POST], '/detail', [ArticleDashboardController.getDetail])
           .addRoute([POST], '/detail/save', [ArticleDashboardController.saveArticleDetail])
           .addRoute([POST], '/attach/category', [ArticleDashboardController.attachCategory])
         return routers;

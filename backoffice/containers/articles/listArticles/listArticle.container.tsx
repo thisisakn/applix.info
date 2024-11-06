@@ -4,7 +4,7 @@ import Image from 'next/image'
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
-import { TArticle } from '@/types';
+import { TArticle, TCategory } from '@/types';
 import { dateFormat } from '@/utility/dateformat.function';
 import MainLayout from '@/layouts/mainLayout';
 
@@ -24,9 +24,11 @@ const OrderBy = [
 export default function ArticleListContainer({ ...props }) {
   const { header, showLoadingBox, articleList, controller } = props;
   const { data, paginate } = articleList;
-  console.log('paginate', paginate)
-
+  console.log('data', data)
   const articleRow = data.map((x: TArticle, i: number) => {
+    const categories = x.categories.map((category: TCategory) => {
+      return <div>{category.name}</div>
+    })
     return (
       <tr key={"keytr" + i}>
         <td style={{ width: "13%" }}>{x._id}</td>
@@ -38,9 +40,9 @@ export default function ArticleListContainer({ ...props }) {
             alt={x.title}
           /></td>
         <td style={{ width: "20%" }}>&nbsp;&nbsp;{x.title}</td>
-        <td style={{ textAlign: 'center', width: 150 }}> 0</td>
-        <td style={{ textAlign: 'center', width: '15%' }}> {dateFormat(x.created_at, "yyyy-MM-dd h:mm:tt")}</td>
-        <td style={{ width: "12%" }}>&nbsp;&nbsp;{dateFormat(x.updated_at, "yyyy-MM-dd h:mm:tt")}</td>
+        <td style={{ textAlign: 'center', width: 150 }}> {categories}</td>
+        <td style={{ textAlign: 'center', width: '15%' }}> {dateFormat(x.createdAt, "yyyy-MM-dd h:mm tt")}</td>
+        <td style={{ width: "12%" }}>&nbsp;&nbsp;{dateFormat(x.updatedAt, "yyyy-MM-dd h:mm tt")}</td>
         <td style={{ padding: 5, width: '10%' }}>
           <div style={{ marginBottom: 5 }}>
             <Btn

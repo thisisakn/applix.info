@@ -7,6 +7,7 @@ import saveArticle, { SaveArticleValidator } from '@/app/modules/articles/save/s
 import saveArticleDetail from '@/app/modules/articles/saveArticleDetail/saveArticleDetail';
 import attachCategories from '@/app/modules/articles/attachCategories/attachCategories';
 import getAllArticles from '@/app/modules/articles/getall/getAllArticles';
+import getDetail from '@/app/modules/articles/getDetail/getDetail';
 import attachArticleDetails from '@/app/modules/articles/attachArticleDetails/attachArticleDetails';
 
 export default class ArticleDashboardController {
@@ -17,6 +18,15 @@ export default class ArticleDashboardController {
 
     const result = await saveArticle.execute(input);
 
+    res.status(HTTP_STATUS_CODE.OK).json(result)
+  }
+
+  static async getDetail(req: Request, res: Response) {
+    const { _id } = req.body;
+    const input = { _id };
+
+    // const result = await attachCategories.execute(input);
+    const result = await getDetail.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 
@@ -55,4 +65,13 @@ export default class ArticleDashboardController {
     const result = await getAllArticles.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
+
+  // static async getArticleDetail(req: Request, res: Response) {
+  //   const { _id } = req.body;
+  //   const input = { _id };
+
+  //   // const result = await attachCategories.execute(input);
+  //   const result = await getAllArticles.execute(input);
+  //   res.status(HTTP_STATUS_CODE.OK).json(result)
+  // }
 }

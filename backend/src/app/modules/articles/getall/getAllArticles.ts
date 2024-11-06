@@ -1,12 +1,11 @@
 import { isNumber } from '@/app/utilities';
 import Article, { IArticle } from '@/app/models/article.models';
-import { ObjectId } from 'mongodb';
 interface IProps {
-  pageAt: number,
+  pageAt?: number,
   searchWord?: string
 }
 
-const PAGE_LIMIT = 2;
+const PAGE_LIMIT = 10;
 class GetAllArticles {
   async execute(input: IProps) {
 
@@ -61,19 +60,18 @@ class GetAllArticles {
     });
 
     // for pagination
-    // const paginationPageAt: number = Number(page) + 1;
     const paginationPageAt = page;
     const fromPage: number = PAGE_LIMIT * page;
     query.push({
       $facet: {
-        data: [{ $skip: fromPage }, { $limit: PAGE_LIMIT }],
+        data: [{ $sort: { createdAt: -1 } }, { $skip: fromPage }, { $limit: PAGE_LIMIT }],
         paginate: [
           {
             $count: 'total',
           },
           {
             $addFields: {
-              pageAt: paginationPageAt,
+              pageAt: paginationPageAt + 1,
               totalPages: {
                 $ceil: {
                   $divide: ['$total', PAGE_LIMIT],

@@ -8,15 +8,6 @@ export type TApiResponse<T> = {
   message?: TDic
 }
 
-export type TArticle = {
-  _id: string,
-  title: string,
-  image: string,
-  intro: string,
-  created_at: string,
-  updated_at: string,
-
-}
 
 export interface TArticleDetail {
   _id?: string,
@@ -33,7 +24,7 @@ export interface TArticleDetail {
 
 };
 
-export type ICategory = {
+export type TCategory = {
   _id: string,
   name: string,
   description: string,
@@ -45,4 +36,19 @@ export type ICategory = {
 export type TFileInfo = {
   name: string,
   content: string
+}
+
+
+export type TArticle = {
+  _id: string,
+  title: string,
+  link: string,
+  metaTag: string,
+  description: string,
+  image: string,
+  intro: string,
+  createdAt: string,
+  updatedAt: string,
+  categories: TCategory[],
+  articleDetails: TArticleDetail[]
 }
