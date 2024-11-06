@@ -12,7 +12,8 @@ interface IProps {
 
 interface IServerSideProps {
   query: {
-    pageAt?: number
+    pageAt?: number,
+    searchWord?: string
   }
 
 }
@@ -20,12 +21,12 @@ interface IServerSideProps {
 // export async function getServerSideProps(context: IProps) {
 export async function getServerSideProps(props: IServerSideProps) {
   console.log('props', props)
-  const { pageAt } = props.query;
+  const { pageAt, searchWord } = props.query;
   const parameters = {
-    pageAt: pageAt || 1,
+    pageAt: (pageAt || 1) as number,
     orderBy: 1,
     orderType: 'desc',
-    search: '',
+    searchWord: searchWord,
   }
   const result = await RestApi.post('api/v1/dashboard/article/list', parameters) as TApiResponse<TArticle>
   const articleList = result.data;

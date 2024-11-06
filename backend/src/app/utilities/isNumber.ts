@@ -1,0 +1,1 @@
+export const isNumber = (n: string | number): boolean => { return !isNaN(parseFloat(n as string)) && !isNaN(n as number - 0) }

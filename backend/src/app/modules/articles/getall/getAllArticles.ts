@@ -1,125 +1,91 @@
+import { isNumber } from '@/app/utilities';
 import Article, { IArticle } from '@/app/models/article.models';
-// import { ObjectId } from 'mongodb';
+import { ObjectId } from 'mongodb';
 interface IProps {
-  pageAt: number
+  pageAt: number,
+  searchWord?: string
 }
+
+const PAGE_LIMIT = 2;
 class GetAllArticles {
   async execute(input: IProps) {
 
     const result = await this.query(input);
-    // let data = [];
-    // let pagination = {};
     if (result.length >= 1) {
       const { data, paginate: [paginate] } = result[0];
-      return { data, paginate }
+      if (data.length >= 1) {
+        return { data, paginate }
+      }
+      return { data: [], paginate: { pageAt: 0, totalPages: 0 } }
     }
     else {
-      return { data: [], paginate: {} }
+      return { data: [], paginate: { pageAt: 0, totalPages: 0 } }
     }
-    // return result.length >= 1 ? result[0] : {};
   }
 
   async query(input: IProps) {
-    const { pageAt } = input;
-    const count = 2;
-    const page = (typeof pageAt == 'number' ? pageAt : 1 || 1) - 1;
-    console.log('page', page)
-    return await (new Article({} as any as IArticle)).aggregate([
-      // {
-      //   $match: {
-      //     _id: new ObjectId("6723add82e95bb512fa2b312"),
-      //   },
-      // },
-      // {
-      //   $count: "passing_scores"
-      // },
-      // {
-      //   // $facet: {
-      //   //   paginatedResults: [{ $skip: 1 }, { $limit: 1 }],
-      //   //   totalCount: [
-      //   //     {
-      //   //       $count: 'count',
-      //   //     }
-      //   //   ]
-      //   // }
-      //   $count: "Total"
-      // },
-      {
-        $lookup: {
-          from: "Category",
-          localField: "categories.categoryId",
-          foreignField: "_id",
-          pipeline: [
-            {
-              $match: {
-                deleted_at: { $exists: false }
-              }
-            }
-          ],
-          as: "categories",
-        },
+    const { pageAt, searchWord } = input;
+    let page = 0;
+    if (pageAt) {
+      page = isNumber(pageAt) ? pageAt : 1 || 1;
+      if (page >= 1) page = page - 1;
+      else if (page < 1) page = 0;
+    }
 
+    const query = [];
+
+    if (searchWord) {
+      query.push({
+        $match: {
+          'title': { $regex: searchWord },
+        },
+      }
+      )
+    }
+
+    // for category
+    query.push({
+      $lookup: {
+        from: "Category",
+        localField: "categories.categoryId",
+        foreignField: "_id",
+        pipeline: [
+          {
+            $match: {
+              deleted_at: { $exists: false }
+            }
+          }
+        ],
+        as: "categories",
       },
-      {
-        $facet: {
-          data: [{ $skip: count * page }, { $limit: count }],
-          paginate: [
-            {
-              $count: 'total',
-            },
-            {
-              $addFields: {
-                pageAt: page + 1,
-                totalPages: {
-                  // $floor: {
-                  //   $divide: ['$total', count],
-                  // },
-                  $ceil: {
-                    $divide: ['$total', count],
-                  },
-                  // $divide: ['$total', count],
+    });
+
+    // for pagination
+    // const paginationPageAt: number = Number(page) + 1;
+    const paginationPageAt = page;
+    const fromPage: number = PAGE_LIMIT * page;
+    query.push({
+      $facet: {
+        data: [{ $skip: fromPage }, { $limit: PAGE_LIMIT }],
+        paginate: [
+          {
+            $count: 'total',
+          },
+          {
+            $addFields: {
+              pageAt: paginationPageAt,
+              totalPages: {
+                $ceil: {
+                  $divide: ['$total', PAGE_LIMIT],
                 },
               },
             },
-          ],
-          // paginate: {
-
-          //   $count: 'total',
-          //   // },
-          //   // {
-          //   $addFields: {
-          //     pageAt: page,
-          //     totalPages: {
-          //       // $floor: {
-          //       //   $divide: ['$total', count],
-          //       // },
-          //       $ceil: {
-          //         $divide: ['$total', count],
-          //       },
-          //       // $divide: ['$total', count],
-          //     },
-          //   },
-          //   // },
-          // },
-        },
+          },
+        ],
       },
-      // {
-      //   $lookup: {
-      //     from: "ArticleDetail",
-      //     localField: "articleDetails.articleDetailId",
-      //     foreignField: "_id",
-      //     pipeline: [
-      //       {
-      //         $match: {
-      //           deleted_at: { $exists: false }
-      //         }
-      //       }
-      //     ],
-      //     as: "articleDetails",
-      //   },
+    });
 
-      // },
-    ]);
+    return await (new Article({} as any as IArticle)).aggregate(query);
   }
 }
 

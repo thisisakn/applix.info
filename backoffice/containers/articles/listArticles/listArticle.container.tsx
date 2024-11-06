@@ -102,9 +102,9 @@ export default function ArticleListContainer({ ...props }) {
         <div className={styles.mainContainerBody}>
           <Pagination
             paginate={paginate}
-            styles={styles}
+            // styles={styles}
             root={"/articles/"}
-            page_at={paginate?.page_at || 1}
+            // page_at={paginate?.page_at || 1}
             clickEvent={controller.searchComponent.onPaginateClick}
           />
 

@@ -48,12 +48,11 @@ export default class ArticleDashboardController {
   }
 
   static async getAllArticles(req: Request, res: Response) {
-    const { pageAt } = req.body;
-    const input = { pageAt };
+    const { pageAt, searchWord } = req.body;
+    const input = { pageAt, searchWord };
 
     // const result = await attachCategories.execute(input);
     const result = await getAllArticles.execute(input);
-    console.log('result', result)
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 }
