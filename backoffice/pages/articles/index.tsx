@@ -1,60 +1,54 @@
 
 import React, { useState } from "react";
-// import getConfig from 'next/config';
-// const { publicRuntimeConfig } = getConfig();
+import { TApiResponse, TArticle } from '@/types';
 
-
-// start
-import ArticleListContainer from '@/containers/articles/listArticle.container';
-// end
-
-// end custom
-
-// interface IProps {
-//   query: any
-// }
+import ArticleListContainer from '@/containers/articles/listArticles/listArticle.container';
 import { RestApi } from '@/utility/restApi';
+
+interface IProps {
+  query?: unknown,
+  articleList: TArticle[]
+}
 
 // export async function getServerSideProps(context: IProps) {
 export async function getServerSideProps() {
-  // const query = context.query;
   const parameters = {
     page_at: 1,
     orderBy: 1,
     orderType: 'desc',
     search: '',
   }
-  const serverSideResult = await RestApi.post('api/v1/dashboard/article/list', parameters) //getData(_parameters, 'api/v1/dashboard/article/list');
-
-  return { props: { serverSideResult } }
-
-}
-interface IArticleList {
-  query?: unknown,
-  serverSideResult: unknown
+  const result = await RestApi.post('api/v1/dashboard/article/list', parameters) as TApiResponse<TArticle>
+  const articleList = result.data;
+  return { props: { articleList } }
 }
 
-export default function ArticleList({ serverSideResult }: IArticleList) {
+export default function ArticleList({ articleList }: IProps) {
   const header = {
     title: "Article List",
     description: "this is description",
     pageName: "Article : List",
-    activeLink: "article"
+    activeLink: "articles"
   };
 
   const [_showLoadingBox, setShowLoadingBox] = useState(false);
   const [__searchWord, setSearchWord] = useState("");
-  // const [__orderBy, setOrderBy] = useState(1);
-  // const [__orderType, setOrderType] = useState("desc");
+  const [__orderBy, setOrderBy] = useState(1);
+  const [__orderType, setOrderType] = useState("desc");
   // const [__pageAt, setPageAt] = useState(1);
 
   const controller = {
     get searchWord() { return __searchWord; },
-    set searchWord(value) { setSearchWord(value) },
+    setSearchWord(value: string) { setSearchWord(value) },
 
     get showLoadingBox() { return _showLoadingBox },
-    set showLoadingBox(value) { setShowLoadingBox(value) },
+    setShowLoadingBox(value: boolean) { setShowLoadingBox(value) },
 
+    get getOrderBy() { return __orderBy },
+    setOrderBy(value: number) { setOrderBy(value) },
+
+    get getOrderType() { return __orderType },
+    setOrderType(value: string) { setOrderType(value) },
 
     onSearchChange: (e: { target: { value: React.SetStateAction<string>; }; }) => {
       setSearchWord(e.target.value);
@@ -64,25 +58,13 @@ export default function ArticleList({ serverSideResult }: IArticleList) {
     },
     onPaginateClick: (e: { preventDefault: () => void; }) => {
       e.preventDefault();
-
-      // setPageAt(i);
-      // let _parameters = {
-      //   page_at: 1,
-      //   orderBy: __orderBy,
-      //   orderType: __orderType,
-      //   search: __searchWord
-      // };
-
-
-      // // let data = await getData(_parameters, _serviceName);
-      // // setData(data)
     }
   };
 
   return (
     <ArticleListContainer
       header={header}
-      serverSideResult={serverSideResult}
+      articleList={articleList}
       controller={controller}
     ></ArticleListContainer>
   )

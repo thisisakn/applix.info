@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
@@ -20,14 +20,13 @@ import styles from '@/styles/page.list.module.css';
 
 const _orderBy = [
   { "value": 1, "name": "Article ID" },
-  { "value": 2, "name": "Article Title" }
+  { "value": 2, "name": "Article Title" },
+  { "value": 3, "name": "Creation Date" }
 ];
 
-// import ListController from '@/controllers/articles/list.controller';
-
 export default function ArticleListContainer({ ...props }) {
-  const { header, showLoadingBox, serverSideResult, controller } = props;
-  const { data, paginate } = serverSideResult;
+  const { header, showLoadingBox, articleList, controller } = props;
+  const { data, paginate } = articleList;
   type TArticle = {
     _id: string,
     title: string,
@@ -38,10 +37,9 @@ export default function ArticleListContainer({ ...props }) {
   const articleRow = data.map((x: TArticle, i: number) => {
     return (
       <tr key={"keytr" + i}>
-        <td style={{ width: "7%" }}>{x._id}</td>
-        <td style={{ width: "10%" }}>&nbsp;&nbsp;
+        <td style={{ width: "13%" }}>{x._id}</td>
+        <td style={{ width: "7%" }}>&nbsp;&nbsp;
           <Image
-            // src={publicRuntimeConfig.NEXT_PUBLIC_ImageDomain + x.image + '-100' + x.file_extenstion}
             src={publicRuntimeConfig.NEXT_PUBLIC_ImageDomain + x.image}
             width={50}
             height={50}
@@ -50,10 +48,8 @@ export default function ArticleListContainer({ ...props }) {
         <td style={{ width: "20%" }}>&nbsp;&nbsp;{x.title}</td>
         <td style={{ textAlign: 'center', width: 150 }}> 0</td>
         <td style={{ textAlign: 'center', width: '15%' }}> {dateFormat(x.created_at, "yyyy-MM-dd h:mm:tt")}</td>
-        <td style={{ width: "15%" }}>&nbsp;&nbsp;{dateFormat(x.updated_at, "yyyy-MM-dd h:mm:tt")}</td>
+        <td style={{ width: "12%" }}>&nbsp;&nbsp;{dateFormat(x.updated_at, "yyyy-MM-dd h:mm:tt")}</td>
         <td style={{ padding: 5, width: '10%' }}>
-
-
           <div style={{ marginBottom: 5 }}>
             <Btn
               caption="Detail"
@@ -85,13 +81,13 @@ export default function ArticleListContainer({ ...props }) {
         <div className={styles.mainContainerHead}>
           <div className={styles.mainContainerHeadLeft}>
 
-            {/* <OrderByBox
+            <OrderByBox
               orderby={
                 _orderBy
               }
-              onOrderByChange={(e) => { setOrderBy(e.target.value) }}
-              onOrderTypeChange={(e) => { setOrderType(e.target.value) }}
-            /> */}
+            // onOrderByChange={(e) => { setOrderBy(e.target.value) }}
+            // onOrderTypeChange={(e) => { setOrderType(e.target.value) }}
+            />
 
             <SearchBox
 
