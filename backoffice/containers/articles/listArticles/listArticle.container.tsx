@@ -1,14 +1,11 @@
 
 import React from "react";
+import Image from 'next/image'
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
-import Image from 'next/image'
-// import Swal from 'sweetalert2';
-
-// import { getData, deleteData } from '@/utility/ajax.function';
+import { TArticle } from '@/types';
 import { dateFormat } from '@/utility/dateformat.function';
-// // begin custom
 import MainLayout from '@/layouts/mainLayout';
 
 import SearchBox from '@/components/searchbox/search.component';
@@ -18,7 +15,7 @@ import Btn from '@/components/buttons/btn.component';
 
 import styles from '@/styles/page.list.module.css';
 
-const _orderBy = [
+const OrderBy = [
   { "value": 1, "name": "Article ID" },
   { "value": 2, "name": "Article Title" },
   { "value": 3, "name": "Creation Date" }
@@ -28,13 +25,7 @@ export default function ArticleListContainer({ ...props }) {
   const { header, showLoadingBox, articleList, controller } = props;
   const { data, paginate } = articleList;
   console.log('paginate', paginate)
-  type TArticle = {
-    _id: string,
-    title: string,
-    image: string,
-    created_at: string,
-    updated_at: string,
-  }
+
   const articleRow = data.map((x: TArticle, i: number) => {
     return (
       <tr key={"keytr" + i}>
@@ -83,18 +74,16 @@ export default function ArticleListContainer({ ...props }) {
           <div className={styles.mainContainerHeadLeft}>
 
             <OrderByBox
-              orderby={
-                _orderBy
-              }
+              orderby={OrderBy}
             // onOrderByChange={(e) => { setOrderBy(e.target.value) }}
             // onOrderTypeChange={(e) => { setOrderType(e.target.value) }}
             />
 
             <SearchBox
 
-              onChange={controller.onSearchChange}
+              onChange={controller.searchComponent.onSearchChange}
 
-              onSearchClick={controller.onSearchClick}
+              onSearchClick={controller.searchComponent.onSearchClick}
               searchWord={controller.searchWord || ""}
             />
 
@@ -114,9 +103,9 @@ export default function ArticleListContainer({ ...props }) {
           <Pagination
             paginate={paginate}
             styles={styles}
-            root={"/article/"}
+            root={"/articles/"}
             page_at={paginate?.page_at || 1}
-            clickEvent={controller.onPaginateClick}
+            clickEvent={controller.searchComponent.onPaginateClick}
           />
 
           <table className={styles.tblListing}>

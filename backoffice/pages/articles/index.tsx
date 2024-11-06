@@ -10,10 +10,19 @@ interface IProps {
   articleList: TArticle[]
 }
 
+interface IServerSideProps {
+  query: {
+    pageAt?: number
+  }
+
+}
+
 // export async function getServerSideProps(context: IProps) {
-export async function getServerSideProps() {
+export async function getServerSideProps(props: IServerSideProps) {
+  console.log('props', props)
+  const { pageAt } = props.query;
   const parameters = {
-    page_at: 1,
+    pageAt: pageAt || 1,
     orderBy: 1,
     orderType: 'desc',
     search: '',
@@ -50,15 +59,25 @@ export default function ArticleList({ articleList }: IProps) {
     get getOrderType() { return __orderType },
     setOrderType(value: string) { setOrderType(value) },
 
-    onSearchChange: (e: { target: { value: React.SetStateAction<string>; }; }) => {
-      setSearchWord(e.target.value);
+    searchComponent: {
+      onSearchChange: (e: { target: { value: React.SetStateAction<string>; }; }) => {
+        setSearchWord(e.target.value);
+      },
+
+      onSearchClick: () => {
+
+        alert(__searchWord)
+      },
+      onPaginateClick: (e: React.MouseEvent<HTMLElement>, i: number) => {
+        e.preventDefault();
+        // alert(i)
+        // alert(__searchWord)
+        document.location = `articles?pageAt=${i}`
+      }
     },
-    onSearchClick: () => {
-      alert('hi')
-    },
-    onPaginateClick: (e: { preventDefault: () => void; }) => {
-      e.preventDefault();
-    }
+
+
+
   };
 
   return (

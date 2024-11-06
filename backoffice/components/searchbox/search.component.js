@@ -8,11 +8,11 @@ const styles = {
     borderRadius: 5,
     marginLeft: 20
   },
-  textbox: {
+  textBox: {
     border: '1px solid var(--theme)',
     borderRadius: 5,
     padding: 5,
-    width: 300,
+    // width: 300,
   },
   btn: {
     borderTopRightRadius: 5,
@@ -32,9 +32,9 @@ export default function SearchBox({ ...props }) {
       <input
         type="text"
         value={props.searchWord || ""}
-        style={styles.textbox}
+        style={styles.textBox}
         placeholder="Search..."
-        name="txtsearch"
+        name="txtSearch"
         onChange={props.onChange}
       />
       <span style={styles.btn} onClick={(e) => props.onSearchClick(e)}>

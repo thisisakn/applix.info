@@ -1,9 +1,12 @@
 import Article, { IArticle } from '@/app/models/article.models';
 // import { ObjectId } from 'mongodb';
+interface IProps {
+  pageAt: number
+}
 class GetAllArticles {
-  async execute() {
+  async execute(input: IProps) {
 
-    const result = await this.query();
+    const result = await this.query(input);
     // let data = [];
     // let pagination = {};
     if (result.length >= 1) {
@@ -16,10 +19,11 @@ class GetAllArticles {
     // return result.length >= 1 ? result[0] : {};
   }
 
-  async query() {
+  async query(input: IProps) {
+    const { pageAt } = input;
     const count = 2;
-    const page = 0;
-
+    const page = (typeof pageAt == 'number' ? pageAt : 1 || 1) - 1;
+    console.log('page', page)
     return await (new Article({} as any as IArticle)).aggregate([
       // {
       //   $match: {
@@ -65,7 +69,7 @@ class GetAllArticles {
             },
             {
               $addFields: {
-                pageAt: page,
+                pageAt: page + 1,
                 totalPages: {
                   // $floor: {
                   //   $divide: ['$total', count],

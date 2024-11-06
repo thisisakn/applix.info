@@ -51,7 +51,7 @@ function SubElements({ ...props }) {
       icon="plus"
       clickEvent={async () => {
         // controller.addArticleDetail((details: TArticleDetail[]) => controller.submitArticleDetail(details, index));
-        console.log('index,', index, articleDetail)
+        // console.log('index,', index, articleDetail)
         await controller.submitArticleDetail(index)
         controller.addArticleDetail();
 

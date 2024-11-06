@@ -15,8 +15,6 @@ export default function LoadingBox({ ...props }) {
   }, [props.showLoadingBox]);
 
   if (showLoadingBox) {
-
-
     return (
       <div className={styles.mainContainer}>
         <div className={styles.innerContainer}>

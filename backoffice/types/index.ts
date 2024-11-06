@@ -10,7 +10,12 @@ export type TApiResponse<T> = {
 
 export type TArticle = {
   _id: string,
-  intro: string
+  title: string,
+  image: string,
+  intro: string,
+  created_at: string,
+  updated_at: string,
+
 }
 
 export interface TArticleDetail {

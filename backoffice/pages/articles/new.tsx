@@ -174,10 +174,12 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
         controller.setActiveTag('previewElements')
       }
     },
+
     removeArticleDetail(index: number) {
       _articleDetails.splice(index, 1);
       setArticleDetails([..._articleDetails.splice(index, 1)]);
     },
+
     updateArticleDetail<T>(index: number, key: keyof T, value: T[keyof T]) {
       const details: T[] = [..._articleDetails] as T[];
 
@@ -186,6 +188,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
       }
       setArticleDetails(details as TArticleDetail[]);
     },
+
     async upload(fileInfo: TFileInfo) {
       const block = fileInfo.content.split(";");
       // Get the content type of the image
@@ -198,14 +201,17 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
 
       return await RestApi.upload('api/v1/dashboard/image/upload', payLoad) as TResult;
     },
+
     async uploadImage(fileInfo: TFileInfo) {
       const result: TResult = await controller.upload(fileInfo) as TResult;
       setArticleImage(result.fileName)
     },
+
     async uploadArticleDetail(fileInfo: TFileInfo, index: number) {
       const result: TResult = await this.upload(fileInfo) as TResult;
       this.updateArticleDetail(index, 'value', result.fileName);
     },
+
     async submitArticle() {
       const payLoad = {
         _id: _id,
@@ -243,6 +249,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
         alert(e)
       }
     },
+
     async submitArticleDetail(index: number) {
       const lastElement = _articleDetails[index];
       if (lastElement.value != '') {
@@ -251,8 +258,6 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
         controller.updateArticleDetail(index, '_id', result.data?._id);
         return result;
       }
-
-
     },
 
     async submitArticleCategory() {
@@ -261,7 +266,6 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
         categories: _selectedCategoryList.map((_id) => ({ categoryId: _id }))
       }
       const result: TArticle = await RestApi.post('api/v1/dashboard/article/attach/category', payLoad) as TArticle
-      // setId(result._id);
       return result;
     }
   }
