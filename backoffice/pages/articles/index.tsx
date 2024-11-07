@@ -1,5 +1,8 @@
 
 import React, { useState } from "react";
+import getConfig from 'next/config';
+const { publicRuntimeConfig } = getConfig();
+
 import { TApiResponse, TArticle } from '@/types';
 
 import ArticleListContainer from '@/containers/articles/listArticles/listArticle.container';
@@ -36,7 +39,7 @@ export async function getServerSideProps(props: IServerSideProps) {
 }
 
 export default function ArticleList({ articleList, query }: IProps) {
-  const { searchWord, pageAt } = query;
+  const { searchWord } = query;
   const header = {
     title: "Article List",
     description: "this is description",
@@ -51,6 +54,8 @@ export default function ArticleList({ articleList, query }: IProps) {
   // const [__pageAt, setPageAt] = useState(1);
 
   const controller = {
+    get imageDomain() { return publicRuntimeConfig.NEXT_PUBLIC_ImageDomain },
+
     get searchWord() { return __searchWord; },
     setSearchWord(value: string) { setSearchWord(value) },
 

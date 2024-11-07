@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
+import getConfig from 'next/config';
+const { publicRuntimeConfig } = getConfig();
+
 import { TApiResponse, TDic, TArticle, TCategory, TArticleDetail } from '@/types';
 import NewArticleContainer from '@/containers/articles/newArticle/newArticle.container';
 import { RestApi } from '@/utility/restApi';
@@ -36,6 +39,7 @@ type TResult = {
 
 export default function NewArticle({ serverSideCategoryList, serverSideArticle }: IProps) {
   console.log('serverSideArticle', serverSideArticle)
+  const articleCategories = serverSideArticle.categories.map((category: TCategory) => category._id);
   const header = {
     title: "Report List",
     description: "this is description",
@@ -48,7 +52,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
   const [_showLoadingBox, setShowLoadingBox] = useState(false);
   const [_id, setId] = useState(serverSideArticle._id);
   const [_title, setTitle] = useState(serverSideArticle.title);
-  const [_articleImage, setArticleImage] = useState('');
+  const [_articleImage, setArticleImage] = useState(serverSideArticle.image);
   const [_link, setLink] = useState(serverSideArticle.link);
   const [_status, setStatus] = useState<number>(1);
   const [_metaTag, setMetaTag] = useState(serverSideArticle.metaTag);
@@ -57,8 +61,8 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
   const [_categoryImage, setCategoryImage] = useState("")
   const [_categoryImageFile, setCategoryImageFile] = useState<string>("");
   const [_activeTag, setActiveTag] = useState<TType>('infoElements');
-  const [_categoryList, setCategoryList] = useState<ICategory[]>(serverSideCategoryList);
-  const [_selectedCategoryList, setSelectedCategoryList] = useState<string[]>([]);
+  const [_categoryList, setCategoryList] = useState<TCategory[]>(serverSideCategoryList);
+  const [_selectedCategoryList, setSelectedCategoryList] = useState<string[]>(articleCategories);
   const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>(serverSideArticle.articleDetails);
 
   type TFileInfo = {
@@ -67,6 +71,8 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
   }
 
   const controller = {
+    get imageDomain() { return publicRuntimeConfig.NEXT_PUBLIC_ImageDomain },
+
     get showLoadingBox() { return _showLoadingBox },
     setShowLoadingBox(value: boolean) { setShowLoadingBox(value) },
 
@@ -103,7 +109,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
     setActiveTag(value: TType) { setActiveTag(value) },
 
     get categoryList() { return _categoryList },
-    setCategoryList(value: ICategory[]) { setCategoryList(value) },
+    setCategoryList(value: TCategory[]) { setCategoryList(value) },
 
     get selectedCategoryList() { return _selectedCategoryList },
     setSelectedCategoryList(value: string[]) { setSelectedCategoryList(value) },

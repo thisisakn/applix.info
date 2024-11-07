@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
-import { TApiResponse, TDic, TArticle, ICategory, TArticleDetail } from '@/types';
+import getConfig from 'next/config';
+const { publicRuntimeConfig } = getConfig();
+
+import { TApiResponse, TDic, TArticle, TCategory, TArticleDetail } from '@/types';
 import NewArticleContainer from '@/containers/articles/newArticle/newArticle.container';
 import { RestApi } from '@/utility/restApi';
 import { b64toBlob } from '@/utility/ajax.function';
@@ -13,14 +16,13 @@ export async function getServerSideProps() {
 }
 
 interface IProps {
-  serverSideCategoryList: ICategory[]
+  serverSideCategoryList: TCategory[]
 }
 
 type TResult = {
   message: string,
   fileName: string,
 }
-
 
 export default function NewArticle({ serverSideCategoryList }: IProps) {
   const header = {
@@ -44,7 +46,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
   const [_categoryImage, setCategoryImage] = useState("")
   const [_categoryImageFile, setCategoryImageFile] = useState<string>("");
   const [_activeTag, setActiveTag] = useState<TType>('infoElements');
-  const [_categoryList, setCategoryList] = useState<ICategory[]>(serverSideCategoryList);
+  const [_categoryList, setCategoryList] = useState<TCategory[]>(serverSideCategoryList);
   const [_selectedCategoryList, setSelectedCategoryList] = useState<string[]>([]);
   const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>([
     {
@@ -63,6 +65,8 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
   }
 
   const controller = {
+    get imageDomain() { return publicRuntimeConfig.NEXT_PUBLIC_ImageDomain },
+
     get showLoadingBox() { return _showLoadingBox },
     setShowLoadingBox(value: boolean) { setShowLoadingBox(value) },
 
@@ -99,7 +103,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
     setActiveTag(value: TType) { setActiveTag(value) },
 
     get categoryList() { return _categoryList },
-    setCategoryList(value: ICategory[]) { setCategoryList(value) },
+    setCategoryList(value: TCategory[]) { setCategoryList(value) },
 
     get selectedCategoryList() { return _selectedCategoryList },
     setSelectedCategoryList(value: string[]) { setSelectedCategoryList(value) },
@@ -124,8 +128,6 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
       };
       if (_articleDetails.length === 0) {
         addMore();
-
-        // return true;
       }
       else {
         const lastIndex = _articleDetails.length - 1;
@@ -139,7 +141,6 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
         }
         else {
           addMore();
-          // return true;
         }
 
       }

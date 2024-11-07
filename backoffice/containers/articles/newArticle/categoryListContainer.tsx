@@ -25,6 +25,7 @@ export default function CategoryListContainer({ ...props }) {
     }
     return (categoryList || []).map((category: ICategory) => {
       const id = 'checkbox' + category.name;
+      console.log('selectedCategoryList', selectedCategoryList)
       return <div key={id} className={`${styles.row} ${styles.leftRight} ${styles.marginTop20px}`}>
         <div className={styles.col50}>
           <input type="checkbox" id={id} value={category._id} onChange={(e) => {

@@ -23,6 +23,7 @@ function SubElements({ ...props }) {
   if (articleDetail.type === 'image') {
     elementValue = <ImagePicker
       callBack={(fileInfo: TFileInfo) => { controller.uploadArticleDetail(fileInfo, index) }}
+      image={controller.imageDomain + articleDetail.value}
       imgWidth="500px"
       imgHeight="300px"
     />
@@ -60,7 +61,7 @@ function SubElements({ ...props }) {
     />
   }
 
-  return <div key={'subdetail' + index} className={styles.detailContainer}>
+  return <div key={'subDetail' + index} className={styles.detailContainer}>
     <div className={styles.detailContainerLeft}>
       <div className={styles.row}>
         <div className={styles.divInput}>
@@ -171,12 +172,12 @@ export default function DetailContainer({ ...props }) {
 
     )
   // console.log('articleDetailElement', controller.articleDetails, articleDetails, articleDetailElement)
-  // useEffect(() => {
-  //   //3️⃣ bring the last item into view    
-  //   if (listRef.current !== null) {
-  //     listRef.current.scrollTop = listRef.current.scrollHeight;
-  //   }
-  // }, [articleDetails.length]);
+  useEffect(() => {
+    //3️⃣ bring the last item into view    
+    if (listRef.current !== null) {
+      listRef.current.scrollTop = listRef.current.scrollHeight;
+    }
+  }, [articleDetails.length]);
 
   return <>
     <div className={styles.articleDetailMainContainer}>
