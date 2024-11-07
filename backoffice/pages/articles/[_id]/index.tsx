@@ -186,8 +186,9 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
     },
 
     removeArticleDetail(index: number) {
-      _articleDetails.splice(index, 1);
-      setArticleDetails([..._articleDetails.splice(index, 1)]);
+      const tmpArray = [..._articleDetails];
+      tmpArray.splice(index, 1);
+      setArticleDetails([...tmpArray]);
     },
 
     updateArticleDetail<T>(index: number, key: keyof T, value: T[keyof T]) {
