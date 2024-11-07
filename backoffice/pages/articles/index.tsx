@@ -6,7 +6,10 @@ import ArticleListContainer from '@/containers/articles/listArticles/listArticle
 import { RestApi } from '@/utility/restApi';
 
 interface IProps {
-  query?: unknown,
+  query: {
+    searchWord: string
+    pageAt: number
+  },
   articleList: TArticle[]
 }
 
@@ -20,7 +23,6 @@ interface IServerSideProps {
 
 // export async function getServerSideProps(context: IProps) {
 export async function getServerSideProps(props: IServerSideProps) {
-  console.log('props', props)
   const { pageAt, searchWord } = props.query;
   const parameters = {
     pageAt: (pageAt || 1) as number,
@@ -30,10 +32,11 @@ export async function getServerSideProps(props: IServerSideProps) {
   }
   const result = await RestApi.post('api/v1/dashboard/article/list', parameters) as TApiResponse<TArticle>
   const articleList = result.data;
-  return { props: { articleList } }
+  return { props: { articleList, query: props.query } }
 }
 
-export default function ArticleList({ articleList }: IProps) {
+export default function ArticleList({ articleList, query }: IProps) {
+  const { searchWord, pageAt } = query;
   const header = {
     title: "Article List",
     description: "this is description",
@@ -42,7 +45,7 @@ export default function ArticleList({ articleList }: IProps) {
   };
 
   const [_showLoadingBox, setShowLoadingBox] = useState(false);
-  const [__searchWord, setSearchWord] = useState("");
+  const [__searchWord, setSearchWord] = useState(searchWord);
   const [__orderBy, setOrderBy] = useState(1);
   const [__orderType, setOrderType] = useState("desc");
   // const [__pageAt, setPageAt] = useState(1);
@@ -66,14 +69,11 @@ export default function ArticleList({ articleList }: IProps) {
       },
 
       onSearchClick: () => {
-
-        alert(__searchWord)
+        document.location = `articles?pageAt=1&searchWord=${controller.searchWord}`
       },
       onPaginateClick: (e: React.MouseEvent<HTMLElement>, i: number) => {
         e.preventDefault();
-        // alert(i)
-        // alert(__searchWord)
-        document.location = `articles?pageAt=${i}`
+        document.location = `articles?pageAt=${i}&searchWord=${controller.searchWord}`
       }
     },
 
