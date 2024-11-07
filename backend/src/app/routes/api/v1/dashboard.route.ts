@@ -9,48 +9,6 @@ const { GET, POST, DELETE, PUT } = REQUEST_METHODS;
 const { UPLOAD_FILE_DIR } = HTTP_CONFIG;
 const routers = new Routers();
 
-import {
-  getHomeDataMock, articleDetailMock,
-  Articles,
-  Categories
-
-} from '@/mocks/www.mocks';
-
-
-const getArticleList = (req: Request, res: Response, next?: NextFunction) => {
-  const { id } = req.params;
-  // const categoryDetail = Categories.find(category => category.name.toLowerCase() === id.toLowerCase());
-  const articleList = Articles.filter(article => {
-    return true;
-  });
-
-  res.status(200).json({
-    message: '',
-    paginate: {
-      page_at: 1,
-      total_page: 10,
-    },
-    data: articleList
-  }
-  )
-}
-
-
-const getCategoryList = (req: Request, res: Response, next?: NextFunction) => {
-  // const articleList = Articles.filter(article => {
-  //   return true;
-  // });
-
-  res.status(200).json({
-    message: '',
-    // paginate: {
-    //   total_page: 10,
-    // },
-    data: Categories
-  }
-  )
-}
-
 const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
 
@@ -93,7 +51,6 @@ export default routers
 
       .addPrefix('/article', (routers) => {
         routers
-          // .addRoute([POST], '/list', [getArticleList])
           .addRoute([POST], '/list', [ArticleDashboardController.getAllArticles])
           .addRoute([POST], '/save', [ArticleDashboardController.saveArticle])
           .addRoute([POST], '/detail', [ArticleDashboardController.getDetail])
@@ -104,7 +61,6 @@ export default routers
 
       .addPrefix('/category', (routers) => {
         routers
-          // .addRoute([POST], '/list', [getArticleList])
           .addRoute([POST], '/list', [CategoryDashboardController.getCategoryList])
           .addRoute([POST], '/save', [CategoryDashboardController.saveCategory])
         return routers;

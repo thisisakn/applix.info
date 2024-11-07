@@ -53,12 +53,22 @@ const getArticleListByCategory = (req: Request, res: Response, next?: NextFuncti
   )
 }
 
+import ArticleWwwController from '@/app/controllers/api/v1/www/articleWwwController'
+
 export default routers
   .addPrefix('/api/v1/www', (routers) => {
     routers
       .addRoute([POST], '/gethomedata', [testFun])
       .addRoute([POST], '/articlelist/bycategory/:id', [getArticleListByCategory])
       .addRoute([POST], '/article/:link', [articleDetailFun])
-    // .addRoute([GET], '/profile', [isAuthorizeAccess, testFun])
+      // .addRoute([GET], '/profile', [isAuthorizeAccess, testFun])
+
+      .addPrefix('/articles', (routers) => {
+        routers
+          .addRoute([POST], '/list', [ArticleWwwController.getAllArticles])
+          .addRoute([POST], '/get-article-by-link', [ArticleWwwController.getArticleByLink])
+        return routers;
+      })
+
     return routers;
   })

@@ -53,19 +53,19 @@ export default function Header({ ...props }) {
       <meta name="a.validate.02" content="YaNi53bzv7MsOb9ZmhTMGEKxy7Rn3I_ZoIYa" />
 
       <link rel="icon" href="/media/logo.svg" />
-      <link
+      {/* <link
         rel="stylesheet"
         href="https://use.fontawesome.com/releases/v5.13.1/css/all.css"
         integrity="sha384-xxzQGERXS00kBmZW/6qxqJPyxW3UR0BPsL4c8ILaIWXva5kFi7TxkIIaMiKtqV1Q"
         crossOrigin="anonymous"
-      />
+      /> */}
 
-      <script
+      {/* <script
         async
         src={"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + publicRuntimeConfig.NEXT_PUBLIC_GAdsense_Client}
 
         crossOrigin="anonymous"
-      ></script>
+      ></script> */}
 
 
     </Head>

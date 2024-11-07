@@ -11,7 +11,7 @@ import NotFound from '../../../components/items/notfound';
 import RelatedArticle from '../../../components/items/relatedArticle';
 import styles from '../../../styles/ArticleDetail.module.css';
 
-import HorizonalAdsense from '../../../components/googleAdsense/HorizonalAdsense';
+import HorizonalAdsense from '@/components/googleAdsense/HorizonalAdsense';
 
 import getConfig from 'next/config'
 const { serverRuntimeConfig, publicRuntimeConfig } = getConfig()
@@ -19,26 +19,47 @@ const { serverRuntimeConfig, publicRuntimeConfig } = getConfig()
 const NEXT_PUBLIC_ImageDomain = publicRuntimeConfig.NEXT_PUBLIC_ImageDomain;
 const NEXT_PUBLIC_AppDomain = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
 
-//import SquareAdsense from '../googleAdsense/SquareAdsense';
-import SquareAdsense from '../../../components/googleAdsense/SquareAdsense';
+import { TApiResponse, TArticle, TArticleDetail } from '@/types';
+import { RestApi } from '@/utility/restApi';
 
-export async function getServerSideProps(context) {
-  // Fetch data from external API
-  let _postId = context.params.postId;
-  let _url = serverRuntimeConfig.NEXT_PUBLIC_ApiDomain + 'api/v1/www/article/' + _postId;
-  const res = await fetch(_url, { method: 'POST' })
-  console.log('res=>', res)
-  const data = await res.json()
-  //const data = jsonResult.data;
-  console.log(data)
-  // Pass data to the page via props
-  return { props: { data } }
+import SquareAdsense from '@/components/googleAdsense/SquareAdsense';
+
+interface IServierSideProps {
+  params: {
+    link: string
+  }
 }
 
-const ArticleDetailElements = (props) => {
-  console.log('props', props)
-  let _element = props.element;
-  let _key = props.keyid;
+interface IProps {
+  article: TArticle
+  latestArticles: TArticle[]
+}
+interface IArticleDetailElements {
+  articleDetail: TArticleDetail
+}
+
+export async function getServerSideProps(props: IServierSideProps) {
+  // Fetch data from external API
+  const { link } = props.params;
+  // let _url = serverRuntimeConfig.NEXT_PUBLIC_ApiDomain + 'api/v1/www/article/' + _postId;
+  // const res = await fetch(_url, { method: 'POST' })
+  // console.log('res=>', res)
+  // const data = await res.json()
+  // //const data = jsonResult.data;
+  // console.log(data)
+  // // Pass data to the page via props
+  // return { props: { data } }
+  const parameters = { link };
+
+  const detailResult = await RestApi.post('api/v1/www/articles/get-article-by-link', parameters) as TApiResponse<TArticle>
+  // console.log('detailResult', detailResult)
+  const article = detailResult.data;
+  const latestArticles: TArticle[] = [];
+  return { props: { article, latestArticles } }
+}
+
+const ArticleDetailElements = (props: IArticleDetailElements) => {
+  const { articleDetail } = props
   /*
   _element.type => 
       1 for image, 
@@ -48,79 +69,50 @@ const ArticleDetailElements = (props) => {
       5 for movie.
       
   */
-  //console.log('ArticleDetailElements');
-  //console.log(_element);
-  // console.log(_key);
-  function replaceHtml(_html) {
-    const _colorFunction = "#4a3c60";
-    const _colorEqual = "#234fb9";
-
-
-    let finalHtml = '';
-    var lines = _html.split('\n');
-    for (var i = 0; i < lines.length; i++) {
-      let tmpLine = lines[i];
-      tmpLine = tmpLine.replaceAll('= ', '<span style="color:' + _colorEqual + '">= </span>');
-      tmpLine = tmpLine.replaceAll('(', '<span style="color:' + _colorEqual + '">(</span>');
-      tmpLine = tmpLine.replaceAll(')', '<span style="color:' + _colorEqual + '">)</span>');
-      tmpLine = tmpLine.replaceAll('{', '<span style="color:' + _colorEqual + '">{</span>');
-      tmpLine = tmpLine.replaceAll('}', '<span style="color:' + _colorEqual + '">}</span>');
-      tmpLine = tmpLine.replaceAll(';', '<span style="color:' + _colorEqual + '">;</span>');
-      tmpLine = tmpLine.replaceAll('=>', '<span style="color:' + _colorEqual + '">=></span>');
-      finalHtml += '<span style="color:' + _colorFunction + ';">' + tmpLine + '</span>';
-    }
-
-    const tabRegex = /    /i;
-    let tmpHtml = finalHtml.replace(tabRegex, "&nbsp;&nbsp;&nbsp;");
-    const spaceRegex = / /i;
-    tmpHtml = tmpHtml.replace(spaceRegex, "&nbsp;");
-
-    return "<code>" + finalHtml + "</code>";
-  }
-  switch (_element.type) {
-    case 1: // image
+  switch (articleDetail.type) {
+    case 'image': //1: // image
       return (
         <div className="componentArticleDetail">
-          <div className="hCaption marginTop5px">{_element.title}</div>
-          <div className="marginBottom5px marginTop5px" >{_element.before_description}</div>
-          <img src={_element.value} alt={_element.title} width="95%" />
-          <div>{_element.after_description}</div>
+          <div className="hCaption marginTop5px">{articleDetail.title}</div>
+          <div className="marginBottom5px marginTop5px" >{articleDetail.before_description}</div>
+          <img src={NEXT_PUBLIC_ImageDomain + articleDetail.value} alt={articleDetail.title} width="95%" />
+          <div>{articleDetail.after_description}</div>
         </div>
       );
-    case 2: // gist code
+    case 'code'://2: // gist code
       return (
         <div className="componentArticleDetail">
-          <div className="hCaption marginTop5px">{_element.title}</div>
-          <div className="marginBottom5px marginTop5px" >{_element.before_description}</div>
-          <Gist id={_element.value} />
-          <div>{_element.after_description}</div>
+          <div className="hCaption marginTop5px">{articleDetail.title}</div>
+          <div className="marginBottom5px marginTop5px" >{articleDetail.before_description}</div>
+          <Gist id={articleDetail.value} />
+          <div>{articleDetail.after_description}</div>
         </div>
 
       );
-    case 3: // single code
+    case 'single code'://3: // single code
       return (
         <div className="componentArticleDetail">
-          <div className="hCaption marginTop5px">{_element.title}</div>
-          <div className="marginBottom5px marginTop5px" >{_element.before_description}</div>
+          <div className="hCaption marginTop5px">{articleDetail.title}</div>
+          <div className="marginBottom5px marginTop5px" >{articleDetail.before_description}</div>
           {/* <div className={styles.DivCode} dangerouslySetInnerHTML={{
-            __html: replaceHtml(_element.value)
+            __html: replaceHtml(articleDetail.value)
           }} > */}
           {/* </div> */}
-          <code className="codeBlock">{_element.value}</code>
-          <div>{_element.after_description}</div>
+          <code className="codeBlock">{articleDetail.value}</code>
+          <div>{articleDetail.after_description}</div>
         </div >
 
       );
-    case 4: // text
+    case 'text'://4: // text
       return (
         <div className="componentArticleDetail">
-          <div className="hCaption marginTop5px">{_element.title}</div>
-          <div className="marginBottom5px marginTop5px" >{_element.before_description}</div>
+          <div className="hCaption marginTop5px">{articleDetail.title}</div>
+          <div className="marginBottom5px marginTop5px" >{articleDetail.before_description}</div>
           <div dangerouslySetInnerHTML={{
-            __html: _element.value
+            __html: articleDetail.value
           }} >
           </div>
-          <div>{_element.after_description}</div>
+          <div>{articleDetail.after_description}</div>
         </div>
       );
 
@@ -130,27 +122,16 @@ const ArticleDetailElements = (props) => {
 
 }
 
-
-// interface Idata {
-//   data:Object;
-
-// }
-
-//const Article: NextPage = ({data}) => {
-//function Article({ data }:Idata) {
-function Article({ data }) {
+function Article(props: IProps) {
   const router = useRouter()
   const { postId } = router.query
   // console.log('data');
   // console.log(data.data);
 
   // console.log('data');
-  let jsonResult = data;
-  console.log('jsonResult=>', jsonResult)
-  const { result } = jsonResult
-  let article = result.article;
-  let articleDetail = article.articleDetail;
-  let latestArticles = result.latestArticles;
+  const { article, latestArticles } = props;
+  // console.log('jsonResult=>', article)
+
   //  console.log(articleDetail);
   // if (jsonResult.code != 200) {
   //   return (
@@ -169,12 +150,12 @@ function Article({ data }) {
   let categories = article.categories.map((element, index) => {
     //   console.log(NEXT_PUBLIC_AppDomain);
     return (index === 0 ?
-      <Link key={"abuttoncategory" + element.id} href={NEXT_PUBLIC_AppDomain + "category/" + element.name.toLowerCase()}>
-        <a className="componentArticleAbutton"   >{element.name}</a>
+      <Link key={"abuttoncategory" + element._id} href={NEXT_PUBLIC_AppDomain + "category/" + element.name.toLowerCase()} className="componentArticleAbutton" >
+        {element.name}
       </Link>
       :
-      <Link key={"abuttoncategory" + element.id} href={NEXT_PUBLIC_AppDomain + "category/" + element.name.toLowerCase()}>
-        <a className="componentArticleAbutton marginLeft5px"  >{element.name}</a>
+      <Link key={"abuttoncategory" + element._id} href={NEXT_PUBLIC_AppDomain + "category/" + element.name.toLowerCase()} className="componentArticleAbutton marginLeft5px">
+        {element.name}
       </Link>
     );
   });
@@ -185,10 +166,10 @@ function Article({ data }) {
     );
   });
 
-  let articleDetails = articleDetail.map((element, i) => {
+  let articleDetailsElement = article.articleDetails.map((articleDetail: TArticleDetail, i) => {
     // type => 1 for image, 2 for code, 3 for text, 4 for movie.	
     return (
-      <ArticleDetailElements element={element} keyid={"articledetailelement" + i} key={"articledetailelement" + i} />
+      <ArticleDetailElements key={articleDetail._id} articleDetail={articleDetail} />
     );
   });
 
@@ -198,7 +179,7 @@ function Article({ data }) {
       head={
         <Header
           title={article.title}
-          description={article.meta_tag || article.intro}
+          description={article.metaTag || article.intro}
           image={NEXT_PUBLIC_ImageDomain + article.image}
           url={NEXT_PUBLIC_AppDomain + "article/" + postId}
         />
@@ -213,7 +194,7 @@ function Article({ data }) {
 
           <div className={styles.ArticleDetailHeaderInnerRight}>
             <div className={styles.ArticleDetailHeaderInnerRightTitle}>
-              <h1 className="PageTitle" alt={article.title} > {article.title}</h1>
+              <h1 className="PageTitle"> {article.title}</h1>
             </div>
             <div className={styles.ArticleDetailHeaderInnerRightCategory}>
               {categories}
@@ -224,7 +205,7 @@ function Article({ data }) {
               </div>
               <div className={styles.ArticleDetailHeaderInnerRightAuthorDetail}>
                 <label>Author : Aung Kyaw Nyunt</label>
-                <label>Created At : {article.created_at}</label>
+                <label>Created At : {article.createdAt}</label>
               </div>
             </div>
           </div>
@@ -258,7 +239,7 @@ function Article({ data }) {
             </div>
 
             <div className={styles.ArticleDetailContent}>
-              {articleDetails}
+              {articleDetailsElement}
             </div>
           </div>
 

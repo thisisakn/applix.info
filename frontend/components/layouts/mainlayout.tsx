@@ -86,13 +86,13 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
             <div className={styles.menuInnerContainer}>
               <div className={styles.menuInnerContainerSmallLeft}>
                 <Link href="https://github.com/helloakn">
-                  <a>GitHub</a>
+                  GitHub
                 </Link>
                 <Link href="https://www.upwork.com/freelancers/~014bcfc74386c7a188">
-                  <a>UpWork</a>
+                  UpWork
                 </Link>
                 <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
-                  <a>Linkedin</a>
+                  Linkedin
                 </Link>
               </div>
               <div className={styles.menuInnerContainerSmallRight}>
@@ -106,26 +106,24 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
           <nav className={styles.menuBigContainer}>
             <div className={styles.menuInnerContainer}>
               <div className={styles.menuInnerContainerBigLeft}>
-                <Link href="/" >
-                  <a className={styles.MenuLogoLink}>
+                <Link href="/" className={styles.MenuLogoLink}>
 
-                    <img src="media/logo.svg" height="70%" />
-                    <label>applix.info</label>
-                  </a>
+                  <img src="media/logo.svg" height="70%" />
+                  <label>applix.info</label>
                 </Link>
               </div>
               <div className={styles.menuInnerContainerBigRight}>
                 <Link href={APP_DOMAIN}>
-                  <a>Home</a>
+                  Home
                 </Link>
                 <Link href="/category/aws">
-                  <a>AWS</a>
+                  AWS
                 </Link>
                 <Link href="/category/devops">
-                  <a>DevOps</a>
+                  DevOps
                 </Link>
                 <Link href="/category/programming">
-                  <a>Programming</a>
+                  Programming
                 </Link>
 
               </div>
@@ -166,7 +164,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
             <div className={styles.footerColumn}>
 
               <Link href="https://www.applix.info">
-                <a>https://www.applix.info</a>
+                https://www.applix.info
               </Link> <br />
               &#169; All right Reserved. Inspired Codes...
 
@@ -177,12 +175,12 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
               <div className={styles.footerParagraph}>
                 <div className={styles.footerRow}>
                   <Link href="https://www.youtube.com/@applixinfo">
-                    <a>Youtube</a>
+                    Youtube
                   </Link>
                 </div>
                 <div className={styles.footerRow}>
                   <Link href="https://github.com/helloakn">
-                    <a>GitHub</a>
+                    GitHub
                   </Link>
                 </div>
               </div>
@@ -205,7 +203,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
 
 
                     <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
-                      <a>Linkedin</a>
+                      Linkedin
                     </Link>
                   </label>
                 </div>
@@ -217,7 +215,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
               <div className={styles.footerParagraph}>
                 <div className={styles.footerRow}>
                   <Link href="/privacy-policy">
-                    <a>Privacy Policy</a>
+                    Privacy Policy
                   </Link>
                 </div>
                 <div className={styles.footerRow}>
@@ -235,7 +233,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
 
 
 
-      </div>
+      </div >
       {/* Begin Body */}
 
     </>

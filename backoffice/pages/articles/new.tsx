@@ -79,7 +79,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
     setArticleImage(value: string) { setArticleImage(value) },
 
     get link() { return _link },
-    setLink(value: string) { setLink(value.replace(' ', '-')) },
+    setLink(value: string) { setLink(value.replace(/ /g, '-')) },
 
     get status() { return _status },
     setStatus(value: number) { setStatus(value) },

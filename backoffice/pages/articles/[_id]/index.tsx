@@ -13,18 +13,6 @@ interface IServierSideProps {
     _id: string
   }
 }
-export async function getServerSideProps(props: IServierSideProps) {
-  console.log('=====>>>>>', props.params._id)
-  const { params: { _id } } = props;
-  const parameters = {};
-  const result = await RestApi.post('api/v1/dashboard/category/list', parameters) as TApiResponse<TArticle>
-  const serverSideCategoryList = result.data;
-
-  const detailResult = await RestApi.post('api/v1/dashboard/article/detail', { _id }) as TApiResponse<TArticle>
-  const serverSideArticle = detailResult.data;
-
-  return { props: { serverSideCategoryList, serverSideArticle } }
-}
 
 interface IProps {
   serverSideCategoryList: TCategory[],
@@ -36,9 +24,19 @@ type TResult = {
   fileName: string,
 }
 
+export async function getServerSideProps(props: IServierSideProps) {
+  const { params: { _id } } = props;
+  const parameters = {};
+  const result = await RestApi.post('api/v1/dashboard/category/list', parameters) as TApiResponse<TArticle>
+  const serverSideCategoryList = result.data;
+
+  const detailResult = await RestApi.post('api/v1/dashboard/article/detail', { _id }) as TApiResponse<TArticle>
+  const serverSideArticle = detailResult.data;
+
+  return { props: { serverSideCategoryList, serverSideArticle } }
+}
 
 export default function NewArticle({ serverSideCategoryList, serverSideArticle }: IProps) {
-  console.log('serverSideArticle', serverSideArticle)
   const articleCategories = serverSideArticle.categories.map((category: TCategory) => category._id);
   const header = {
     title: "Report List",
@@ -85,7 +83,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
     setArticleImage(value: string) { setArticleImage(value) },
 
     get link() { return _link },
-    setLink(value: string) { setLink(value.replace(' ', '-')) },
+    setLink(value: string) { setLink(value.replace(/ /g, '-')) },
 
     get status() { return _status },
     setStatus(value: number) { setStatus(value) },
