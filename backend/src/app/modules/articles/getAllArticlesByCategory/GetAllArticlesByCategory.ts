@@ -1,5 +1,6 @@
 import { isNumber } from '@/app/utilities';
 import Article, { IArticle } from '@/app/models/article.models';
+import getCategoryByName from '@/app/modules/categories/getCategoryByName/getCategoryByName';
 interface IProps {
   pageAt?: number,
   searchWord?: string
@@ -11,15 +12,32 @@ class GetAllArticlesByCategory {
   async execute(input: IProps) {
 
     const result = await this.query(input);
+    const category = await getCategoryByName.execute({ name: input.name });
+    console.log('category', category)
     if (result.length >= 1) {
       const { data, paginate: [paginate] } = result[0];
       if (data.length >= 1) {
-        return { data, paginate }
+        return {
+          data: {
+            articles: data,
+            category: category
+          }, paginate
+        }
       }
-      return { data: [], paginate: { pageAt: 0, totalPages: 0 } }
+      return {
+        data: {
+          articles: [],
+          category: category
+        }, paginate: { pageAt: 0, totalPages: 0 }
+      }
     }
     else {
-      return { data: [], paginate: { pageAt: 0, totalPages: 0 } }
+      return {
+        data: {
+          articles: [],
+          category: category
+        }, paginate: { pageAt: 0, totalPages: 0 }
+      }
     }
   }
 

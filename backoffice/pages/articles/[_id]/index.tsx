@@ -122,7 +122,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
         const details: TArticleDetail[] = [..._articleDetails, {
           type: 'code',
           asc_index: _articleDetails.length,
-          title: 'xxxxx',
+          title: '',
           value: '',
           before_description: '',
           after_description: '',

@@ -1,7 +1,7 @@
 import Category, { ICategory } from '@/app/models/category.models';
 // export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
-class GetCategories {
+class GetCategoryList {
   async execute() {
     // const { _id, name, description, meta, parent_id } = input;
 
@@ -19,4 +19,4 @@ class GetCategories {
   }
 }
 
-export default new GetCategories();
+export default new GetCategoryList();

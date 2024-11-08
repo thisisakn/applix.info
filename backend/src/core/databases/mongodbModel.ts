@@ -76,6 +76,18 @@ export class MongodbModel<T> {
 
   }
 
+  async find(query: any) {
+    const doc: Collection = await getCollection(this.constructor.name);
+    const result: any[] = await doc.find(query).toArray();
+    if (result.length === 0) {
+      return null;
+    }
+    else {
+      return result[0]
+    }
+
+  }
+
   async update(data: TSchema<T>, _id: ObjectId) {
     const doc: Collection = await getCollection(this.constructor.name)
     const options = { upsert: false };
