@@ -7,7 +7,6 @@ const makeRequest = async (method: TMethods, url: string, data: unknown) => {
     const _url = publicRuntimeConfig.NEXT_PUBLIC_ApiDomain + url;
     fetch(_url, {
       body: JSON.stringify(data),
-      // body: data,
       headers: {
         'Content-Type': 'application/json'//,
         // 'x-access-token':authUser.token
@@ -27,27 +26,6 @@ const makeRequest = async (method: TMethods, url: string, data: unknown) => {
         resolve(result)
       })
       .catch(error => {
-        console.log('Error=>:', error)
-        reject(error)
-      });
-  });
-}
-
-const upload = async (method: TMethods, url: string, data: BodyInit) => {
-  return await new Promise((resolve, reject) => {
-    const _url = publicRuntimeConfig.NEXT_PUBLIC_ApiDomain + url;
-    fetch(_url, {
-      body: data,
-      headers: {
-        // 'Content-Type': 'application/json'//,
-        // 'x-access-token':authUser.token
-      },
-      method: method
-    })
-      .then((res) => {
-        resolve(res.json())
-      })
-      .catch(error => {
         reject(error)
       });
   });
@@ -55,6 +33,5 @@ const upload = async (method: TMethods, url: string, data: BodyInit) => {
 
 export const RestApi = {
   post: async (url: string, data: unknown) => await makeRequest('POST', url, data),
-  upload: async (url: string, data: BodyInit) => await upload('POST', url, data),
   get: async (url: string, data: unknown) => await makeRequest('GET', url, data),
 }

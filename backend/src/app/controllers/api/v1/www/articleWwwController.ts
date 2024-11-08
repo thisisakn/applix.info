@@ -21,6 +21,13 @@ export default class ArticleWwwController {
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 
+  static async getAllArticlesByCategory(req: Request, res: Response) {
+    const { pageAt, searchWord } = req.body;
+    const input = { pageAt, searchWord };
+    const result = await getAllArticles.execute(input);
+    res.status(HTTP_STATUS_CODE.OK).json(result)
+  }
+
   @Validate<GetArticleByLinkValidator>(GetArticleByLinkValidator)
   static async getArticleByLink(req: Request, res: Response) {
     const { link } = req.body;

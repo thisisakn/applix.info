@@ -79,8 +79,10 @@ const ArticleDetailElements = (props: IArticleDetailElements) => {
           <Image
             src={NEXT_PUBLIC_ImageDomain + articleDetail.value}
             alt={articleDetail.title as string}
+            width={0}
+            height={0}
             sizes="100vw"
-            fill={true}
+            style={{ width: '100%', height: 'auto' }}
           />
           <div>{articleDetail.after_description}</div>
         </div>
@@ -179,7 +181,7 @@ function Article(props: IProps) {
     );
   });
 
-  const authorImage = NEXT_PUBLIC_ImageDomain + 'media/akn.png'
+  const authorImage = NEXT_PUBLIC_ImageDomain + 'akn.png'
   return (
     <MainLayout title="haha"
       head={
@@ -200,7 +202,9 @@ function Article(props: IProps) {
               alt={article.title as string}
               className={styles.ArticleDetailImage}
               sizes="100vw"
-              fill={true}
+              width={0}
+              height={0}
+              style={{ width: '100%', height: 'auto' }}
             />
           </div>
 
@@ -216,7 +220,10 @@ function Article(props: IProps) {
                 <Image
                   src={authorImage}
                   alt="Aung Kyaw Nyunt" className={styles.AuthorImage}
-                  fill={true}
+                  width={0}
+                  height={0}
+                  sizes='100vw'
+                  style={{ width: '100%', height: 'auto' }}
                 />
               </div>
               <div className={styles.ArticleDetailHeaderInnerRightAuthorDetail}>
