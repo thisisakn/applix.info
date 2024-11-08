@@ -3,16 +3,12 @@ import { HTTP_STATUS_CODE } from '@/config';
 
 import { Validate } from '@/core/decorators';
 import { GetArticleByLinkValidator } from '@/app/modules/articles/getArticleByLink/getArticleByLink.validator';
-
-import saveArticle, { SaveArticleValidator } from '@/app/modules/articles/save/saveArticle';
-import saveArticleDetail from '@/app/modules/articles/saveArticleDetail/saveArticleDetail';
-import attachCategories from '@/app/modules/articles/attachCategories/attachCategories';
 import getAllArticles from '@/app/modules/articles/getall/getAllArticles';
-import getDetail from '@/app/modules/articles/getDetail/getDetail';
-import attachArticleDetails from '@/app/modules/articles/attachArticleDetails/attachArticleDetails';
 import getArticleByLink from '@/app/modules/articles/getArticleByLink/getArticleByLink';
+import GetAllArticlesByCategory from '@/app/modules/articles/getAllArticlesByCategory/GetAllArticlesByCategory';
+import { GetAllArticlesByCategoryValidator } from '@/app/modules/articles/getAllArticlesByCategory/GetAllArticlesByCategory.validator';
 
-export default class ArticleWwwController {
+export default class ArticleController {
 
   static async getAllArticles(req: Request, res: Response) {
     const { pageAt, searchWord } = req.body;
@@ -21,10 +17,11 @@ export default class ArticleWwwController {
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 
+  @Validate<GetAllArticlesByCategoryValidator>(GetAllArticlesByCategoryValidator)
   static async getAllArticlesByCategory(req: Request, res: Response) {
-    const { pageAt, searchWord } = req.body;
-    const input = { pageAt, searchWord };
-    const result = await getAllArticles.execute(input);
+    const { pageAt, searchWord, name } = req.body;
+    const input = { pageAt, searchWord, name };
+    const result = await GetAllArticlesByCategory.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 

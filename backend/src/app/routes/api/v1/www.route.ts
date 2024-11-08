@@ -53,7 +53,7 @@ const routers = new Routers();
 //   )
 // }
 
-import ArticleWwwController from '@/app/controllers/api/v1/www/ArticleWwwController'
+import ArticleWwwController from '@/app/controllers/api/v1/www/ArticleController'
 
 export default routers
   .addPrefix('/api/v1/www', (routers) => {

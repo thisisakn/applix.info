@@ -3,6 +3,7 @@ import Article, { IArticle } from '@/app/models/article.models';
 interface IProps {
   pageAt?: number,
   searchWord?: string
+  name: string
 }
 
 const PAGE_LIMIT = 10;
