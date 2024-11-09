@@ -11,16 +11,16 @@ import { GetAllArticlesByCategoryValidator } from '@/app/modules/articles/getAll
 export default class ArticleController {
 
   static async getAllArticles(req: Request, res: Response) {
-    const { pageAt, searchWord } = req.body;
-    const input = { pageAt, searchWord };
+    const { pageAt, searchWord, limit } = req.body;
+    const input = { pageAt, searchWord, limit };
     const result = await getAllArticles.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 
   @Validate<GetAllArticlesByCategoryValidator>(GetAllArticlesByCategoryValidator)
   static async getAllArticlesByCategory(req: Request, res: Response) {
-    const { pageAt, searchWord, categoryName } = req.body;
-    const input = { pageAt, searchWord, categoryName };
+    const { pageAt, searchWord, categoryName, limit } = req.body;
+    const input = { pageAt, searchWord, categoryName, limit };
     const result = await GetAllArticlesByCategory.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }

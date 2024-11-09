@@ -4,16 +4,15 @@ import getCategoryByName from '@/app/modules/categories/getCategoryByName/getCat
 interface IProps {
   pageAt?: number,
   searchWord?: string
-  categoryName: string
+  categoryName: string,
+  limit?: number
 }
 
-const PAGE_LIMIT = 10;
 class GetAllArticlesByCategory {
   async execute(input: IProps) {
-
-    const result = await this.query(input);
+    let PAGE_LIMIT = input.limit || 10;
+    const result = await this.query(input, Number(PAGE_LIMIT));
     const category = await getCategoryByName.execute({ name: input.categoryName });
-    console.log('category', category)
     if (result.length >= 1) {
       const { data, paginate: [paginate] } = result[0];
       if (data.length >= 1) {
@@ -41,7 +40,7 @@ class GetAllArticlesByCategory {
     }
   }
 
-  async query(input: IProps) {
+  async query(input: IProps, PAGE_LIMIT: number) {
     const { pageAt, searchWord, categoryName } = input;
     let page = 0;
     if (pageAt) {
@@ -51,10 +50,6 @@ class GetAllArticlesByCategory {
     }
 
     const query = [];
-
-    //name: { $regex: new RegExp(`^${name}$`, 'i') }
-
-
 
     if (searchWord) {
       query.push(

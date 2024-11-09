@@ -2,14 +2,14 @@ import { isNumber } from '@/app/utilities';
 import Article, { IArticle } from '@/app/models/article.models';
 interface IProps {
   pageAt?: number,
-  searchWord?: string
+  searchWord?: string,
+  limit?: number
 }
 
-const PAGE_LIMIT = 10;
 class GetAllArticles {
   async execute(input: IProps) {
-
-    const result = await this.query(input);
+    let PAGE_LIMIT = input.limit || 10;
+    const result = await this.query(input, Number(PAGE_LIMIT));
     if (result.length >= 1) {
       const { data, paginate: [paginate] } = result[0];
       if (data.length >= 1) {
@@ -22,7 +22,7 @@ class GetAllArticles {
     }
   }
 
-  async query(input: IProps) {
+  async query(input: IProps, PAGE_LIMIT: number) {
     const { pageAt, searchWord } = input;
     let page = 0;
     if (pageAt) {
