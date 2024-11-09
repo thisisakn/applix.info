@@ -19,8 +19,8 @@ export default class ArticleController {
 
   @Validate<GetAllArticlesByCategoryValidator>(GetAllArticlesByCategoryValidator)
   static async getAllArticlesByCategory(req: Request, res: Response) {
-    const { pageAt, searchWord, name } = req.body;
-    const input = { pageAt, searchWord, name };
+    const { pageAt, searchWord, categoryName } = req.body;
+    const input = { pageAt, searchWord, categoryName };
     const result = await GetAllArticlesByCategory.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }

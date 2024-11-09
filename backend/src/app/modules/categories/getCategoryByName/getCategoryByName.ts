@@ -7,7 +7,7 @@ interface IInput {
 class GetCategoryByName {
   async execute(input: IInput) {
     const { name } = input;
-    return await (new Category()).find({ name: name });
+    return await (new Category()).find({ name: { $regex: new RegExp(`^${name}$`, 'i') } });
 
   }
 }

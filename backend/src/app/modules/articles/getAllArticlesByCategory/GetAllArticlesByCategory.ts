@@ -4,7 +4,7 @@ import getCategoryByName from '@/app/modules/categories/getCategoryByName/getCat
 interface IProps {
   pageAt?: number,
   searchWord?: string
-  name: string
+  categoryName: string
 }
 
 const PAGE_LIMIT = 10;
@@ -12,7 +12,7 @@ class GetAllArticlesByCategory {
   async execute(input: IProps) {
 
     const result = await this.query(input);
-    const category = await getCategoryByName.execute({ name: input.name });
+    const category = await getCategoryByName.execute({ name: input.categoryName });
     console.log('category', category)
     if (result.length >= 1) {
       const { data, paginate: [paginate] } = result[0];
@@ -42,7 +42,7 @@ class GetAllArticlesByCategory {
   }
 
   async query(input: IProps) {
-    const { pageAt, searchWord } = input;
+    const { pageAt, searchWord, categoryName } = input;
     let page = 0;
     if (pageAt) {
       page = isNumber(pageAt) ? pageAt : 1 || 1;
@@ -52,13 +52,15 @@ class GetAllArticlesByCategory {
 
     const query = [];
 
+    //name: { $regex: new RegExp(`^${name}$`, 'i') }
+
+
+
     if (searchWord) {
-      query.push({
-        $match: {
-          'title': { $regex: searchWord },
-        },
-      }
-      )
+      query.push(
+        {
+          $match: { "title": searchWord }
+        })
     }
 
     // for category
@@ -77,6 +79,11 @@ class GetAllArticlesByCategory {
         as: "categories",
       },
     });
+
+    query.push(
+      {
+        $match: { "categories.name": { $regex: new RegExp(`^${categoryName}$`, 'i') } }
+      })
 
     // for pagination
     const paginationPageAt = page;

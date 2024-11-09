@@ -4,18 +4,18 @@ import Article, { IArticle } from '@/app/models/article.models';
 import Category, { ICategory } from '@/app/models/category.models';
 export class GetAllArticlesByCategoryValidator extends Validator {
   async validate(input: any) {
-    const { req: { body: { name } } } = input;
+    const { req: { body: { categoryName } } } = input;
 
-    this.input(name, 'name')
+    this.input(categoryName, 'categoryName')
       .minLength(3, 'Title should be at lease 3 characters')
       .required()
       .custom(async () => {
         let query: any[] = [];
-        if (name) {
+        if (categoryName) {
           query = [
             {
               $match: {
-                name: { $regex: new RegExp(`^${name}$`, 'i') }
+                name: { $regex: new RegExp(`^${categoryName}$`, 'i') }
               }
             }
           ]
