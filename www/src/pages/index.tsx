@@ -5,7 +5,7 @@ import Image from 'next/image'
 import MainLayout from 'app/components/layouts/mainlayout'
 import Header from 'app/components/header';
 import Article from 'app/components/items/article';
-
+import Pagination from 'app/components/pagination/pagination';
 
 import styles from 'app/styles/Home.module.css';
 
@@ -26,6 +26,11 @@ interface IProps {
   },
   serverSideData: {
     data: TArticle[]
+    paginate: {
+      total: number,
+      pageAt: number,
+      totalPages: number
+    }
   }
 }
 
@@ -37,14 +42,15 @@ export async function getServerSideProps(props: IServerSideProps) {
     orderBy: 1,
     orderType: 'desc',
     searchWord: searchWord,
+    limit: 6
   }
   const result = await RestApi.post('api/v1/www/articles/list', parameters) as TApiResponse<TArticle>
-  const serverSideData = result.data;
+  const { data: serverSideData } = result;
   return { props: { serverSideData, query: props.query } }
 }
 
 function Home({ serverSideData }: IProps) {
-  const { data: articleList } = serverSideData;
+  const { data: articleList, paginate } = serverSideData;
 
   const ArticleElements = articleList.map((element, index) => <Article item={element} key={"listSmallItem" + index} />);
 
@@ -203,6 +209,18 @@ function Home({ serverSideData }: IProps) {
           </div>
           <div className={styles.divArticleListContainer} >
             {ArticleElements}
+            <div className={styles.CategoryPaginationContainer}>
+              <Pagination
+                paginate={paginate}
+                // styles={styles}
+                root={`/articles/`}
+                // page_at={paginate?.page_at || 1}
+                clickEvent={(e: React.MouseEvent<HTMLElement>, i: number) => {
+                  e.preventDefault();
+                  document.location = `articles/${i}`
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>

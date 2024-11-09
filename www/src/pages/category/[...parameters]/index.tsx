@@ -44,14 +44,15 @@ export async function getServerSideProps(props: IServerSideProps) {
   // Fetch data from external API
   let _parameters = props.params.parameters;
   let pageAt = 1;
-  let categoryName = _parameters[0];
+  const categoryName = _parameters[0];
   if (_parameters.length > 1) {
     pageAt = _parameters[1] as any as number
   }
 
   const parameters = {
     pageAt: pageAt,
-    name: categoryName
+    categoryName: categoryName,
+    limit: 6
   }
   const result = await RestApi.post('api/v1/www/articles/list/by-category', parameters) as TApiResponse<TArticleListByCategory>
 

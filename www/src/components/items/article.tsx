@@ -33,18 +33,16 @@ export default function Article({ ...props }) {
 
   return (
     <div className={articleStyle.mainContainer}>
-      <div className={articleStyle.imageContainer}>
+      <Link href={APP_DOMAIN + "article/" + item.link} className={articleStyle.imageContainer}>
         <Image
           alt={item.title}
           src={IMAGE_Domain + item.image}
-          // width={200}
-          // height={200}
           width={0}
           height={0}
           sizes="100vw"
           style={{ width: '100%', height: 'auto' }}
         />
-      </div>
+      </Link>
 
       <div className={articleStyle.body}>
         <div className={articleStyle.categoryContainer}>
