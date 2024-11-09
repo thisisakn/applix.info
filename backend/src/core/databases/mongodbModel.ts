@@ -39,23 +39,25 @@ async function getCollection(collectionName: string): Promise<Collection> {
   });
 }
 
-export class MongodbModel<T> {
+export class MongodbModel {
   [index: string]: any;
-  $record: T
-  constructor(record: T) {
-    this.$record = record;
-  }
+  // $record: T
+  // constructor(record: T) {
+  //   this.$record = record;
+  // }
 
-  async save(data: TSchema<T> | undefined = undefined) {
+  async save<T>(data: TSchema<T> | undefined = undefined) {
     const doc: Collection = await getCollection(this.constructor.name)
-    if (data === undefined) {
-      const record = await doc.insertOne(this['$record'] as TSchema<T>);
-      return { ...this['$record'], _id: record.insertedId };
-    }
-    else {
-      const record = await doc.insertOne(data as TSchema<T>);
-      return { ...data, _id: record.insertedId };
-    }
+    // if (data === undefined) {
+    //   const record = await doc.insertOne(this['$record'] as TSchema<T>);
+    //   return { ...data, _id: record.insertedId };
+    // }
+    // else {
+    //   const record = await doc.insertOne(data as TSchema<T>);
+    //   return { ...data, _id: record.insertedId };
+    // }
+    const record = await doc.insertOne(data as TSchema<T>);
+    return { ...data, _id: record.insertedId };
   }
 
   async findById(_id: ObjectId) {
@@ -66,7 +68,7 @@ export class MongodbModel<T> {
   async findOneById(_id: ObjectId) {
     const doc: Collection = await getCollection(this.constructor.name);
     const result: any[] = await doc.find({ '_id': new ObjectId(_id) }).toArray();
-    console.log('findOneById', this.constructor.name, result, _id)
+    // console.log('findOneById', this.constructor.name, result, _id)
     if (result.length === 0) {
       return null;
     }
@@ -88,7 +90,7 @@ export class MongodbModel<T> {
 
   }
 
-  async update(data: TSchema<T>, _id: ObjectId) {
+  async update<T>(data: TSchema<T>, _id: ObjectId) {
     const doc: Collection = await getCollection(this.constructor.name)
     const options = { upsert: false };
     await doc.updateOne({ "_id": new ObjectId(_id) }, { $set: data }, options);

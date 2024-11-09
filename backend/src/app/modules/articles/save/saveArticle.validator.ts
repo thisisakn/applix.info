@@ -32,7 +32,7 @@ export class SaveArticleValidator extends Validator {
             }
           ]
         }
-        const article: any[] = await (new Article({} as any as IArticle)).aggregate(query)
+        const article: any[] = await (new Article()).aggregate(query)
         return article.length == 0;
       }, 'The title already existed in the records.')
       .custom(async () => {
@@ -58,7 +58,7 @@ export class SaveArticleValidator extends Validator {
             }
           ]
         }
-        const article: any[] = await (new Article({} as any as IArticle)).aggregate(query)
+        const article: any[] = await (new Article()).aggregate(query)
         return article.length == 0;
       }, 'The link already existed in the records.')
 

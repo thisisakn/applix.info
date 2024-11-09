@@ -15,10 +15,10 @@ export type IAuthorFields = {
   }
 }
 
-export default class Author extends MongodbModel<IAuthorFields> {
-  constructor(record: IAuthorFields) {
-    super(record);
-  }
+export default class Author extends MongodbModel {
+  // constructor(record: IAuthorFields) {
+  //   super(record);
+  // }
   hello() {
     console.log('hello world')
   }

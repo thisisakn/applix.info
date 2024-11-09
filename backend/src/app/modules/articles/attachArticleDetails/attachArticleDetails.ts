@@ -10,8 +10,8 @@ class AttachArticleDetails<T extends Record<string, any>> {
     const data: T = {
       articleDetails: articleDetails.map((articleDetail: TCategory) => ({ articleDetailId: new ObjectId(articleDetail.articleDetailId) }))
     } as any as T
-    const article = new Article(data as any as IArticle);
-    return article.update(data as any as IArticle, _id)
+    const article = new Article();
+    return article.update<IArticle>(data as any as IArticle, _id)
   }
 }
 

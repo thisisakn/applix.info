@@ -8,11 +8,11 @@ class SaveCategory<T extends Record<string, any>> {
     const data: T = {
       name, description, meta, parent_id
     } as any as T
-    const category = new Category(data as any as ICategory);
+    const category = new Category();
     return await _id ?
-      category.update(data as any as ICategory, _id)
+      category.update<ICategory>(data as any as ICategory, _id)
       :
-      category.save(data as any as ICategory);
+      category.save<ICategory>(data as any as ICategory);
   }
 }
 

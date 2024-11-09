@@ -6,13 +6,13 @@ class SaveArticle<T extends Record<string, any>> {
     const { _id, title, status, metaTag, intro, description, image, link } = input;
 
 
-    const article = new Article({} as any as IArticle);
+    const article = new Article();
     if (_id) {
       const updatedAt = new Date();
       const data: T = {
         title, status, metaTag, intro, description, image, link, updatedAt
       } as any as T
-      return await article.update(data as any as IArticle, _id)
+      return await article.update<IArticle>(data as any as IArticle, _id)
     }
     else {
       const createdAt = new Date();
@@ -20,7 +20,7 @@ class SaveArticle<T extends Record<string, any>> {
       const data: T = {
         title, status, metaTag, intro, description, image, link, createdAt, updatedAt
       } as any as T
-      return await article.save(data as any as IArticle);
+      return await article.save<IArticle>(data as any as IArticle);
     }
   }
 }

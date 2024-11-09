@@ -83,7 +83,7 @@ class GetAllArticles {
       },
     });
 
-    return await (new Article({} as any as IArticle)).aggregate(query);
+    return await (new Article()).aggregate(query);
   }
 }
 

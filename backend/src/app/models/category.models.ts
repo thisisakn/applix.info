@@ -12,8 +12,8 @@ export interface ICategory {
   deleted_at: string
 }
 
-export default class Category extends MongodbModel<ICategory> {
-  constructor(record: ICategory) {
-    super(record);
-  }
+export default class Category extends MongodbModel {
+  // constructor(record: ICategory) {
+  //   super(record);
+  // }
 }

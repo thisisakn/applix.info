@@ -10,8 +10,8 @@ export interface IArticleDetail {
   after_description?: string
 }
 
-export default class ArticleDetail extends MongodbModel<IArticleDetail> {
-  constructor(record: IArticleDetail) {
-    super(record);
-  }
+export default class ArticleDetail extends MongodbModel {
+  // constructor(record: IArticleDetail) {
+  //   super(record);
+  // }
 }

@@ -15,8 +15,8 @@ export interface IArticle {
   deletedAt: Date,
 }
 
-export default class Article extends MongodbModel<IArticle> {
-  constructor(record: IArticle) {
-    super(record);
-  }
+export default class Article extends MongodbModel {
+  // constructor(record: IArticle) {
+  //   super(record);
+  // }
 }

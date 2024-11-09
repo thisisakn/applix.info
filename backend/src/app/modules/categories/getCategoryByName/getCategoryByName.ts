@@ -7,7 +7,7 @@ interface IInput {
 class GetCategoryByName {
   async execute(input: IInput) {
     const { name } = input;
-    return await (new Category({} as any as ICategory)).find({ name: name });
+    return await (new Category()).find({ name: name });
 
   }
 }

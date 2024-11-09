@@ -23,7 +23,7 @@ export class GetAllArticlesByCategoryValidator extends Validator {
         else {
           return false;
         }
-        const category: any[] = await (new Category({} as any as ICategory)).aggregate(query)
+        const category: any[] = await (new Category()).aggregate(query)
         return category.length !== 0;
       }, 'Category does not exist.')
 

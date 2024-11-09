@@ -1,18 +1,26 @@
 import Article, { IArticle } from '@/app/models/article.models';
+import { ICategory } from '@/app/models/category.models';
 import { ObjectId } from 'mongodb';
 // export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
-class AttachCategories<T extends Record<string, any>> {
-  async execute(input: T) {
+type TCategory = { categoryId: ObjectId }
+interface IInput {
+  _id: ObjectId,
+  categories: TCategory[]
+}
+class AttachCategories {
+  async execute(input: IInput) {
     const { _id, categories } = input;
 
-    type TCategory = { categoryId: string }
-    const data: T = {
+    // type TCategory = { categoryId: ObjectId }
+    type TData = {
+      categories: TCategory[]
+    }
+    const data: TData = {
       categories: categories.map((category: TCategory) => ({ categoryId: new ObjectId(category.categoryId) }))
-    } as any as T
-    const article = new Article(data as any as IArticle);
-    console.log('_id', _id)
-    return article.update(data as any as IArticle, _id)
+    }
+    const article = new Article();
+    return article.update<IArticle>(data as any as IArticle, _id)
   }
 }
 
