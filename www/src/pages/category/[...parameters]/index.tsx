@@ -1,20 +1,16 @@
-//import type { NextPage } from 'next';
-import { useRouter } from 'next/router'
-
 import { TApiResponse, TArticle, TCategory } from 'app/types';
 import { RestApi } from 'app/utility/RestApi';
 
 import getConfig from 'next/config'
-const { serverRuntimeConfig, publicRuntimeConfig } = getConfig()
-import Gist from "react-gist";
+const { publicRuntimeConfig } = getConfig()
 
-import MainLayout from '../../../components/layouts/mainlayout'
-import Header from '../../../components/header';
-import NotFound from '../../../components/items/notfound';
-import Article from '../../../components/items/article';
-import styles from '../../../styles/CategoryArticle.module.css';
+import MainLayout from 'app/components/layouts/mainlayout'
+import Header from 'app/components/header';
+import NotFound from 'app/components/items/notfound';
+import Article from 'app/components/items/article';
+import styles from './CategoryArticle.module.css';
 
-import Pagination from '../../../components/pagination';
+import Pagination from 'app/components/pagination/pagination';
 
 const NEXT_PUBLIC_ImageDomain = publicRuntimeConfig.NEXT_PUBLIC_ImageDomain;
 const NEXT_PUBLIC_AppDomain = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
@@ -35,7 +31,14 @@ interface IProps {
     pageAt: number
     categoryName: string
   }
-  serverSideData: TArticleListByCategory
+  serverSideData: {
+    data: TArticleListByCategory,
+    paginate: {
+      total: number,
+      pageAt: number,
+      totalPages: number
+    }
+  }
 }
 export async function getServerSideProps(props: IServerSideProps) {
   // Fetch data from external API
@@ -43,7 +46,7 @@ export async function getServerSideProps(props: IServerSideProps) {
   let pageAt = 1;
   let categoryName = _parameters[0];
   if (_parameters.length > 1) {
-    _parameters[1]
+    pageAt = _parameters[1] as any as number
   }
 
   const parameters = {
@@ -53,106 +56,79 @@ export async function getServerSideProps(props: IServerSideProps) {
   const result = await RestApi.post('api/v1/www/articles/list/by-category', parameters) as TApiResponse<TArticleListByCategory>
 
   const serverSideData = result.data;
-  console.log('serverSideData', serverSideData)
   return { props: { serverSideData, params: { pageAt, categoryName } } }
 }
 
 //const Category: NextPage = (output) => {
 function Category(props: IProps) {
 
-  return <MainLayout title="haha"
-    head={
-      <Header
-        title={" Tutorial"}
-        description={''}
-        image={''}
-        url={''}
-      />
-    }
-  >
-    <div>test</div>
-  </MainLayout>
-  // const router = useRouter()
-  // const { params } = props
-  // let { pageAt, categoryName } = params;
+  const { serverSideData: { data: { articles, category }, paginate } } = props;
 
-  // // let jsonResult = serverSideData;
-  // // console.log('code');
-  // // console.log(jsonResult.code);
-  // // console.log('code');
-  // // if (jsonResult.code !== 200) {
-  // //   return (
-  // //     <MainLayout title="haha"
-  // //       head={
-  // //         <Header
-  // //           title="Article Not Found"
+  if (articles.length == 0) {
+    return (
+      <MainLayout title="haha"
+        head={
+          <Header
+            title="Article Not Found"
+          />
+        }
+      >
+        <NotFound message="There is no record." />
+      </MainLayout>
+    )
+  }
 
-  // //         />
-  // //       }
-  // //     >
-  // //       <NotFound message="Category Not Found" />
-  // //     </MainLayout>
-  // //   )
-  // // }
-  // console.log('jsonResult', jsonResult)
-  // let categoryDetail = jsonResult.data.categoryDetail;
-  // let articles = jsonResult.data.articles;
-  // let paginate = jsonResult.paginate;
+  let articlesData = articles.map((article: TArticle) => <Article css="marginTop20px" item={article} key={"listiemsmall" + article._id} />);
 
-  // if (articles.length % 3 == 1) articles = articles.concat([1, 2]);
-  // if (articles.length % 3 == 2) articles = articles.concat([1]);
-  // let articlesData = articles.map((element, index) => {
-  //   if (Number.isInteger(element)) {
-  //     return <div key={"empty" + element} className="emptyContainer" ></div>
-  //   }
-  //   else {
-  //     return <Article css="marginTop20px" item={element} key={"listiemsmall" + index} />
-  //   }
+  return (
+    <MainLayout title="haha"
+      head={
+        <Header
+          title={category.name + " Tutorial"}
+          description={category.description}
+          image={NEXT_PUBLIC_ImageDomain + category.image}
+          url={NEXT_PUBLIC_AppDomain + "category/" + category.name + "/" + paginate.pageAt}
+        />
+      }
+    >
+      {/* Start Header */}
+      <div className={styles.CategoryDetailHeader}>
+        <div className={styles.CategoryeDetailHeaderInner}>
+          <div className={styles.CategoryTitle}>{category.name} Tutorials</div>
+          <div className={styles.CategoryDescription}
+            dangerouslySetInnerHTML={{
+              __html: category.description
+            }}
+          ></div>
+        </div>
+      </div>
+      {/* End Header */}
+      <div className="bodyAdvertisement">
 
-  // });
+      </div>
+      {/* Start Body */}
+      <div className={styles.CategoryBody}>
+        <div className={styles.CategoryBodyInner}>
+          {articlesData}
+        </div>
 
+      </div>
 
-  // return (
-  //   <MainLayout title="haha"
-  //     head={
-  //       <Header
-  //         title={categoryDetail.name + " Tutorial"}
-  //         description={categoryDetail.description}
-  //         image={NEXT_PUBLIC_ImageDomain + categoryDetail.image}
-  //         url={NEXT_PUBLIC_AppDomain + "category/" + categoryName + "/" + pageAt}
-  //       />
-  //     }
-  //   >
-  //     {/* Start Header */}
-  //     <div className={styles.CategoryDetailHeader}>
-  //       <div className={styles.CategoryeDetailHeaderInner}>
-  //         <div className={styles.CategoryTitle}>{categoryDetail.name} Tutorials</div>
-  //         <div className={styles.CategoryDescription}
-  //           dangerouslySetInnerHTML={{
-  //             __html: categoryDetail.description
-  //           }}
-  //         ></div>
-  //       </div>
-  //     </div>
-  //     {/* End Header */}
-  //     <div className="bodyAdvertisement">
-
-  //     </div>
-  //     {/* Start Body */}
-  //     <div className={styles.CategoryBody}>
-  //       <div className={styles.CategoryBodyInner}>
-  //         {articlesData}
-  //       </div>
-
-  //     </div>
-
-  //     <div className={styles.CategoryPaginationContainer}>
-  //       <Pagination paginate={paginate} styles={styles} root={"/category/" + _categoryId} page_at={_pageAt} />
-  //     </div>
-  //     {/* End Body */}
-
-  //   </MainLayout>
-  // )
+      <div className={styles.CategoryPaginationContainer}>
+        <Pagination
+          paginate={paginate}
+          // styles={styles}
+          root={`/category/${category.name}`}
+          // page_at={paginate?.page_at || 1}
+          clickEvent={(e: React.MouseEvent<HTMLElement>, i: number) => {
+            e.preventDefault();
+            document.location = `category/${category.name}/${i}`
+          }}
+        />
+      </div>
+      {/* End Body */}
+    </MainLayout>
+  )
 }
 
 export default Category

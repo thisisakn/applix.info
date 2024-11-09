@@ -1,0 +1,27 @@
+.InnerPagination{
+    margin-top:10px;
+    /* width:98%; */
+    display:flex;
+}
+
+.pageLink{
+    color: #08b8ea !important;
+    background: transparent !important;
+    padding: 0.4rem 0.6rem;
+  
+    background-color:#80c0d5 !important;
+    color: #ffffff !important;
+    margin-left:5px;
+    font-size:12px;
+
+    cursor:pointer;
+  }
+  .pageLink:hover{
+    color: #ffffff !important;
+    background-color:#56a0b8 !important;
+  }
+  
+  .aActive{
+    color:#ffffff !important;
+    background-color:#56a0b8 !important;
+  }
