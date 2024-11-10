@@ -681,7 +681,7 @@ or
           "title": "Congrats!! ",
             "value": "You have successfully mounted your S3 bucket to your EC2 instance.",
               "before_description": "",
-                "after_description": "Thank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
+                "after_description": "  ",
                   "created_at": "2022-02-11 20:26:52",
                     "updated_at": "2022-02-11 20:26:52",
                       "deleted_at": ""
