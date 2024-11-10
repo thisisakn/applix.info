@@ -8,7 +8,7 @@ import Gist from "react-gist";
 
 import MainLayout from 'app/components/layouts/mainlayout'
 import Header from 'app/components/header';
-// import NotFound from 'app/components/items/notfound';
+import NotFound from 'app/components/items/notfound';
 import RelatedArticle from 'app/components/items/relatedArticle';
 import styles from 'app/styles/ArticleDetail.module.css';
 
@@ -34,6 +34,7 @@ interface IServierSideProps {
 interface IProps {
   article: TArticle
   latestArticles: TArticle[]
+  statusCode: number
 }
 interface IArticleDetailElements {
   articleDetail: TArticleDetail
@@ -42,21 +43,21 @@ interface IArticleDetailElements {
 export async function getServerSideProps(props: IServierSideProps) {
   // Fetch data from external API
   const { link } = props.params;
-  // let _url = serverRuntimeConfig.NEXT_PUBLIC_ApiDomain + 'api/v1/www/article/' + _postId;
-  // const res = await fetch(_url, { method: 'POST' })
-  // console.log('res=>', res)
-  // const data = await res.json()
-  // //const data = jsonResult.data;
-  // console.log(data)
-  // // Pass data to the page via props
-  // return { props: { data } }
+
   const parameters = { link };
 
   const detailResult = await RestApi.post('api/v1/www/articles/get-article-by-link', parameters) as TApiResponse<TArticle>
-  // console.log('detailResult', detailResult)
-  const article = detailResult.data;
-  const latestArticles: TArticle[] = [];
-  return { props: { article, latestArticles } }
+  console.log('detailResult', detailResult)
+  let article = {};
+  if (detailResult.statusCode === 200) {
+    article = detailResult.data as any as TArticle;
+    const latestArticles: TArticle[] = [];
+    return { props: { article, latestArticles, statusCode: detailResult.statusCode } }
+  }
+  else {
+    return { props: { article: {}, latestArticles: [], statusCode: detailResult.statusCode } }
+  }
+
 }
 
 const ArticleDetailElements = (props: IArticleDetailElements) => {
@@ -130,31 +131,31 @@ const ArticleDetailElements = (props: IArticleDetailElements) => {
 
 }
 
-function Article(props: IProps) {
+export default function Article(props: IProps) {
   const router = useRouter()
   const { postId } = router.query
   // console.log('data');
   // console.log(data.data);
 
   // console.log('data');
-  const { article, latestArticles } = props;
+  const { article, latestArticles, statusCode } = props;
   // console.log('jsonResult=>', article)
 
   //  console.log(articleDetail);
-  // if (jsonResult.code != 200) {
-  //   return (
-  //     <MainLayout title="haha"
-  //       head={
-  //         <Header
-  //           title="Article Not Found"
+  if (statusCode != 200) {
+    return (
+      <MainLayout title="haha"
+        head={
+          <Header
+            title="Article Not Found"
 
-  //         />
-  //       }
-  //     >
-  //       <NotFound message="Article Notaaaaa Found." />
-  //     </MainLayout>
-  //   )
-  // }
+          />
+        }
+      >
+        <NotFound message="Oops!  I may have chewed up the power cord." />
+      </MainLayout>
+    )
+  }
   const categories = article.categories.map((element, index) => {
     //   console.log(NEXT_PUBLIC_AppDomain);
     return (index === 0 ?
@@ -297,5 +298,3 @@ function Article(props: IProps) {
     </MainLayout>
   )
 }
-
-export default Article

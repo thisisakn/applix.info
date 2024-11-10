@@ -91,9 +91,11 @@ export default function NewArticleContainer({ ...props }) {
       </div>
       <line className={styles.divLine} />
       <footer className={styles.divFooter}>
-        {previousButton}
+        <div className={styles.divFooterChild}>
+          {previousButton}
 
-        {nextButton}
+          {nextButton}
+        </div>
       </footer>
 
     </main>

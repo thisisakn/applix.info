@@ -45,7 +45,8 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_ImageDomain: process.env.NEXT_PUBLIC_ImageDomain,
     staticFolder: '/static',
     NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
-    NEXT_PUBLIC_GAdsense_Client: process.env.NEXT_PUBLIC_GAdsense_Client
+    NEXT_PUBLIC_GAdsense_Client: process.env.NEXT_PUBLIC_GAdsense_Client,
+    NEXT_PUBLIC_Email: process.env.NEXT_PUBLIC_Email
   }
 };
 

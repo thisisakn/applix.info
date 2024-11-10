@@ -2,6 +2,9 @@
 // const { serverRuntimeConfig, publicRuntimeConfig } = getConfig()
 import Image from 'next/image'
 
+import getConfig from 'next/config';
+const { publicRuntimeConfig } = getConfig();
+
 import MainLayout from 'app/components/layouts/mainlayout'
 import Header from 'app/components/header';
 import Article from 'app/components/items/article';
@@ -99,7 +102,7 @@ function Home({ serverSideData }: IProps) {
                 <i className="fas fa-mail-bulk" />
               </div>
               < div className={styles.banerAddressDetail} >
-                aungkyawnyunt2004@gmail.com
+                {publicRuntimeConfig.NEXT_PUBLIC_Email}
               </div>
             </div>
 

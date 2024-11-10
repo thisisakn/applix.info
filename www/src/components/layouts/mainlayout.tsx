@@ -56,13 +56,13 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
           <div className={styles.menuSmallContainer}>
             <div className={styles.menuInnerContainer}>
               <div className={styles.menuInnerContainerSmallLeft}>
-                <Link href="https://github.com/helloakn">
+                <Link href="https://github.com/helloakn" target="_blank">
                   GitHub
                 </Link>
-                <Link href="https://www.upwork.com/freelancers/~014bcfc74386c7a188">
-                  UpWork
+                <Link href="https://www.youtube.com/@applixinfo" target="_blank">
+                  Youtube
                 </Link>
-                <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
+                <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a" target="_blank">
                   Linkedin
                 </Link>
               </div>
@@ -152,13 +152,18 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
               <div className={styles.footerCaption}>Channel</div>
               <div className={styles.footerParagraph}>
                 <div className={styles.footerRow}>
-                  <Link href="https://www.youtube.com/@applixinfo">
+                  <Link href="https://www.youtube.com/@applixinfo" target="_blank">
                     Youtube
                   </Link>
                 </div>
                 <div className={styles.footerRow}>
-                  <Link href="https://github.com/helloakn">
+                  <Link href="https://github.com/helloakn" target="_blank">
                     GitHub
+                  </Link>
+                </div>
+                <div className={styles.footerRow}>
+                  <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a" target="_blank">
+                    Linkedin
                   </Link>
                 </div>
               </div>
@@ -173,13 +178,11 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                 </div>
                 <div className={styles.footerRow}>
                   <i className="fas fa-mail-bulk"></i>
-                  <label className={styles.footerLabel}>aungkyawnyunt2004@gmail.com</label>
+                  <label className={styles.footerLabel}>{publicRuntimeConfig.NEXT_PUBLIC_Email}</label>
                 </div>
                 <div className={styles.footerRow}>
                   <i className="fas fa-dice-d20"></i>
                   <label className={styles.footerLabel}>
-
-
                     <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
                       Linkedin
                     </Link>

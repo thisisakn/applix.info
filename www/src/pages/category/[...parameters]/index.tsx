@@ -38,7 +38,8 @@ interface IProps {
       pageAt: number,
       totalPages: number
     }
-  }
+  },
+  statusCode: number
 }
 export async function getServerSideProps(props: IServerSideProps) {
   // Fetch data from external API
@@ -55,26 +56,33 @@ export async function getServerSideProps(props: IServerSideProps) {
     limit: 6
   }
   const result = await RestApi.post('api/v1/www/articles/list/by-category', parameters) as TApiResponse<TArticleListByCategory>
+  if (result.statusCode === 200) {
+    const serverSideData = result.data;
+    return { props: { serverSideData, params: { pageAt, categoryName }, statusCode: result.statusCode } }
+  }
+  else {
+    // const serverSideData = result.data;
+    return { props: { serverSideData: { data: { articles: {}, category: {} } }, params: { pageAt, categoryName }, statusCode: result.statusCode } }
+  }
 
-  const serverSideData = result.data;
-  return { props: { serverSideData, params: { pageAt, categoryName } } }
 }
 
 //const Category: NextPage = (output) => {
 function Category(props: IProps) {
 
-  const { serverSideData: { data: { articles, category }, paginate } } = props;
+  const { serverSideData: { data: { articles, category }, paginate }, statusCode } = props;
 
-  if (articles.length == 0) {
+  if (statusCode != 200) {
     return (
       <MainLayout title="haha"
         head={
           <Header
             title="Article Not Found"
+
           />
         }
       >
-        <NotFound message="There is no record." />
+        <NotFound message="Oops!  I may have chewed up the power cord." />
       </MainLayout>
     )
   }
