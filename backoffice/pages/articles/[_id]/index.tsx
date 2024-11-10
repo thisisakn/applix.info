@@ -4,7 +4,7 @@ import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
 import { TApiResponse, TDic, TArticle, TCategory, TArticleDetail } from '@/types';
-import NewArticleContainer from '@/containers/articles/newArticle/newArticle.container';
+import SetupArticleContainer from '@/containers/articles/setupArticle/SetupArticle.container';
 import { RestApi } from '@/utility/restApi';
 import { b64toBlob } from '@/utility/ajax.function';
 
@@ -61,7 +61,11 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
   const [_activeTag, setActiveTag] = useState<TType>('infoElements');
   const [_categoryList, setCategoryList] = useState<TCategory[]>(serverSideCategoryList);
   const [_selectedCategoryList, setSelectedCategoryList] = useState<string[]>(articleCategories);
-  const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>(serverSideArticle.articleDetails);
+  const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>(
+    serverSideArticle.articleDetails.length == 0 ?
+      [{ _id: '', title: 'ttt' }]
+      : serverSideArticle.articleDetails
+  );
 
   type TFileInfo = {
     name: string,
@@ -279,9 +283,9 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
     }
   }
   return (
-    <NewArticleContainer
+    <SetupArticleContainer
       header={header}
       controller={controller}
-    ></NewArticleContainer>
+    ></SetupArticleContainer>
   )
 }

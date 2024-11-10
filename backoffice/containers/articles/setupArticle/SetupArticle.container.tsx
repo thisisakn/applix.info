@@ -1,14 +1,15 @@
 import MainLayout from '@/layouts/mainLayout';
-import IntroContainer from './introContainer';
-import CategoryListContainer from './categoryListContainer';
-import DetailContainer from './detailContainer';
+import IntroContainer from './IntroContainer';
+import CategoryListContainer from './CategoryListContainer';
+import DetailContainer from './DetailContainer';
+import PreviewContainer from './PreviewContainer';
 
 import Btn from '@/components/buttons/btn.component';
 import styles from '@/styles/page.new.module.css';
 
 type TType = 'infoElements' | 'categoryElements' | 'detailsElements' | 'previewElements';
 
-export default function NewArticleContainer({ ...props }) {
+export default function SetupArticleContainer({ ...props }) {
   const { controller, header } = props;
   const { activeTag } = controller;
 
@@ -19,7 +20,7 @@ export default function NewArticleContainer({ ...props }) {
     infoElements: <IntroContainer controller={controller} />,
     categoryElements: <CategoryListContainer controller={controller} />,
     detailsElements: <DetailContainer controller={controller} />,
-    previewElements: <div></div>
+    previewElements: <PreviewContainer controller={controller} />
   }
   const ActiveContainer = Tags[activeTag as TType]
 

@@ -4,7 +4,7 @@ import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
 import { TApiResponse, TDic, TArticle, TCategory, TArticleDetail } from '@/types';
-import NewArticleContainer from '@/containers/articles/newArticle/newArticle.container';
+import NewArticleContainer from '@/containers/articles/setupArticle/SetupArticle.container';
 import { RestApi } from '@/utility/restApi';
 import { b64toBlob } from '@/utility/ajax.function';
 

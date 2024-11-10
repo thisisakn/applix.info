@@ -24,7 +24,6 @@ interface IServerSideProps {
 
 }
 
-// export async function getServerSideProps(context: IProps) {
 export async function getServerSideProps(props: IServerSideProps) {
   const { pageAt, searchWord } = props.query;
   const parameters = {
@@ -51,7 +50,6 @@ export default function ArticleList({ articleList, query }: IProps) {
   const [__searchWord, setSearchWord] = useState(searchWord);
   const [__orderBy, setOrderBy] = useState(1);
   const [__orderType, setOrderType] = useState("desc");
-  // const [__pageAt, setPageAt] = useState(1);
 
   const controller = {
     get imageDomain() { return publicRuntimeConfig.NEXT_PUBLIC_ImageDomain },
@@ -78,7 +76,8 @@ export default function ArticleList({ articleList, query }: IProps) {
       },
       onPaginateClick: (e: React.MouseEvent<HTMLElement>, i: number) => {
         e.preventDefault();
-        document.location = `articles?pageAt=${i}&searchWord=${controller.searchWord}`
+        const url = `articles?pageAt=${i}${controller.searchWord ? "&searchWord=" + controller.searchWord : ""}`
+        document.location = url
       }
     },
 
