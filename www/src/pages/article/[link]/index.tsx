@@ -1,10 +1,6 @@
 import Image from 'next/image'
-//import type { NextPage } from 'next';
 import { useRouter } from 'next/router'
 import Link from 'next/link'
-// import Script from 'next/script'
-
-import Gist from "react-gist";
 
 import MainLayout from 'app/components/layouts/mainlayout'
 import Header from 'app/components/header';
@@ -46,8 +42,7 @@ export async function getServerSideProps(props: IServierSideProps) {
 
   const parameters = { link };
 
-  const detailResult = await RestApi.post('api/v1/www/articles/get-article-by-link', parameters) as TApiResponse<TArticle>
-  console.log('detailResult', detailResult)
+  const detailResult = await RestApi.post('api/v1/www/articles/get-article-by-link', parameters) as TApiResponse<TArticle>;
   let article = {};
   if (detailResult.statusCode === 200) {
     article = detailResult.data as any as TArticle;
@@ -71,77 +66,46 @@ const ArticleDetailElements = (props: IArticleDetailElements) => {
       5 for movie.
       
   */
-  switch (articleDetail.type) {
-    case 'image': //1: // image
-      return (
-        <div className="componentArticleDetail">
-          <div className="hCaption marginTop5px">{articleDetail.title}</div>
-          <div className="marginBottom5px marginTop5px" >{articleDetail.before_description}</div>
-          <Image
-            src={NEXT_PUBLIC_ImageDomain + articleDetail.value}
-            alt={articleDetail.title as string}
-            width={0}
-            height={0}
-            sizes="100vw"
-            style={{ width: '100%', height: 'auto' }}
-          />
-          <div>{articleDetail.after_description}</div>
-        </div>
-      );
-    case 'code'://2: // gist code
-      return (
-        <div className="componentArticleDetail">
-          <div className="hCaption marginTop5px">{articleDetail.title}</div>
-          <div className="marginBottom5px marginTop5px" >{articleDetail.before_description}</div>
-          <Gist id={articleDetail.value as string} />
-          <div>{articleDetail.after_description}</div>
-        </div>
 
-      );
-    case 'single code'://3: // single code
-      return (
-        <div className="componentArticleDetail">
-          <div className="hCaption marginTop5px">{articleDetail.title}</div>
-          <div className="marginBottom5px marginTop5px" >{articleDetail.before_description}</div>
-          {/* <div className={styles.DivCode} dangerouslySetInnerHTML={{
-            __html: replaceHtml(articleDetail.value)
-          }} > */}
-          {/* </div> */}
-          <code className="codeBlock">{articleDetail.value}</code>
-          <div>{articleDetail.after_description}</div>
-        </div >
+  type TType = 'image' | 'code' | 'command' | 'text';
+  const valueElement = {
+    image: <Image
+      src={NEXT_PUBLIC_ImageDomain + articleDetail.value}
+      alt={articleDetail.title as string}
+      width={0}
+      height={0}
+      sizes="100vw"
+      style={{ width: '98%', height: 'auto' }}
+    />,
+    code: <code className={styles.codeBlock}>{articleDetail.value}</code>,
+    command: <code className={styles.commandBlock}>{articleDetail.value}</code>,
+    text: <div dangerouslySetInnerHTML={{
+      __html: articleDetail.value?.replace(/\n/g, '<br>') as string
+    }} >
+    </div>
+  }[articleDetail.type as any as TType];
 
-      );
-    case 'text'://4: // text
-      return (
-        <div className="componentArticleDetail">
-          <div className="hCaption marginTop5px">{articleDetail.title}</div>
-          <div className="marginBottom5px marginTop5px" >{articleDetail.before_description}</div>
-          <div dangerouslySetInnerHTML={{
-            __html: articleDetail.value as string
-          }} >
-          </div>
-          <div>{articleDetail.after_description}</div>
-        </div>
-      );
-
-    default:
-      return <div>ok</div>
-  }
-
+  return <div className="componentArticleDetail">
+    < div className="hCaption marginTop5px" > {articleDetail.title}</div>
+    <div className="marginBottom5px marginTop5px"
+      dangerouslySetInnerHTML={{
+        __html: articleDetail.before_description ? articleDetail.before_description?.replace(/\n/g, '<br>') : ''
+      }}
+    ></div>
+    {valueElement}
+    < div dangerouslySetInnerHTML={{
+      __html: articleDetail.after_description ? articleDetail.after_description?.replace(/\n/g, '<br>') : ''
+    }
+    }></div >
+  </div >
 }
 
 export default function Article(props: IProps) {
-  const router = useRouter()
-  const { postId } = router.query
-  // console.log('data');
-  // console.log(data.data);
+  const router = useRouter();
+  const { postId } = router.query;
 
-  // console.log('data');
   const { article, latestArticles, statusCode } = props;
-  // console.log('jsonResult=>', article)
 
-  //  console.log(articleDetail);
   if (statusCode != 200) {
     return (
       <MainLayout title="haha"
@@ -157,7 +121,6 @@ export default function Article(props: IProps) {
     )
   }
   const categories = article.categories.map((element, index) => {
-    //   console.log(NEXT_PUBLIC_AppDomain);
     return (index === 0 ?
       <Link key={"abuttoncategory" + element._id} href={NEXT_PUBLIC_AppDomain + "category/" + element.name.toLowerCase()} className="componentArticleAbutton" >
         {element.name}
@@ -250,14 +213,13 @@ export default function Article(props: IProps) {
 
             <div className={styles.ArticleIntro}
               dangerouslySetInnerHTML={{
-                __html: article.intro
+                __html: article.intro.replace(/\n/g, '<br>')
               }}
             >
-
             </div>
             <div className={styles.ArticleDescription}
               dangerouslySetInnerHTML={{
-                __html: article.description
+                __html: article.description.replace(/\n/g, '<br>')
               }}>
 
             </div>
@@ -268,27 +230,8 @@ export default function Article(props: IProps) {
           </div>
 
           <div className={styles.ArticleDetailBodyInnerRight}>
-            <iframe
-              src="//rcm-na.amazon-adsystem.com/e/cm?o=1&p=12&l=ur1&category=amazondevices&banner=0058897P3X0G4JA14R82&f=ifr&linkID=e6d5033b5a007baf89a7e2158a6e58ac&t=wwwaungkyawny-20&tracking_id=wwwaungkyawny-20"
-              width="300" height="250"
-              // scrolling="no"
-              // border="0"
-              // marginWidth="0"
-              style={{ border: "none", marginTop: 15 }} frameBorder="0"></iframe>
             <h3 className={styles.hCaption}>Here is you may also like.</h3>
-
             {relatedArticles}
-            <iframe
-              src="//rcm-na.amazon-adsystem.com/e/cm?o=1&p=12&l=ur1&category=electronics&banner=1RJ5QAT5B55ECPXSXB82&f=ifr&linkID=a90725f312d07c8946205f9a77b22fe2&t=wwwaungkyawny-20&tracking_id=wwwaungkyawny-20"
-              width="300" height="250"
-              // scrolling="no"
-              // border={0}
-              // marginWidth="0"
-              style={{ border: "none" }}
-            // frameBorder="0"
-            >
-
-            </iframe>
 
           </div>
         </div>

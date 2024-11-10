@@ -229,19 +229,7 @@ a {
 .marginBottom5px{
   margin-bottom:5px;
 }
-.codeBlock{
-  font-size:12px;
-  font-family: monospace;
-  color: #3f5c87;
-  background-color: #f1f1f1;
-  padding: 20px;
-  line-height: 1.6;
 
-  border-radius: 5px;
-  
-  padding-top:10px;
-  padding-bottom: 10px;;
-}
 
 .marginBottom3px{
   margin-bottom:3px;

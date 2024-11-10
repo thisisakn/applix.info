@@ -1,23 +1,78 @@
 .mainContainer{
   width:100%;
-  background-color:red;
+
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 .infoContainer{
-  width:90%;
+  width:95%;
   display:flex;
   flex-direction:row;
-  background-color:green;
+  padding-top:20px;
 }
 .infoContainerLeft{
-  width:90%;
-  background-color:brown;
+  width:50%;
 }
-.infoContainerRight{
-  width:90%;
-  background-color:pink;
+.infoContainerLeft div{
+  padding-top:20px;
+}
+.infoContainerLeft code{
+  padding-top:20px;
 }
 
-.previewElementContainer{
-  width:100%;
-  background-color:yellow;
+.infoContainerRight{
+  width:50%;
+}
+
+.detailContainer{
+  width:95%;
+  padding-top:20px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+}
+
+.codeBlock{
+  font-size:12px;
+  font-family: monospace;
+  color: #3f5c87;
+  background-color: #f1f1f1;
+  padding: 20px;
+  line-height: 1.6;
+
+  border-radius: 5px;
+  
+  padding-top:10px;
+  padding-bottom: 10px;
+}
+.textBlock{
+  
+}
+.commandBlock{
+  font-size:12px;
+  font-family: monospace;
+  color: #a8bfe2;
+  background-color: #000;
+  padding: 20px;
+  line-height: 1.6;
+
+  border-radius: 5px;
+  
+  padding-top:10px;
+  padding-bottom: 10px;
+}
+
+
+.articleTitle{
+  
+  font-size:30px;
+  font-weight: bold;
+}
+.articleDetailTitle{
+  font-size:20px;
+  font-weight: bold;
+  margin-bottom:10px;
 }

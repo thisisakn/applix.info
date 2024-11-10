@@ -24,6 +24,15 @@ export default function SetupArticleContainer({ ...props }) {
   }
   const ActiveContainer = Tags[activeTag as TType]
 
+  const publishButton = controller.activeTag === 'previewElements' ?
+    <Btn
+      caption="Publish"
+      btnType="btn-green"
+      icon="book-reader"
+      clickEvent={controller.clickNext}
+    />
+    : <></>
+
   const nextButton = controller.activeTag !== 'previewElements' ?
     <Btn
       caption="Next"
@@ -48,7 +57,6 @@ export default function SetupArticleContainer({ ...props }) {
         else if (controller.activeTag === 'previewElements') {
           controller.setActiveTag('detailsElements')
         }
-
       }}
     />
     : <></>
@@ -96,6 +104,8 @@ export default function SetupArticleContainer({ ...props }) {
           {previousButton}
 
           {nextButton}
+
+          {publishButton}
         </div>
       </footer>
 

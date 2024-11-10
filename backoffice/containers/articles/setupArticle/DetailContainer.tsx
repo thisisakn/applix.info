@@ -28,7 +28,7 @@ function SubElements({ ...props }) {
       imgHeight="300px"
     />
   }
-  if (articleDetail.type === 'code' || articleDetail.type === 'text' || articleDetail.type === 'single code') {
+  if (articleDetail.type === 'code' || articleDetail.type === 'text' || articleDetail.type === 'command') {
     elementValue = <>
       <label>{Capitalize(articleDetail.type)}</label><br />
       <textarea
@@ -70,8 +70,8 @@ function SubElements({ ...props }) {
             controller.updateArticleDetail(index, 'type', e.target.value);
           }}>
             <option value="image" >Image</option>
-            <option value="code">Gist</option>
-            <option value="single code">single code</option>
+            <option value="code">code</option>
+            <option value="command">command</option>
             <option value="text">text</option>
           </select>
         </div>
