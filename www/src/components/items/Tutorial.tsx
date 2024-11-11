@@ -6,8 +6,8 @@ const { publicRuntimeConfig } = getConfig()
 const IMAGE_Domain = publicRuntimeConfig.NEXT_PUBLIC_ImageDomain;
 const APP_DOMAIN = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
 
-import articleStyle from "./Tutorial.module.css";
-import { TCategory } from 'app/types';
+import styles from "./Tutorial.module.css";
+import { ICategory } from 'app/types';
 export default function Tutorial({ ...props }) {
   // let item = {
   //     id:"1",
@@ -19,21 +19,15 @@ export default function Tutorial({ ...props }) {
   //     categories:[]
   // }
   const item = props.item;
-  const categories = item.categories.map((element: TCategory, index: number) => {
-    return (index === 0 ?
-      <Link key={"aButtonCategory" + element._id} href={APP_DOMAIN + "category/" + element.name.toLowerCase()} className="componentArticleAButton" >
-        {element.name}
-      </Link>
-      :
-      <Link key={"aButtonCategory" + element._id} href={APP_DOMAIN + "category/" + element.name.toLowerCase()} className="componentArticleAButton marginLeft5px" >
-        {element.name}
-      </Link>
-    );
+  const categories = item.categories.map((element: ICategory, index: number) => {
+    return <Link key={"aButtonCategory" + element._id} href={APP_DOMAIN + "category/" + element.name.toLowerCase()} className={styles.categoryContainer} >
+      {element.name}
+    </Link>
   });
 
   return (
-    <div className={articleStyle.mainContainer}>
-      <Link href={APP_DOMAIN + "tutorial/" + item.link} className={articleStyle.imageContainer}>
+    <div className={styles.mainContainer}>
+      <Link href={APP_DOMAIN + "tutorial/" + item.link} className={styles.imageContainer}>
         <Image
           alt={item.title}
           src={IMAGE_Domain + item.image}
@@ -43,16 +37,16 @@ export default function Tutorial({ ...props }) {
           style={{ width: '100%', height: 'auto' }}
         />
       </Link>
-      <div className={articleStyle.body}>
-        <div className={articleStyle.categoryContainer}>
+      <div className={styles.body}>
+        <div className={styles.categoryList}>
           {categories}
         </div>
-        <div className={articleStyle.titleContainer}>
+        <div className={styles.titleContainer}>
           <Link href={APP_DOMAIN + "tutorial/" + item.link} className="componentArticleTitleCaption">
             {item.title}
           </Link>
         </div>
-        <div className={articleStyle.footerContainer}>
+        <div className={styles.footerContainer}>
           <label className="componentArticleReleaseDate">{item.createdAt}</label>
           <Link href={APP_DOMAIN + "article/" + item.link} className="componentArticleAButton">
             Read  &nbsp;<i color="#ffffff" className={" fas fa-chevron-circle-right"} />

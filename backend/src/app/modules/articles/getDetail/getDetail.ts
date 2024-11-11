@@ -57,7 +57,8 @@ class GetDetail {
     });
 
 
-    return await (new Article()).aggregate(query);
+    const data = await (new Article()).aggregate(query);
+    return data
   }
 }
 

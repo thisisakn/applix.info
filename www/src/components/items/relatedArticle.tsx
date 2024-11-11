@@ -7,7 +7,7 @@ const { publicRuntimeConfig } = getConfig()
 // let DefaultColor = "#788EBA";
 const IMAGE_Domain = publicRuntimeConfig.NEXT_PUBLIC_ImageDomain;
 const APP_DOMAIN = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
-import { TCategory } from 'app/types';
+import { ICategory } from 'app/types';
 import styles from "../../styles/componentArticle.module.css";
 
 export default function RelatedArticle({ ...props }) {
@@ -21,7 +21,7 @@ export default function RelatedArticle({ ...props }) {
     //     categories:[]
     // }
     const item = props.item;
-    const categories = item.categories.map((element: TCategory, index: number) => {
+    const categories = item.categories.map((element: ICategory, index: number) => {
         return (index === 0 ?
             <Link key={"abuttoncategory" + element._id} href={APP_DOMAIN + "category/" + element.name.toLowerCase()}>
                 <a className="componentArticleAbutton"   >{element.name}</a>

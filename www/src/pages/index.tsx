@@ -215,7 +215,7 @@ function Home({ serverSideData }: IProps) {
           <div className={styles.divPaginationContainer}>
             <Pagination
               paginate={paginate}
-              root={`/tutorial/`}
+              root={`/tutorial/page`}
               clickEvent={(e: React.MouseEvent<HTMLElement>, i: number) => {
                 e.preventDefault();
                 document.location = `tutorial/page/${i}`

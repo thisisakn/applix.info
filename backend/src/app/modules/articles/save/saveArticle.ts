@@ -5,14 +5,14 @@ class SaveArticle<T extends Record<string, any>> {
   async execute(input: T) {
     const { _id, title, status, metaTag, intro, description, image, link } = input;
 
-
     const article = new Article();
+    const result = { data: {} };
     if (_id) {
       const updatedAt = new Date();
       const data: T = {
         title, status, metaTag, intro, description, image, link, updatedAt
       } as any as T
-      return await article.update<IArticle>(data as any as IArticle, _id)
+      result.data = await article.update<IArticle>(data as any as IArticle, _id)
     }
     else {
       const createdAt = new Date();
@@ -20,8 +20,9 @@ class SaveArticle<T extends Record<string, any>> {
       const data: T = {
         title, status, metaTag, intro, description, image, link, createdAt, updatedAt
       } as any as T
-      return await article.save<IArticle>(data as any as IArticle);
+      result.data = await article.save<IArticle>(data as any as IArticle);
     }
+    return result;
   }
 }
 
