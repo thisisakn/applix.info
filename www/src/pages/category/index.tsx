@@ -23,8 +23,8 @@ interface IServerSideProps {
 
 interface IProps {
   params: {
-    pageAt: number
-    categoryName: string
+    pageAt?: number
+    categoryName?: string
   }
   serverSideData: {
     data: ICategory[],
@@ -39,7 +39,7 @@ interface IProps {
 export async function getServerSideProps(props: IServerSideProps) {
   // Fetch data from external API
   const _parameters = props.params?.parameters ? props.params?.parameters : [];
-  let pageAt = _parameters[0] || 1;
+  const pageAt = _parameters[0] || 1;
 
   const parameters = {
     pageAt: (pageAt || 1) as number,
@@ -80,7 +80,7 @@ export default function TutorialIndex(props: IProps) {
   }
 
   const categoryElements = categories.map((category: ICategory) => {
-    return <Link className={styles.CategoryContainer} href={'category/' + category.name}><label className={styles.categoryName}>{category.name}</label></Link>
+    return <Link key={"categoryElemetns" + category._id} className={styles.CategoryContainer} href={'category/' + category.name}><label className={styles.categoryName}>{category.name}</label></Link>
   });
 
   return (
@@ -115,8 +115,8 @@ export default function TutorialIndex(props: IProps) {
       <div className={styles.MainContainer}>
         <div className={styles.DescriptionContainer}>
           Browse through our diverse range of tutorial categories designed to help you learn new skills and expand your knowledge.<br />
-          Whether you’re interested in web development, design, data science, or business,
-          <br />you'll find step-by-step guides and expert resources to guide you every step of the way. Choose a category and start learning today!
+          Whether you&#39;re interested in web development, design, data science, or business,
+          <br />you&#39;ll find step-by-step guides and expert resources to guide you every step of the way. Choose a category and start learning today!
         </div>
         <div className={styles.MainContainerInner}>
           {categoryElements}

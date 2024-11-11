@@ -38,7 +38,7 @@ interface IProps {
 export async function getServerSideProps(props: IServerSideProps) {
   // Fetch data from external API
   const _parameters = props.params?.parameters ? props.params?.parameters : [];
-  let pageAt = _parameters[0] || 1;
+  const pageAt = _parameters[0] || 1;
 
   const parameters = {
     pageAt: (pageAt || 1) as number,

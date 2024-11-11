@@ -16,7 +16,7 @@ const { publicRuntimeConfig } = getConfig()
 const NEXT_PUBLIC_ImageDomain = publicRuntimeConfig.NEXT_PUBLIC_ImageDomain;
 const NEXT_PUBLIC_AppDomain = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
 
-import { TApiResponse, TArticle, TArticleDetail } from 'app/types';
+import { TApiResponse, ITutorialDetail, ICategory, ITutorialWithRelated, ITutorial } from 'app/types';
 import { RestApi } from 'app/utility/RestApi';
 
 // import SquareAdsense from 'app/components/googleAdsense/SquareAdsense';
@@ -28,12 +28,12 @@ interface IServierSideProps {
 }
 
 interface IProps {
-  article: TArticle
-  latestArticles: TArticle[]
+  article: ITutorial
+  relatedItems: ITutorial[]
   statusCode: number
 }
 interface IArticleDetailElements {
-  articleDetail: TArticleDetail
+  articleDetail: ITutorialDetail
 }
 
 export async function getServerSideProps(props: IServierSideProps) {
@@ -42,15 +42,14 @@ export async function getServerSideProps(props: IServierSideProps) {
 
   const parameters = { link };
 
-  const detailResult = await RestApi.post('api/v1/www/articles/get-article-by-link', parameters) as TApiResponse<TArticle>;
-  let article = {};
+  const detailResult = await RestApi.post('api/v1/www/articles/get-article-by-link', parameters) as TApiResponse<ITutorialWithRelated>;
   if (detailResult.statusCode === 200) {
-    article = detailResult.data as any as TArticle;
-    const latestArticles: TArticle[] = [];
-    return { props: { article, latestArticles, statusCode: detailResult.statusCode } }
+    const article = detailResult.data as unknown as ITutorialWithRelated;
+    const relatedItems: ITutorial[] = article.relatedItems;
+    return { props: { article, relatedItems, statusCode: detailResult.statusCode } }
   }
   else {
-    return { props: { article: {}, latestArticles: [], statusCode: detailResult.statusCode } }
+    return { props: { article: {}, relatedItems: [], statusCode: detailResult.statusCode } }
   }
 
 }
@@ -83,7 +82,7 @@ const ArticleDetailElements = (props: IArticleDetailElements) => {
       __html: articleDetail.value?.replace(/\n/g, '<br>') as string
     }} >
     </div>
-  }[articleDetail.type as any as TType];
+  }[articleDetail.type as unknown as TType];
 
   return <div className="componentArticleDetail">
     < div className="hCaption marginTop5px" > {articleDetail.title}</div>
@@ -104,7 +103,7 @@ export default function Index(props: IProps) {
   const router = useRouter();
   const { postId } = router.query;
 
-  const { article, latestArticles, statusCode } = props;
+  const { article, relatedItems, statusCode } = props;
 
   if (statusCode != 200) {
     return (
@@ -120,7 +119,7 @@ export default function Index(props: IProps) {
       </MainLayout>
     )
   }
-  const categories = article.categories.map((element, index) => {
+  const categories = article.categories.map((element: ICategory, index: number) => {
     return (index === 0 ?
       <Link key={"abuttoncategory" + element._id} href={NEXT_PUBLIC_AppDomain + "category/" + element.name.toLowerCase()} className="componentArticleAbutton" >
         {element.name}
@@ -132,13 +131,13 @@ export default function Index(props: IProps) {
     );
   });
 
-  const relatedArticles = latestArticles.map((element, index) => {
+  const relatedArticles = relatedItems.map((element: ITutorial, index: number) => {
     return (
-      <RelatedArticle item={element} key={"listiemsmall" + index} />
+      <RelatedArticle item={element} key={"relatedItem" + index} />
     );
   });
 
-  const articleDetailsElement = article.articleDetails.map((articleDetail: TArticleDetail) => {
+  const articleDetailsElement = article.articleDetails.map((articleDetail: ITutorialDetail) => {
     // type => 1 for image, 2 for code, 3 for text, 4 for movie.	
     return (
       <ArticleDetailElements key={articleDetail._id} articleDetail={articleDetail} />

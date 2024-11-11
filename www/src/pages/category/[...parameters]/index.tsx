@@ -43,10 +43,10 @@ interface IProps {
 }
 export async function getServerSideProps(props: IServerSideProps) {
   const _parameters = props.params.parameters;
-  let pageAt = 1;
+  let pageAt: number = 1;
   const categoryName = _parameters[0];
   if (_parameters.length > 1) {
-    pageAt = _parameters[1] as any as number
+    pageAt = _parameters[1] as unknown as number
   }
 
   const parameters = {
@@ -54,10 +54,9 @@ export async function getServerSideProps(props: IServerSideProps) {
     categoryName: categoryName,
     limit: 6
   }
-  const result = await RestApi.post('api/v1/www/articles/list/by-category', parameters) as TApiResponse<TArticleListByCategory>
+  const result: TApiResponse<TArticleListByCategory> = await RestApi.post('api/v1/www/articles/list/by-category', parameters) as TApiResponse<TArticleListByCategory>
   if (result.statusCode === 200) {
-    const serverSideData = result.data;
-    return { props: { serverSideData, params: { pageAt, categoryName }, statusCode: result.statusCode } }
+    return { props: { serverSideData: result.data, params: { pageAt, categoryName }, statusCode: result.statusCode } }
   }
   else {
     // const serverSideData = result.data;
@@ -86,7 +85,7 @@ function Category(props: IProps) {
     )
   }
 
-  let articlesData = articles.map((article: ITutorial) => <Article css="marginTop20px" item={article} key={"listiemsmall" + article._id} />);
+  const articlesData = articles.map((article: ITutorial) => <Article css="marginTop20px" item={article} key={"listiemsmall" + article._id} />);
 
   return (
     <MainLayout

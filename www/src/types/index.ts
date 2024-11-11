@@ -8,7 +8,7 @@ export type TApiResponse<T> = {
   message?: TDic
 }
 
-export type ITutorial = {
+export interface ITutorial {
   _id: string,
   title: string,
   link: string,
@@ -20,6 +20,10 @@ export type ITutorial = {
   updatedAt: string,
   categories: ICategory[],
   articleDetails: ITutorialDetail[]
+}
+
+export interface ITutorialWithRelated extends ITutorial {
+  relatedItems: ITutorial[]
 }
 export interface ITutorialDetail {
   _id?: string,

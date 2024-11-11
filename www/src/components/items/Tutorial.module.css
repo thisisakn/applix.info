@@ -89,7 +89,20 @@
 
 }
 
-
 .componentArticleAbutton{
-    
-  }
+  font-family:"Cuprum";
+  font-size:16px;
+  color:#ffffff;
+  cursor:pointer;
+  background-color:#788EBA;
+  padding:5px 10px 5px 10px;
+  border-radius:50px;
+  margin-left:0;
+
+  display:flex;
+  flex-direction:row;
+  justify-content:flex-start;
+  align-items:center;
+
+  text-decoration:none;
+}

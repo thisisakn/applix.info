@@ -20,7 +20,7 @@ export default function Tutorial({ ...props }) {
   // }
   const item = props.item;
   const categories = item.categories.map((element: ICategory, index: number) => {
-    return <Link key={"aButtonCategory" + element._id} href={APP_DOMAIN + "category/" + element.name.toLowerCase()} className={styles.categoryContainer} >
+    return <Link key={"aButtonCategory" + element._id + index} href={APP_DOMAIN + "category/" + element.name.toLowerCase()} className={styles.categoryContainer} >
       {element.name}
     </Link>
   });
@@ -48,7 +48,9 @@ export default function Tutorial({ ...props }) {
         </div>
         <div className={styles.footerContainer}>
           <label className="componentArticleReleaseDate">{item.createdAt}</label>
-          <Link href={APP_DOMAIN + "article/" + item.link} className="componentArticleAButton">
+          <Link
+            href={APP_DOMAIN + "tutorial/" + item.link}
+            className={styles.componentArticleAbutton}>
             Read  &nbsp;<i color="#ffffff" className={" fas fa-chevron-circle-right"} />
           </Link>
         </div>

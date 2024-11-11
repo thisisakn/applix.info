@@ -71,7 +71,7 @@ function Home({ serverSideData }: IProps) {
               <div className={styles.bannerRowRight} >
                 <div className={styles.divGreeting}>
                   Hello There! < br />
-                  I'm Aung Kyaw Nyunt (Kevin).
+                  I&#39;m Aung Kyaw Nyunt (Kevin).
                 </div>
               </div>
             </div>

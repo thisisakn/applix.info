@@ -50,11 +50,29 @@ class GetDetail {
             $match: {
               deleted_at: { $exists: false }
             }
-          }
+          },
+          // {
+          //   $sort: {
+          //     'ArticleDetail.asc_index': 1,
+          //   }
+          // }
         ],
         as: "articleDetails",
       },
     });
+
+    // // sort
+    // query.push({
+    //   $sort: { "articleDetails.asc_index": 1 }  // Sort articleDetails by asc_index in ascending order
+    // });
+
+    // query.push({
+    //   $project: {
+    //     _id: 1,                        // Include the _id in the result
+    //     name: 1,                       // Include the article name
+    //     articleDetails: 1              // Include the sorted articleDetails
+    //   }
+    // });
 
 
     const data = await (new Article()).aggregate(query);

@@ -1,5 +1,6 @@
 import { isNumber } from '@/app/utilities';
 import Article, { IArticle } from '@/app/models/article.models';
+import { ICategory } from '@/app/models/category.models';
 import { ObjectId } from 'mongodb';
 interface IProps {
   link: string
@@ -8,13 +9,61 @@ interface IProps {
 class GetArticleByLink {
   async execute(input: IProps) {
 
-    const result = await this.query(input);
-    return result.length > 0 ? result[0] : {}
+    const result = await this.getDetail(input);
+    // return result.length > 0 ? result[0] : {}
+    if (result.length > 0) {
+      const detail = result[0]
+      const categories_ids: ObjectId[] = detail.categories.map((category: ICategory) => category._id) as ObjectId[];
+      detail.relatedItems = await this.getRelated(categories_ids);
+      return detail;
+    }
+    else {
+      return {}
+    }
   }
 
-  async query(input: IProps) {
+  async getRelated(categories_ids: ObjectId[]) {
+    const query = [];
+    query.push({
+      $lookup: {
+        from: "Category",
+        localField: "categories.categoryId",
+        foreignField: "_id",
+        pipeline: [
+          {
+            $match: {
+              deleted_at: { $exists: false }
+            }
+          }
+        ],
+        as: "categories",
+      },
+    });
+
+    query.push({
+      $project: {
+        title: 1,
+        status: 1,
+        image: 1,
+        // metaTag: 1,
+        // intro: 1,
+        categories: 1,
+        createdAt: 1,
+        updatedAt: 1,
+        // productDetails: 1,
+      }
+    });
+    query.push({
+      $match: {
+        "categories._id": { $in: [...categories_ids] }
+      }
+    });
+    query.push({ $sample: { size: 6 } }); // size of records
+    return await (new Article()).aggregate(query);
+  }
+
+  async getDetail(input: IProps) {
     const { link } = input;
-    console.log('link', link)
     const query = [];
 
     // filter by _id
@@ -50,12 +99,25 @@ class GetArticleByLink {
             $match: {
               deleted_at: { $exists: false }
             }
-          }
+          },
         ],
         as: "articleDetails",
       },
     });
 
+
+    query.push(
+      {
+        $addFields: {
+          articleDetails: {
+            $sortArray: {                             // Sort the 'articleDetails' array by 'asc_index'
+              input: "$articleDetails",              // Array to sort
+              sortBy: { "asc_index": 1 }              // Sort by 'asc_index' in ascending order
+            }
+          }
+        }
+      }
+    )
 
     return await (new Article()).aggregate(query);
   }
