@@ -41,7 +41,8 @@ const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
 
 }
 
-import ArticleDashboardController from '@/app/controllers/api/v1/dashboard/articleDashboardController'
+import ArticleDashboardController from '@/app/controllers/api/v1/dashboard/articleDashboardController';
+import TutorialController from '@/app/controllers/api/v1/dashboard/TutorialController';
 import CategoryDashboardController from '@/app/controllers/api/v1/dashboard/categoryDashboardController';
 
 export default routers
@@ -53,6 +54,16 @@ export default routers
         routers
           .addRoute([POST], '/list', [ArticleDashboardController.getAllArticles])
           .addRoute([POST], '/save', [ArticleDashboardController.saveArticle])
+          .addRoute([POST], '/detail', [ArticleDashboardController.getDetail])
+          .addRoute([POST], '/detail/save', [ArticleDashboardController.saveArticleDetail])
+          .addRoute([POST], '/attach/category', [ArticleDashboardController.attachCategory])
+        return routers;
+      })
+
+      .addPrefix('/tutorial', (routers) => {
+        routers
+          .addRoute([POST], '/list', [ArticleDashboardController.getAllArticles])
+          .addRoute([POST], '/save', [TutorialController.save])
           .addRoute([POST], '/detail', [ArticleDashboardController.getDetail])
           .addRoute([POST], '/detail/save', [ArticleDashboardController.saveArticleDetail])
           .addRoute([POST], '/attach/category', [ArticleDashboardController.attachCategory])
