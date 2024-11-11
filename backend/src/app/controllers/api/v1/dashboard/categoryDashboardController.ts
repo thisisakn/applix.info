@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 import { HTTP_STATUS_CODE } from '@/config';
 
 import saveCategory from '@/app/modules/categories/save/saveCategory';
-import getCategories from '@/app/modules/categories/getCategoryList/getCategoryList';
+import GetCategories from '@/app/modules/categories/getCategoryList/GetCategoryList';
 
 export default class CategoryDashboardController {
   static async saveCategory(req: Request, res: Response) {
@@ -18,7 +18,7 @@ export default class CategoryDashboardController {
     // const { _id, name, description, meta, parent_id } = req.body;
     // const input = { _id, name, description, meta, parent_id };
 
-    const result = await getCategories.execute();
+    const result = await GetCategories.execute();
 
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }

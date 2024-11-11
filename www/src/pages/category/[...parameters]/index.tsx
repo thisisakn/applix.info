@@ -1,4 +1,4 @@
-import { TApiResponse, TArticle, TCategory } from 'app/types';
+import { TApiResponse, ITutorial, ICategory } from 'app/types';
 import { RestApi } from 'app/utility/RestApi';
 
 import getConfig from 'next/config'
@@ -22,8 +22,8 @@ interface IServerSideProps {
 }
 
 type TArticleListByCategory = {
-  category: TCategory,
-  articles: TArticle[]
+  category: ICategory,
+  articles: ITutorial[]
 }
 
 interface IProps {
@@ -42,8 +42,7 @@ interface IProps {
   statusCode: number
 }
 export async function getServerSideProps(props: IServerSideProps) {
-  // Fetch data from external API
-  let _parameters = props.params.parameters;
+  const _parameters = props.params.parameters;
   let pageAt = 1;
   const categoryName = _parameters[0];
   if (_parameters.length > 1) {
@@ -87,10 +86,11 @@ function Category(props: IProps) {
     )
   }
 
-  let articlesData = articles.map((article: TArticle) => <Article css="marginTop20px" item={article} key={"listiemsmall" + article._id} />);
+  let articlesData = articles.map((article: ITutorial) => <Article css="marginTop20px" item={article} key={"listiemsmall" + article._id} />);
 
   return (
-    <MainLayout title="haha"
+    <MainLayout
+      title="haha"
       head={
         <Header
           title={category.name + " Tutorial"}

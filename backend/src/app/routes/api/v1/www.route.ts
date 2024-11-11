@@ -53,7 +53,7 @@ const routers = new Routers();
 //   )
 // }
 
-import ArticleWwwController from '@/app/controllers/api/v1/www/ArticleController'
+import ArticleController from '@/app/controllers/api/v1/www/ArticleController';
 
 export default routers
   .addPrefix('/api/v1/www', (routers) => {
@@ -65,9 +65,14 @@ export default routers
 
       .addPrefix('/articles', (routers) => {
         routers
-          .addRoute([POST], '/list', [ArticleWwwController.getAllArticles])
-          .addRoute([POST], '/list/by-category', [ArticleWwwController.getAllArticlesByCategory])
-          .addRoute([POST], '/get-article-by-link', [ArticleWwwController.getArticleByLink])
+          .addRoute([POST], '/list', [ArticleController.getAllArticles])
+          .addRoute([POST], '/list/by-category', [ArticleController.getAllArticlesByCategory])
+          .addRoute([POST], '/get-article-by-link', [ArticleController.getArticleByLink])
+        return routers;
+      })
+      .addPrefix('/category', (routers) => {
+        routers
+          .addRoute([POST], '/list', [ArticleController.getCategoryList])
         return routers;
       })
 

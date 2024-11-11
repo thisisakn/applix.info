@@ -36,7 +36,7 @@ export default function DashboardLayout({ children, ...props }: Props) {
   const { head } = props;
 
   // console.log(head.activeLink)
-  type TNavigationKey = "General" | "People" | "Role & Permission" | "SetUp" | "Location" | "Articles";
+  type TNavigationKey = "General" | "People" | "Role & Permission" | "SetUp" | "Location" | "Tutorials & Articles";
   const navigations = {
     "General": [
       { "icon": "crown", "name": "Shop", "link": "shop" },
@@ -67,9 +67,9 @@ export default function DashboardLayout({ children, ...props }: Props) {
       { "icon": "building", "name": "State/Division", "link": "state-division" },
       { "icon": "map-signs", "name": "Township", "link": "township" }
     ],
-    "Articles": [
+    "Tutorials & Articles": [
       { "icon": "suitcase", "name": "Article", "link": "articles" },
-      { "icon": "shapes", "name": "Images", "link": "images" }
+      { "icon": "shapes", "name": "Tutorial", "link": "tutorials" }
     ],
   };
 
@@ -86,7 +86,9 @@ export default function DashboardLayout({ children, ...props }: Props) {
     return <NavContainer key={key + "navcontainer"} activeLink={
       (navigations[key as TNavigationKey].find(element => element.link == head.activeLink) ? true : false)
     }
-      title={key} items={navigations[key as TNavigationKey]} />
+      title={key}
+      items={navigations[key as TNavigationKey]}
+    />
   })
   return (
     <>

@@ -4,7 +4,7 @@ export interface TDic {
 
 export type TApiResponse<T> = {
   statusCode: number,
-  data?: T,
+  data?: { data: T },
   message?: TDic
 }
 

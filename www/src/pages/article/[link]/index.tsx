@@ -100,7 +100,7 @@ const ArticleDetailElements = (props: IArticleDetailElements) => {
   </div >
 }
 
-export default function Article(props: IProps) {
+export default function Index(props: IProps) {
   const router = useRouter();
   const { postId } = router.query;
 

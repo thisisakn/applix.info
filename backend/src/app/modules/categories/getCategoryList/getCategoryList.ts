@@ -14,7 +14,8 @@ class GetCategoryList {
     //     :
     //     category.save(data as any as ICategory);
     // }
-    return await (new Category()).getAll({});
+    const data = await (new Category()).getAll({});
+    return { data }
 
   }
 }

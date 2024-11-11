@@ -1,1 +1,1 @@
-export * from './articles';
+export { default, getServerSideProps } from './articles';

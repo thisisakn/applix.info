@@ -7,6 +7,7 @@ import getAllArticles from '@/app/modules/articles/getall/getAllArticles';
 import getArticleByLink from '@/app/modules/articles/getArticleByLink/getArticleByLink';
 import GetAllArticlesByCategory from '@/app/modules/articles/getAllArticlesByCategory/GetAllArticlesByCategory';
 import { GetAllArticlesByCategoryValidator } from '@/app/modules/articles/getAllArticlesByCategory/GetAllArticlesByCategory.validator';
+import GetCategoryList from '@/app/modules/categories/getCategoryList/GetCategoryList';
 
 export default class ArticleController {
 
@@ -30,6 +31,14 @@ export default class ArticleController {
     const { link } = req.body;
     const input = { link };
     const result = await getArticleByLink.execute(input);
+    res.status(HTTP_STATUS_CODE.OK).json(result)
+  }
+
+  // @Validate<GetArticleByLinkValidator>(GetArticleByLinkValidator)
+  static async getCategoryList(req: Request, res: Response) {
+    // const { link } = req.body;
+    // const input = { link };
+    const result = await GetCategoryList.execute();
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 }

@@ -27,8 +27,8 @@ type TResult = {
 export async function getServerSideProps(props: IServierSideProps) {
   const { params: { _id } } = props;
   const parameters = {};
-  const result = await RestApi.post('api/v1/dashboard/category/list', parameters) as TApiResponse<TArticle>
-  const serverSideCategoryList = result.data;
+  const result = await RestApi.post('api/v1/dashboard/category/list', parameters) as TApiResponse<TCategory>
+  const serverSideCategoryList = result.data?.data;
 
   const detailResult = await RestApi.post('api/v1/dashboard/article/detail', { _id }) as TApiResponse<TArticle>
   const serverSideArticle = detailResult.data;
@@ -239,7 +239,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
       try {
         const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TApiResponse<TArticle>
         if (result.statusCode == 200) {
-          const data: TArticle = result.data as TArticle;
+          const data: TArticle = result.data?.data as TArticle;
           setId(data._id);
           controller.setIntro(data.intro)
           controller.setActiveTag('categoryElements')

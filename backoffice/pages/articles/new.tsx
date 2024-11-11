@@ -10,8 +10,8 @@ import { b64toBlob } from '@/utility/ajax.function';
 
 export async function getServerSideProps() {
   const parameters = {};
-  const result = await RestApi.post('api/v1/dashboard/category/list', parameters) as TApiResponse<TArticle>
-  const serverSideCategoryList = result.data;
+  const result = await RestApi.post('api/v1/dashboard/category/list', parameters) as TApiResponse<TCategory>
+  const serverSideCategoryList = result.data?.data;
   return { props: { serverSideCategoryList } }
 }
 
@@ -229,7 +229,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
       try {
         const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TApiResponse<TArticle>
         if (result.statusCode == 200) {
-          const data: TArticle = result.data as TArticle;
+          const data: TArticle = result.data?.data as TArticle;
           setId(data._id);
           controller.setIntro(data.intro)
           controller.setActiveTag('categoryElements')
@@ -258,7 +258,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
       if (lastElement.value != '') {
         const selectedElement = { ..._articleDetails[index], articleId: _id };
         const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement) as TApiResponse<TArticle>;
-        controller.updateArticleDetail(index, '_id', result.data?._id);
+        controller.updateArticleDetail(index, '_id', result.data?.data._id);
         return result;
       }
     },
