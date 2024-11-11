@@ -1,18 +1,17 @@
-import { TApiResponse, TArticle, TCategory } from 'app/types';
+import { TApiResponse, ITutorial } from 'app/types';
 import { RestApi } from 'app/utility/RestApi';
 
 import getConfig from 'next/config'
 const { publicRuntimeConfig } = getConfig()
 
-import MainLayout from 'app/components/layouts/mainlayout'
+import MainLayout from 'app/components/layouts/MainLayout'
 import Header from 'app/components/header';
 import NotFound from 'app/components/items/notfound';
-import Article from 'app/components/items/article';
-import styles from './ArticleList.module.css';
+import Article from 'app/components/items/Tutorial';
+import styles from './TutorialsList.module.css';
 
 import Pagination from 'app/components/pagination/pagination';
 
-const NEXT_PUBLIC_ImageDomain = publicRuntimeConfig.NEXT_PUBLIC_ImageDomain;
 const NEXT_PUBLIC_AppDomain = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
 
 interface IServerSideProps {
@@ -21,18 +20,13 @@ interface IServerSideProps {
   }
 }
 
-type TArticleListByCategory = {
-  category: TCategory,
-  articles: TArticle[]
-}
-
 interface IProps {
   params: {
     pageAt: number
     categoryName: string
   }
   serverSideData: {
-    data: TArticleListByCategory,
+    data: ITutorial[],
     paginate: {
       total: number,
       pageAt: number,
@@ -44,12 +38,7 @@ interface IProps {
 export async function getServerSideProps(props: IServerSideProps) {
   // Fetch data from external API
   const _parameters = props.params?.parameters ? props.params?.parameters : [];
-  console.log('_parameters', _parameters)
   let pageAt = _parameters[0] || 1;
-  // const categoryName = _parameters[0];
-  // if (_parameters.length > 1) {
-  //   pageAt = _parameters[1] as any as number
-  // }
 
   const parameters = {
     pageAt: (pageAt || 1) as number,
@@ -58,22 +47,19 @@ export async function getServerSideProps(props: IServerSideProps) {
     // searchWord: searchWord,
     limit: 6
   }
-  console.log('parameters', parameters)
-  const result = await RestApi.post('api/v1/www/articles/list', parameters) as TApiResponse<TArticleListByCategory>
-  console.log('result', result)
+  const result = await RestApi.post('api/v1/www/articles/list', parameters) as TApiResponse<ITutorial>
   if (result.statusCode === 200) {
     const serverSideData = result.data;
     return { props: { serverSideData, params: { pageAt }, statusCode: result.statusCode } }
   }
   else {
     // const serverSideData = result.data;
-    return { props: { serverSideData: { data: { articles: {}, } }, params: { pageAt }, statusCode: result.statusCode } }
+    return { props: { serverSideData: { data: { articles: [], } }, params: { pageAt }, statusCode: result.statusCode } }
   }
 
 }
 
-//const Category: NextPage = (output) => {
-export default function ArticlesList(props: IProps) {
+export default function TutorialIndex(props: IProps) {
 
   const { serverSideData: { data: articles, paginate }, statusCode } = props;
 
@@ -92,8 +78,7 @@ export default function ArticlesList(props: IProps) {
     )
   }
 
-  const articlesData = articles.map((article: TArticle) => <Article css="marginTop20px" item={article} key={"listiemsmall" + article._id} />);
-  // const articlesData = articles.map((article: TArticle) => <div>hello</div>);
+  const articlesData = articles.map((article: ITutorial) => <Article css="marginTop20px" item={article} key={"listSmallItem" + article._id} />);
 
   return (
     <MainLayout title=""
@@ -129,15 +114,15 @@ export default function ArticlesList(props: IProps) {
 
       </div>
 
-      <div className={styles.CategoryPaginationContainer}>
+      <div className={styles.PaginationContainer}>
         <Pagination
           paginate={paginate}
           // styles={styles}
-          root={`/articles/`}
+          root={`/tutorial/page/`}
           // page_at={paginate?.page_at || 1}
           clickEvent={(e: React.MouseEvent<HTMLElement>, i: number) => {
             e.preventDefault();
-            document.location = `articles/${i}`
+            document.location = `tutorial/page/${i}`
           }}
         />
       </div>

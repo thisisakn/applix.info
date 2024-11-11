@@ -61,7 +61,7 @@
 }
 /* end header responsive */
 
-.CategoryPaginationContainer{
+.PaginationContainer{
     width:100%;
     display:flex;
     flex-direction:row;

@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 
-import MainLayout from 'app/components/layouts/mainlayout'
+import MainLayout from 'app/components/layouts/MainLayout'
 import Header from 'app/components/header';
 import NotFound from 'app/components/items/notfound';
 import RelatedArticle from 'app/components/items/relatedArticle';

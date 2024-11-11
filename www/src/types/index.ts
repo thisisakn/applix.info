@@ -8,8 +8,20 @@ export type TApiResponse<T> = {
   message?: TDic
 }
 
-
-export interface TArticleDetail {
+export type ITutorial = {
+  _id: string,
+  title: string,
+  link: string,
+  metaTag: string,
+  description: string,
+  image: string,
+  intro: string,
+  createdAt: string,
+  updatedAt: string,
+  categories: ICategory[],
+  articleDetails: ITutorialDetail[]
+}
+export interface ITutorialDetail {
   _id?: string,
   article_id?: string,
   type?: string,
@@ -24,7 +36,7 @@ export interface TArticleDetail {
 
 };
 
-export type TCategory = {
+export type ICategory = {
   _id: string,
   name: string,
   image: string,
@@ -37,19 +49,4 @@ export type TCategory = {
 export type TFileInfo = {
   name: string,
   content: string
-}
-
-
-export type TArticle = {
-  _id: string,
-  title: string,
-  link: string,
-  metaTag: string,
-  description: string,
-  image: string,
-  intro: string,
-  createdAt: string,
-  updatedAt: string,
-  categories: TCategory[],
-  articleDetails: TArticleDetail[]
 }

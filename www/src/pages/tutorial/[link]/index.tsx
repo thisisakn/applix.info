@@ -1,0 +1,243 @@
+import Image from 'next/image'
+import { useRouter } from 'next/router'
+import Link from 'next/link'
+
+import MainLayout from 'app/components/layouts/MainLayout'
+import Header from 'app/components/header';
+import NotFound from 'app/components/items/notfound';
+import RelatedArticle from 'app/components/items/relatedArticle';
+import styles from 'app/styles/ArticleDetail.module.css';
+
+// import HorizonalAdsense from 'app/components/googleAdsense/HorizonalAdsense';
+
+import getConfig from 'next/config'
+const { publicRuntimeConfig } = getConfig()
+
+const NEXT_PUBLIC_ImageDomain = publicRuntimeConfig.NEXT_PUBLIC_ImageDomain;
+const NEXT_PUBLIC_AppDomain = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
+
+import { TApiResponse, TArticle, TArticleDetail } from 'app/types';
+import { RestApi } from 'app/utility/RestApi';
+
+// import SquareAdsense from 'app/components/googleAdsense/SquareAdsense';
+
+interface IServierSideProps {
+  params: {
+    link: string
+  }
+}
+
+interface IProps {
+  article: TArticle
+  latestArticles: TArticle[]
+  statusCode: number
+}
+interface IArticleDetailElements {
+  articleDetail: TArticleDetail
+}
+
+export async function getServerSideProps(props: IServierSideProps) {
+  // Fetch data from external API
+  const { link } = props.params;
+
+  const parameters = { link };
+
+  const detailResult = await RestApi.post('api/v1/www/articles/get-article-by-link', parameters) as TApiResponse<TArticle>;
+  let article = {};
+  if (detailResult.statusCode === 200) {
+    article = detailResult.data as any as TArticle;
+    const latestArticles: TArticle[] = [];
+    return { props: { article, latestArticles, statusCode: detailResult.statusCode } }
+  }
+  else {
+    return { props: { article: {}, latestArticles: [], statusCode: detailResult.statusCode } }
+  }
+
+}
+
+const ArticleDetailElements = (props: IArticleDetailElements) => {
+  const { articleDetail } = props
+  /*
+  _element.type => 
+      1 for image, 
+      2 for code, 
+      3 for single code.
+      4 for text, 
+      5 for movie.
+      
+  */
+
+  type TType = 'image' | 'code' | 'command' | 'text';
+  const valueElement = {
+    image: <Image
+      src={NEXT_PUBLIC_ImageDomain + articleDetail.value}
+      alt={articleDetail.title as string}
+      width={0}
+      height={0}
+      sizes="100vw"
+      style={{ width: '98%', height: 'auto' }}
+    />,
+    code: <code className={styles.codeBlock}>{articleDetail.value}</code>,
+    command: <code className={styles.commandBlock}>{articleDetail.value}</code>,
+    text: <div dangerouslySetInnerHTML={{
+      __html: articleDetail.value?.replace(/\n/g, '<br>') as string
+    }} >
+    </div>
+  }[articleDetail.type as any as TType];
+
+  return <div className="componentArticleDetail">
+    < div className="hCaption marginTop5px" > {articleDetail.title}</div>
+    <div className="marginBottom5px marginTop5px"
+      dangerouslySetInnerHTML={{
+        __html: articleDetail.before_description ? articleDetail.before_description?.replace(/\n/g, '<br>') : ''
+      }}
+    ></div>
+    {valueElement}
+    < div dangerouslySetInnerHTML={{
+      __html: articleDetail.after_description ? articleDetail.after_description?.replace(/\n/g, '<br>') : ''
+    }
+    }></div >
+  </div >
+}
+
+export default function Index(props: IProps) {
+  const router = useRouter();
+  const { postId } = router.query;
+
+  const { article, latestArticles, statusCode } = props;
+
+  if (statusCode != 200) {
+    return (
+      <MainLayout title="haha"
+        head={
+          <Header
+            title="Article Not Found"
+
+          />
+        }
+      >
+        <NotFound message="Oops!  I may have chewed up the power cord." />
+      </MainLayout>
+    )
+  }
+  const categories = article.categories.map((element, index) => {
+    return (index === 0 ?
+      <Link key={"abuttoncategory" + element._id} href={NEXT_PUBLIC_AppDomain + "category/" + element.name.toLowerCase()} className="componentArticleAbutton" >
+        {element.name}
+      </Link>
+      :
+      <Link key={"abuttoncategory" + element._id} href={NEXT_PUBLIC_AppDomain + "category/" + element.name.toLowerCase()} className="componentArticleAbutton marginLeft5px">
+        {element.name}
+      </Link>
+    );
+  });
+
+  const relatedArticles = latestArticles.map((element, index) => {
+    return (
+      <RelatedArticle item={element} key={"listiemsmall" + index} />
+    );
+  });
+
+  const articleDetailsElement = article.articleDetails.map((articleDetail: TArticleDetail) => {
+    // type => 1 for image, 2 for code, 3 for text, 4 for movie.	
+    return (
+      <ArticleDetailElements key={articleDetail._id} articleDetail={articleDetail} />
+    );
+  });
+
+  const authorImage = NEXT_PUBLIC_ImageDomain + 'akn.png'
+  return (
+    <MainLayout title="haha"
+      head={
+        <Header
+          title={article.title}
+          description={article.metaTag || article.intro}
+          image={NEXT_PUBLIC_ImageDomain + article.image}
+          url={NEXT_PUBLIC_AppDomain + "article/" + postId}
+        />
+      }
+    >
+      {/* Start Header */}
+      <div className={styles.ArticleDetailHeader}>
+        <div className={styles.ArticleDetailHeaderInner}>
+          <div className={styles.ArticleDetailHeaderInnerLeft}>
+            <Image
+              src={NEXT_PUBLIC_ImageDomain + article.image}
+              alt={article.title as string}
+              className={styles.ArticleDetailImage}
+              sizes="100vw"
+              width={0}
+              height={0}
+              style={{ width: '100%', height: 'auto' }}
+            />
+          </div>
+
+          <div className={styles.ArticleDetailHeaderInnerRight}>
+            <div className={styles.ArticleDetailHeaderInnerRightTitle}>
+              <h1 className="PageTitle"> {article.title}</h1>
+            </div>
+            <div className={styles.ArticleDetailHeaderInnerRightCategory}>
+              {categories}
+            </div>
+            <div className={styles.ArticleDetailHeaderInnerRightAuthor}>
+              <div className={styles.ArticleDetailHeaderInnerRightAuthorImage}>
+                <Image
+                  src={authorImage}
+                  alt="Aung Kyaw Nyunt" className={styles.AuthorImage}
+                  width={0}
+                  height={0}
+                  sizes='100vw'
+                  style={{ width: '100%', height: 'auto' }}
+                />
+              </div>
+              <div className={styles.ArticleDetailHeaderInnerRightAuthorDetail}>
+                <label>Author : Aung Kyaw Nyunt</label>
+                <label>Created At : {article.createdAt}</label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      {/* End Header */}
+      <div className="bodyAdvertisement">
+
+      </div>
+      {/* <div>
+        <HorizonalAdsense />
+      </div> */}
+      {/* Start Body */}
+      <div className={styles.ArticleDetailBody}>
+        <div className={styles.ArticleDetailBodyInner}>
+          <div className={styles.ArticleDetailBodyInnerLeft}>
+
+            <div className={styles.ArticleIntro}
+              dangerouslySetInnerHTML={{
+                __html: article.intro.replace(/\n/g, '<br>')
+              }}
+            >
+            </div>
+            <div className={styles.ArticleDescription}
+              dangerouslySetInnerHTML={{
+                __html: article.description.replace(/\n/g, '<br>')
+              }}>
+
+            </div>
+
+            <div className={styles.ArticleDetailContent}>
+              {articleDetailsElement}
+            </div>
+          </div>
+
+          <div className={styles.ArticleDetailBodyInnerRight}>
+            <h3 className={styles.hCaption}>Here is you may also like.</h3>
+            {relatedArticles}
+
+          </div>
+        </div>
+      </div>
+      {/* End Body */}
+
+    </MainLayout>
+  )
+}

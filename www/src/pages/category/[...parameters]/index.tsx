@@ -4,10 +4,10 @@ import { RestApi } from 'app/utility/RestApi';
 import getConfig from 'next/config'
 const { publicRuntimeConfig } = getConfig()
 
-import MainLayout from 'app/components/layouts/mainlayout'
+import MainLayout from 'app/components/layouts/MainLayout'
 import Header from 'app/components/header';
 import NotFound from 'app/components/items/notfound';
-import Article from 'app/components/items/article';
+import Article from 'app/components/items/Tutorial';
 import styles from './CategoryArticle.module.css';
 
 import Pagination from 'app/components/pagination/pagination';

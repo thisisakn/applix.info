@@ -1,18 +1,17 @@
-// import getConfig from 'next/config'
-// const { serverRuntimeConfig, publicRuntimeConfig } = getConfig()
+import Link from 'next/link'
 import Image from 'next/image'
 
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
-import MainLayout from 'app/components/layouts/mainlayout'
+import MainLayout from 'app/components/layouts/MainLayout'
 import Header from 'app/components/header';
-import Article from 'app/components/items/article';
+import Article from 'app/components/items/Tutorial';
 import Pagination from 'app/components/pagination/pagination';
 
 import styles from 'app/styles/Home.module.css';
 
-import { TApiResponse, TArticle } from 'app/types';
+import { TApiResponse, ITutorial } from 'app/types';
 import { RestApi } from 'app/utility/RestApi';
 
 interface IServerSideProps {
@@ -28,7 +27,7 @@ interface IProps {
     pageAt: number
   },
   serverSideData: {
-    data: TArticle[]
+    data: ITutorial[]
     paginate: {
       total: number,
       pageAt: number,
@@ -47,40 +46,40 @@ export async function getServerSideProps(props: IServerSideProps) {
     searchWord: searchWord,
     limit: 6
   }
-  const result = await RestApi.post('api/v1/www/articles/list', parameters) as TApiResponse<TArticle>
+  const result = await RestApi.post('api/v1/www/articles/list', parameters) as TApiResponse<ITutorial>
   const { data: serverSideData } = result;
   return { props: { serverSideData, query: props.query } }
 }
 
 function Home({ serverSideData }: IProps) {
-  const { data: articleList, paginate } = serverSideData;
+  const { data, paginate } = serverSideData;
 
-  const ArticleElements = articleList.map((element, index) => <Article item={element} key={"listSmallItem" + index} />);
+  const ElementList = data.map((element, index) => <Article item={element} key={"listSmallItem" + index} />);
 
   return (
     <MainLayout title=""
       head={< Header title="Aung Kyaw Nyunt" />}
     >
       {/* Start Banner */}
-      < div className={styles.mainContainer} >
+      <div className={styles.mainContainer} >
         <div className={styles.bannerContainer}>
           {/* Start Banner LEFT */}
-          < div className={styles.bannerContainerLeft} >
+          <div className={styles.bannerContainerLeft} >
             <div className={styles.bannerDivInfo}>
               <div className={styles.bannerRowLeft}>
               </div>
-              < div className={styles.bannerRowRight} >
-                <div className={styles.banerGreeting}>
+              <div className={styles.bannerRowRight} >
+                <div className={styles.divGreeting}>
                   Hello There! < br />
-                  {"I'm Aung Kyaw Nyunt (AKN)."}
+                  I'm Aung Kyaw Nyunt (Kevin).
                 </div>
               </div>
             </div>
-            < div className={styles.bannerDivInfo} >
+            <div className={styles.bannerDivInfo} >
               <div className={styles.bannerRowLeft}>
               </div>
-              < div className={styles.bannerRowRight} >
-                <div className={styles.banerPosition}>
+              <div className={styles.bannerRowRight} >
+                <div className={styles.bannerPosition}>
                   Software Engineer, DevOps Engineer, <br />
                   Cloud Solution Architect.< br /> <br />
                 </div>
@@ -92,34 +91,34 @@ function Home({ serverSideData }: IProps) {
               <div className={styles.bannerRowIcon}>
                 <i className="fas fa-mobile-alt" />
               </div>
-              < div className={styles.banerAddressDetail} >
+              <div className={styles.bannerAddressDetail} >
                 +66 660609210
               </div>
             </div>
 
-            < div className={styles.bannerDivAddress} >
+            <div className={styles.bannerDivAddress} >
               <div className={styles.bannerRowIcon}>
                 <i className="fas fa-mail-bulk" />
               </div>
-              < div className={styles.banerAddressDetail} >
+              <div className={styles.bannerAddressDetail} >
                 {publicRuntimeConfig.NEXT_PUBLIC_Email}
               </div>
             </div>
 
-            < div className={styles.bannerDivAddress} >
+            <div className={styles.bannerDivAddress} >
               <div className={styles.bannerRowIcon}>
                 <i className="fas fa-map-marker-alt" />
               </div>
-              < div className={styles.banerAddressDetail} >
+              <div className={styles.bannerAddressDetail} >
                 Bangkok, Thailand
               </div>
             </div>
 
-            < div className={styles.bannerDivAddress} >
+            <div className={styles.bannerDivAddress} >
               <div className={styles.bannerRowIcon}>
                 <i className="fas fa-dice-d20" />
               </div>
-              < div className={styles.banerAddressDetail} >
+              <div className={styles.bannerAddressDetail} >
                 https://www.applix.info<br />
               </div>
             </div>
@@ -129,24 +128,24 @@ function Home({ serverSideData }: IProps) {
               <div className={styles.bannerRowLeft}>
 
               </div>
-              < div className={styles.banerAddressDetail} >
+              <div className={styles.bannerAddressDetail} >
 
-                {/* <Link href="mailto:aungkyawnyunt2004@gmail.com" >
-                  <a className={styles.btnHireMe}> Contact Me </a>
-                </Link> */}
+                <Link href="mailto:aungkyawnyunt2004@gmail.com" className={styles.btnHireMe}>
+                  Contact Me
+                </Link>
+                <br /><br />
               </div>
             </div>
 
 
-            < div className={styles.bannerDivAddress} >
+            {/* <div className={styles.bannerDivAddress} >
               <div className={styles.bannerRowIcon}>
 
               </div>
-              < div className={styles.banerAddressDetail} >
-                <br />
+              <div className={styles.bannerAddressDetail} >
                 {"My commitment is to deliver high-quality work with integrity, regardless of the project's size."}
               </div>
-            </div>
+            </div> */}
 
           </div>
 
@@ -175,7 +174,7 @@ function Home({ serverSideData }: IProps) {
           <div className={styles.AboutMeTitle}>
             About Me
           </div>
-          < div className={styles.AboutMeDetail} >
+          <div className={styles.AboutMeDetail} >
             I am Software Engineer from Myanmar with the 16 years of intensive work experience in IT Fields and who has always been interested in the new technologies.< br /> Strong expertise in migrating applications, optimizing legacy systems, and implementing modern technologies.< br /> <br />
             Proficient in a range of programming languages and frameworks, with a proven ability to deliver projects on time and diverse tech stack and committed to best practices in CI / CD and technical documentation.< br />
 
@@ -187,13 +186,13 @@ function Home({ serverSideData }: IProps) {
             ~Cloud Solution Architect(AWS)
           </div>
 
-          < div className={styles.AboutMeTitle} >
+          <div className={styles.AboutMeTitle} >
             My Mission Statement
           </div>
-          < div className={styles.StatementDetail} >
+          <div className={styles.StatementDetail} >
             <ul className={styles.StatementUL}>
               <li>Provide Schedule and Delivery On Time.</li>
-              < li > {'Provide Impact Analystic (To provide "Pros and Cons")'} </li>
+              < li > {'Provide Impact Analytics (To provide "Pros and Cons")'} </li>
               < li > {'Provide Option(example: I will provide two examples and give you the suggestions as well as "Pros and Cons", so you will have the right choice.)'} </li>
               < li > Provide Documentation. (PDF format from me or you provide me confluence or something ...) </li>
               < li > I would provide future support for free. (depend on projects) </li>
@@ -204,44 +203,42 @@ function Home({ serverSideData }: IProps) {
       </div>
       {/* END AboutMe */}
 
-      {/* Start Latest Articles */}
-      < div className={styles.divMainLatestArticles} >
-        <div className={styles.divInnerLatestArticles}>
-          <div className={styles.divTitleLatestArticles}>
-            My Articles
+      {/* Start Latest  */}
+      <div className={styles.divMainLatest} >
+        <div className={styles.divInnerLatest}>
+          <div className={styles.divTitleLatest}>
+            My Tutorials
           </div>
-          <div className={styles.divArticleListContainer} >
-            {ArticleElements}
-            <div className={styles.CategoryPaginationContainer}>
-              <Pagination
-                paginate={paginate}
-                // styles={styles}
-                root={`/articles/`}
-                // page_at={paginate?.page_at || 1}
-                clickEvent={(e: React.MouseEvent<HTMLElement>, i: number) => {
-                  e.preventDefault();
-                  document.location = `articles/${i}`
-                }}
-              />
-            </div>
+          <div className={styles.divListContainer} >
+            {ElementList}
+          </div>
+          <div className={styles.divPaginationContainer}>
+            <Pagination
+              paginate={paginate}
+              root={`/tutorial/`}
+              clickEvent={(e: React.MouseEvent<HTMLElement>, i: number) => {
+                e.preventDefault();
+                document.location = `tutorial/page/${i}`
+              }}
+            />
           </div>
         </div>
       </div>
-      {/* END Latest Articles */}
+      {/* END Latest */}
       <div className="bodyAdvertisement" >
 
       </div>
-      {/* Start Latest Articles */}
-      <div className={styles.divMainLatestArticles}>
-        <div className={styles.divInnerLatestArticles}>
-          <div className={styles.divTitleLatestArticles}>
+      {/* Start Latest  */}
+      <div className={styles.divMainLatest}>
+        <div className={styles.divInnerLatest}>
+          <div className={styles.divTitleLatest}>
 
           </div>
         </div>
       </div>
-      {/* END Latest Articles */}
+      {/* END Latest */}
 
-    </MainLayout>
+    </MainLayout >
   )
 }
 

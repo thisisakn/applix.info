@@ -1,4 +1,4 @@
-import MainLayout from 'app/components/layouts/mainlayout'
+import MainLayout from 'app/components/layouts/MainLayout'
 import Header from 'app/components/header';
 import NotFound from 'app/components/items/notfound';
 
