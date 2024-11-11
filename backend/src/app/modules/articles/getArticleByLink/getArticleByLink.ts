@@ -45,6 +45,7 @@ class GetArticleByLink {
         title: 1,
         status: 1,
         image: 1,
+        link: 1,
         // metaTag: 1,
         // intro: 1,
         categories: 1,

@@ -45,13 +45,13 @@ export default function RelatedArticle({ ...props }) {
           {categories}
         </div>
         <div className={styles.titleContainer}>
-          <Link href={APP_DOMAIN + "article/" + item.link} className="componentArticleTitleCaption">
+          <Link href={APP_DOMAIN + "tutorial/" + item.link} className="componentArticleTitleCaption">
             {item.title}
           </Link>
         </div>
         <div className={styles.footerContainer}>
           <label className="componentArticleReleaseDate">{item.created_at}</label>
-          <Link href={APP_DOMAIN + "article/" + item.link} className="componentArticleAbutton">
+          <Link href={APP_DOMAIN + "tutorial/" + item.link} className="componentArticleAbutton">
             Read  &nbsp;<i color="#ffffff" className={" fas fa-chevron-circle-right"} />
           </Link>
         </div>
