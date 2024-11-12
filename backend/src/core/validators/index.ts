@@ -31,7 +31,7 @@ export default class Validator {
             // include message
             const msg: string = parameter[parameter.length - 1];
             const result = await executeFun(fn, this.$inputValue)
-            resolved({ operationStatus: result, message: msg });
+            resolved({ attribute, operationStatus: result, message: msg });
           }
           else {
             // include message and additional value

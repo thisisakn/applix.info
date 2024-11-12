@@ -27,7 +27,6 @@ export class DeleteArticleDetailValidator extends Validator {
           catch (e) {
             return false;
           }
-
         }
         else {
           return false;
