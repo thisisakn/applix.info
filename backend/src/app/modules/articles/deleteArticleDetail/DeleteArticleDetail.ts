@@ -29,15 +29,15 @@ class DeleteArticleDetail<T extends Record<string, any>> {
     let articleDetails: articleDetailIds[] = [];
     if (articleResult && articleResult.articleDetails) {
       const records: articleDetailIds[] = (articleResult.articleDetails
-        .filter((obj: { articleDetailId: ObjectId }) => obj.articleDetailId != articleDetailId) || []) as articleDetailIds[];
+        .filter(
+          (obj: { articleDetailId: ObjectId }) => obj.articleDetailId.toString() !== articleDetailId.toString()
+        ) || []) as articleDetailIds[];
       if (records.length !== 0) {
-        articleDetails = [...articleResult.articleDetails]
+        articleDetails = records
       }
-      console.log('hello', articleDetails, 'record', records, articleDetailId)
       article.update<IArticle>({ articleDetails } as any as IArticle, articleId)
     }
     else {
-      console.log('world')
       article.update<IArticle>({ articleDetails } as any as IArticle, articleId)
     }
   }
