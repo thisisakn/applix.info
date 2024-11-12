@@ -270,6 +270,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
       if (lastElement.value != '') {
         const selectedElement = { ..._articleDetails[index], articleId: _id };
         const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement) as TApiResponse<TArticle>;
+        console.log('result', result)
         controller.updateArticleDetail(index, '_id', result.data?.data._id);
         return result;
       }

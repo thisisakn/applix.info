@@ -58,6 +58,7 @@ export default routers
           .addRoute([POST], '/save', [ArticleDashboardController.saveArticle])
           .addRoute([POST], '/detail', [ArticleDashboardController.getDetail])
           .addRoute([POST], '/detail/save', [ArticleDashboardController.saveArticleDetail])
+          .addRoute([POST], '/detail/delete', [ArticleDashboardController.deleteArticleDetail])
           .addRoute([POST], '/attach/category', [ArticleDashboardController.attachCategory])
         return routers;
       })

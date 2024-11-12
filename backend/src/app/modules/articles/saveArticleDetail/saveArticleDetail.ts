@@ -6,9 +6,9 @@ import Article, { IArticle } from '@/app/models/article.models';
 class SaveArticleDetail<T extends Record<string, any>> {
   async execute(input: T) {
     const { articleId } = input;
-    const result = await this.saveDetail(input);
-    this.attachToArticle(articleId, result._id);
-    return result;
+    const data = await this.saveDetail(input);
+    this.attachToArticle(articleId, data._id);
+    return { data };
   }
 
   async saveDetail(input: T) {
@@ -16,17 +16,17 @@ class SaveArticleDetail<T extends Record<string, any>> {
 
     const articleDetail = new ArticleDetail();
     if (_id) {
-      const updated_at = new Date();
+      const updatedAt = new Date();
       const data: T = {
-        type, asc_index, title, value, before_description, after_description, updated_at
+        type, asc_index, title, value, before_description, after_description, updatedAt
       } as any as T
       return await articleDetail.update<IArticleDetail>(data as any as IArticleDetail, _id)
     }
     else {
-      const created_at = new Date();
-      const updated_at = new Date();
+      const createdAt = new Date();
+      const updatedAt = new Date();
       const data: T = {
-        type, asc_index, title, value, before_description, after_description, created_at, updated_at
+        type, asc_index, title, value, before_description, after_description, createdAt, updatedAt
       } as any as T
       return await articleDetail.save<IArticleDetail>(data as any as IArticleDetail);
     }
@@ -38,7 +38,6 @@ class SaveArticleDetail<T extends Record<string, any>> {
     let articleDetails: any[] = [];
     if (articleResult && articleResult.articleDetails) {
       const hasRecord = articleResult.articleDetails
-        // .find((obj: { articleDetailId: ObjectId }) => new ObjectId(obj.articleDetailId) === new ObjectId(articleDetailId))
         .find((obj: { articleDetailId: ObjectId }) => obj.articleDetailId == articleDetailId)
       if (!hasRecord) {
         articleDetails = [...articleResult.articleDetails, { articleDetailId: new ObjectId(articleDetailId) }]

@@ -8,6 +8,9 @@ export interface IArticleDetail {
   before_description?: string
   value: string
   after_description?: string
+  createdAt: Date
+  updatedAt: Date
+  deletedAt?: Date
 }
 
 export default class ArticleDetail extends MongodbModel {

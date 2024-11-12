@@ -9,8 +9,10 @@ import attachCategories from '@/app/modules/articles/attachCategories/attachCate
 import getAllArticles from '@/app/modules/articles/getall/getAllArticles';
 import getDetail from '@/app/modules/articles/getDetail/getDetail';
 import attachArticleDetails from '@/app/modules/articles/attachArticleDetails/attachArticleDetails';
+import DeleteArticleDetail, { DeleteArticleDetailValidator } from '@/app/modules/articles/deleteArticleDetail/DeleteArticleDetail';
 
 export default class ArticleDashboardController {
+
   @Validate<SaveArticleValidator>(SaveArticleValidator)
   static async saveArticle(req: Request, res: Response) {
     const { _id, title, status, metaTag, intro, description, image, link } = req.body;
@@ -35,6 +37,16 @@ export default class ArticleDashboardController {
     const input = { _id, type, asc_index, title, value, before_description, after_description, articleId };
 
     const result = await saveArticleDetail.execute(input);
+
+    res.status(HTTP_STATUS_CODE.OK).json(result)
+  }
+
+  @Validate<DeleteArticleDetailValidator>(DeleteArticleDetailValidator)
+  static async deleteArticleDetail(req: Request, res: Response) {
+    const { _id, articleId } = req.body;
+    const input = { _id, articleId };
+
+    const result = await DeleteArticleDetail.execute(input);
 
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
@@ -66,12 +78,4 @@ export default class ArticleDashboardController {
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 
-  // static async getArticleDetail(req: Request, res: Response) {
-  //   const { _id } = req.body;
-  //   const input = { _id };
-
-  //   // const result = await attachCategories.execute(input);
-  //   const result = await getAllArticles.execute(input);
-  //   res.status(HTTP_STATUS_CODE.OK).json(result)
-  // }
 }
