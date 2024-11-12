@@ -1,0 +1,64 @@
+.mainContainer{
+  background-color: #434753;
+
+  width:100vw;
+  height: 100vh;
+
+  display:flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+.leftPanel{
+  width:50%;
+  height:100vh;
+
+}
+.rightPanel{
+  width:50%;
+  height:100vh;
+
+  display:flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+.loginContainer{
+  width:400px;
+  background-color: #54596A;
+
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 5px;
+  border:0.1px solid silver;
+  /* padding:30px; */
+}
+
+.row{
+  padding:20px;
+  color:#fff;
+  display: flex;
+  flex-direction: column;
+  gap:5px;
+}
+.textBox{
+  border:1px solid #54596A;
+  padding:10px;
+  border-radius: 5px;
+}
+.btnLogin{
+  border-radius: 5px;
+  padding:10px;
+  border:1px solid #54596A;
+  background-color: #434753;
+  color:#fff;
+}
+.title{
+  font-size: 20px;
+  font-weight: bold;
+}
+.caption{
+  font-size: 14px;
+}

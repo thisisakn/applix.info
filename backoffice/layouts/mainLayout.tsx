@@ -19,18 +19,10 @@ interface Props {
   // any props that come into the component
 }
 
-
-
-
-
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
-
-
-
-
-export default function DashboardLayout({ children, ...props }: Props) {
+export default function MainLayout({ children, ...props }: Props) {
 
   const [showLoadingBox, setShowLoadingBox] = useState(false);
   const { head } = props;
