@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react'
+import React from 'react'
 import Link from 'next/link'
 
 import styles from '@/styles/component.pagination.module.css';
@@ -15,7 +15,6 @@ type IProps = {
 export default function Pagination({ ...props }: IProps) {
   const { paginate, root } = props;
 
-  // const tmpHtml: ReactNode[] = [];
   const tmpHtml = [];
 
   const currentPage = paginate.pageAt;
@@ -52,7 +51,6 @@ export default function Pagination({ ...props }: IProps) {
 
   const tmpFirstHtml = [];
   if (paginate.pageAt > 1) {
-    // tmpFirstHtml = `<a class="page-link " tag="1" href="${_root+"?page_at=1"}" >First</a>`;
     tmpFirstHtml.push(
       <a key={"atmpfirst"}
         className={styles.pageLink}
@@ -71,7 +69,6 @@ export default function Pagination({ ...props }: IProps) {
     );
   }
 
-
   const finalHtml = tmpFirstHtml.concat(tmpHtml);
 
   return (
@@ -83,5 +80,4 @@ export default function Pagination({ ...props }: IProps) {
       </div>
     </>
   );
-
 }

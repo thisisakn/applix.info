@@ -63,7 +63,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
   const [_selectedCategoryList, setSelectedCategoryList] = useState<string[]>(articleCategories);
   const [_articleDetails, setArticleDetails] = useState<TArticleDetail[]>(
     serverSideArticle.articleDetails.length == 0 ?
-      [{ _id: '', title: 'ttt' }]
+      [{ _id: '', type: 'code', title: 'ttt', asc_index: 0 }]
       : serverSideArticle.articleDetails
   );
 
@@ -187,10 +187,34 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
       }
     },
 
-    removeArticleDetail(index: number) {
-      const tmpArray = [..._articleDetails];
-      tmpArray.splice(index, 1);
-      setArticleDetails([...tmpArray]);
+    async removeArticleDetail(index: number) {
+
+      Swal.fire({
+        title: "Do you want to delete?",
+        showCancelButton: true,
+        confirmButtonText: "Delete",
+        confirmButtonColor: "#d33",
+        cancelButtonText: `Cancel`
+      }).then(async (result) => {
+        /* Read more about isConfirmed, isDenied below */
+        if (result.isConfirmed) {
+          const tmpArray = [..._articleDetails];
+
+          const tmp = _articleDetails[index];
+          if (tmp._id) {
+            const payLoad = {
+              _id: tmp._id,
+              articleId: controller.id
+            }
+            await RestApi.post('api/v1/dashboard/article/detail/delete', payLoad) as TResult;
+          }
+
+          tmpArray.splice(index, 1);
+          setArticleDetails([...tmpArray]);
+        }
+      });
+
+
     },
 
     updateArticleDetail<T>(index: number, key: keyof T, value: T[keyof T]) {

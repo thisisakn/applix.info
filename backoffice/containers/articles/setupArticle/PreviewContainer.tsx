@@ -30,7 +30,7 @@ function SubElements({ ...props }) {
     </div>
   }
   else {
-    const formattedCode = articleDetail.value.replace(/\n/g, '<br>');
+    const formattedCode = (articleDetail.value || '').replace(/\n/g, '<br>');
     valueElement = <div dangerouslySetInnerHTML={{
       __html: formattedCode
     }}

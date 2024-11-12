@@ -6,13 +6,25 @@ import ImagePicker from '@/components/images/imagepicker.component';
 import { TArticleDetail, TFileInfo } from '@/types'
 import { Capitalize } from '@/utility'
 
-function SubElements({ ...props }) {
+type ISubElementProps = {
+  controller: any,
+  articleDetail: any,
+  index: number,
+  isLastIndex: boolean
+}
+function SubElements(props: ISubElementProps) {
   const { controller, articleDetail, index, isLastIndex } = props;
+  const value: string = articleDetail.value || '';
+  const after_description = articleDetail.after_description || '';
+  const before_description = articleDetail.before_description || '';
+  const title = articleDetail.title || '';
+  const asc_index = articleDetail.asc_index || 0;
+
   let elementValue = <>
     <label>Value</label><br />
     <input
       type="text"
-      value={articleDetail.value}
+      value={value}
       placeholder="Value"
       className={'formControl textbox'}
       name="category_name"
@@ -23,7 +35,7 @@ function SubElements({ ...props }) {
   if (articleDetail.type === 'image') {
     elementValue = <ImagePicker
       callBack={(fileInfo: TFileInfo) => { controller.uploadArticleDetail(fileInfo, index) }}
-      image={controller.imageDomain + articleDetail.value}
+      image={controller.imageDomain + value}
       imgWidth="500px"
       imgHeight="300px"
     />
@@ -51,12 +63,8 @@ function SubElements({ ...props }) {
       btnType="btn-primary"
       icon="plus"
       clickEvent={async () => {
-        // controller.addArticleDetail((details: TArticleDetail[]) => controller.submitArticleDetail(details, index));
-        // console.log('index,', index, articleDetail)
         await controller.submitArticleDetail(index)
         controller.addArticleDetail();
-
-
       }}
     />
   }
@@ -79,7 +87,7 @@ function SubElements({ ...props }) {
           <label>Title</label><br />
           <input
             type="text"
-            value={articleDetail.title}
+            value={title}
             placeholder="Title"
             className={'formControl textbox'}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -91,7 +99,7 @@ function SubElements({ ...props }) {
           <label>Index</label><br />
           <input
             type="text"
-            value={articleDetail.asc_index}
+            value={asc_index}
             placeholder="index"
             className={'formControl textbox'}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -105,7 +113,7 @@ function SubElements({ ...props }) {
         <div className={styles.fullColumn}>
           <label>Before Description</label><br />
           <textarea
-            value={articleDetail.before_description}
+            value={before_description}
             placeholder="Before Description"
             className={'formControl textbox'}
             name="category_name"
@@ -126,7 +134,7 @@ function SubElements({ ...props }) {
         <div className={styles.fullColumn}>
           <label>After Description</label><br />
           <textarea
-            value={articleDetail.after_description}
+            value={after_description}
             placeholder="After Description"
             className={'formControl textbox'}
             onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -163,15 +171,16 @@ export default function DetailContainer({ ...props }) {
   const listRef = useRef<HTMLDivElement>(null);
   const { controller } = props;
   const { articleDetails } = controller;
-  // console.log('articleDetails', articleDetails.length)
-  const articleDetailElement =
+  const DetailElements =
     articleDetails.map((articleDetail: TArticleDetail, index: number) => {
-      // console.log('index', index)
-      return <SubElements key={'subElm' + index} controller={controller} isLastIndex={index + 1 === articleDetails.length} articleDetail={articleDetail} index={index} ></SubElements>
-    }
-
-    )
-  // console.log('articleDetailElement', controller.articleDetails, articleDetails, articleDetailElement)
+      return <SubElements
+        key={'subElm' + index}
+        controller={controller}
+        isLastIndex={index + 1 === articleDetails.length}
+        articleDetail={articleDetail}
+        index={index} >
+      </SubElements>
+    })
   useEffect(() => {
     //3️⃣ bring the last item into view    
     if (listRef.current !== null) {
@@ -182,7 +191,7 @@ export default function DetailContainer({ ...props }) {
   return <>
     <div className={styles.articleDetailMainContainer}>
       <div key={'articleDetailListContainer'} className={styles.articleDetailListContainer} ref={listRef}>
-        {articleDetailElement}
+        {DetailElements}
       </div>
 
     </div>
