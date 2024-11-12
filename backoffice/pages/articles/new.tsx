@@ -207,11 +207,13 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
 
     async uploadImage(fileInfo: TFileInfo) {
       const result: TResult = await controller.upload(fileInfo) as TResult;
+
       setArticleImage(result.fileName)
     },
 
     async uploadArticleDetail(fileInfo: TFileInfo, index: number) {
       const result: TResult = await this.upload(fileInfo) as TResult;
+      console.log('result', result)
       this.updateArticleDetail(index, 'value', result.fileName);
     },
 

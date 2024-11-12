@@ -30,11 +30,13 @@ const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
 
   // let tmpExt = extenstions[tmpfile.mimetype] ? extenstions[tmpfile.mimetype] : '.png';
   if (tmpfile) {
-    const fileName = UPLOAD_FILE_DIR + tmpfile.name;
-    tmpfile.mv(fileName);
+    const fileName = Date.now() + '-' + tmpfile.name?.replace(/ /g, "-")
+    const filePath = UPLOAD_FILE_DIR + fileName;
+    console.log('filePath', filePath)
+    tmpfile.mv(filePath);
     res.status(200).json({
       message: '',
-      fileName: tmpfile.name,
+      fileName: fileName,
       // tmpfile
     })
   }
