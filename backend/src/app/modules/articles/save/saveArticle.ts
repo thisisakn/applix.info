@@ -1,4 +1,4 @@
-import Article, { IArticle } from '@/app/models/article.models';
+import Article, { IArticle } from '@/app/models/Article.models';
 export { SaveArticleValidator } from '@/app/modules/articles/save/saveArticle.validator';
 
 class SaveArticle<T extends Record<string, any>> {

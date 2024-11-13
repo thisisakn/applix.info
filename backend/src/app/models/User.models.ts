@@ -1,21 +1,25 @@
 import { MongodbModel } from '@/core/databases';
-
-export type IAuthorFields = {
+import { ObjectId } from 'mongodb';
+export interface IUser {
+  _id: ObjectId
   name: string
-  isActive?: boolean
-  email?: string
+  email: string
   phone?: string
   gender?: 'male' | 'female'
   isActivate: boolean
-  password?: string
-  position?: string
+  isActive: boolean
+  password: string
+  position: 'normal' | 'admin' | 'author' | 'root'
   address?: {
     township: string
     street: string
   }
+  createdAt: Date
+  updatedAt: Date
+  deletedAt?: Date
 }
 
-export default class Author extends MongodbModel {
+export default class User extends MongodbModel {
   // constructor(record: IAuthorFields) {
   //   super(record);
   // }

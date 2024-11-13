@@ -1,6 +1,6 @@
 import { isNumber } from '@/app/utilities';
-import Article, { IArticle } from '@/app/models/article.models';
-import { ICategory } from '@/app/models/category.models';
+import Article, { IArticle } from '@/app/models/Article.models';
+import { ICategory } from '@/app/models/Category.models';
 import { ObjectId } from 'mongodb';
 interface IProps {
   link: string

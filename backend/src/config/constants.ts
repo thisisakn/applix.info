@@ -26,4 +26,9 @@ export const ERRORS = {
     code: 403,
     msg: 'Forbidden: You may need autohrization!'
   },
+
+  LOGIN_FAILED_ERROR: {
+    code: 401,
+    msg: 'Incorrect Login Information.'
+  },
 }

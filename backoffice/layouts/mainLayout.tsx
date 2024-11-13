@@ -1,10 +1,12 @@
 import React, { ReactNode, useEffect, useState } from "react";
+import Router from 'next/router';
 import Head from 'next/head';
 import styles from "@/styles/layouts/MainLayout.module.css";
 
 import NavContainer from '@/components/navigator/nav.container.component';
 import LoadingBox from '@/components/loading.component';
 
+import cookie from 'cookie';
 interface Props {
   children?: ReactNode
   head: {
@@ -21,6 +23,23 @@ interface Props {
 
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
+import { GetServerSideProps } from 'next';
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  console.log('hello world')
+  const { req } = context;
+  const cookies = cookie.parse(req.headers.cookie || '');
+  const token = cookies.token;
+
+  if (!token) {
+    return {
+      redirect: {
+        destination: '/login', // Redirect to login if no token
+        permanent: false,
+      },
+    };
+  }
+  return { props: { message: 'hello' } };
+}
 
 export default function MainLayout({ children, ...props }: Props) {
 
@@ -71,7 +90,9 @@ export default function MainLayout({ children, ...props }: Props) {
     props.showLoadingBox
   ]);
   const NavigationToggle = () => {
-    alert('haha');
+    console.log('logout')
+    document.cookie = `token=; path=/; max-age=0;`;
+    document.location = '/login';
   }
 
   let NavigationList = Object.keys(navigations).map((key) => {

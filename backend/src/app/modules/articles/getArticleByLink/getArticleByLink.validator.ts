@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb';
 import Validator from '@/core/validators';
-import Article, { IArticle } from '@/app/models/article.models';
+import Article, { IArticle } from '@/app/models/Article.models';
 
 export class GetArticleByLinkValidator extends Validator {
   async validate(input: any) {

@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb';
 import Validator from '@/core/validators';
-import Article, { IArticle } from '@/app/models/article.models';
-import Category, { ICategory } from '@/app/models/category.models';
+import Article, { IArticle } from '@/app/models/Article.models';
+import Category, { ICategory } from '@/app/models/Category.models';
 export class GetAllArticlesByCategoryValidator extends Validator {
   async validate(input: any) {
     const { req: { body: { categoryName } } } = input;

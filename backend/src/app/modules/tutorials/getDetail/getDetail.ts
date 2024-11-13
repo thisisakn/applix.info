@@ -1,5 +1,5 @@
 import { isNumber } from '@/app/utilities';
-import Article, { IArticle } from '@/app/models/article.models';
+import Article, { IArticle } from '@/app/models/Article.models';
 import { ObjectId } from 'mongodb';
 interface IProps {
   _id: ObjectId

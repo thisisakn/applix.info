@@ -46,10 +46,12 @@ const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
 import ArticleDashboardController from '@/app/controllers/api/v1/dashboard/articleDashboardController';
 import TutorialController from '@/app/controllers/api/v1/dashboard/TutorialController';
 import CategoryDashboardController from '@/app/controllers/api/v1/dashboard/categoryDashboardController';
+import AuthController from '@/app/controllers/api/v1/dashboard/authController';
 
 export default routers
   .addPrefix('/api/v1/dashboard', (routers) => {
     routers
+      .addRoute([POST], '/login', [AuthController.login])
       .addRoute([POST], '/image/upload', [uploadImage])
 
       .addPrefix('/article', (routers) => {

@@ -6,7 +6,6 @@ import styles from './introContainer.module.css';
 
 export default function IntroContainer({ ...props }) {
   const { controller } = props;
-  console.log('image', controller.imageDomain + controller.articleImage)
   return (<>
     <div className={styles.mainContainer}>
       <div className={styles.mainUp}>

@@ -24,10 +24,10 @@ const OrderBy = [
 export default function ArticleListContainer({ ...props }) {
   const { header, showLoadingBox, articleList, controller } = props;
   const { data, paginate } = articleList;
-  console.log('data', data)
+  // console.log('data', data)
   const articleRow = data.map((x: TArticle, i: number) => {
     const categories = x.categories.map((category: TCategory) => {
-      return <div>{category.name}</div>
+      return <div key={'category' + category._id}>{category.name}</div>
     })
     return (
       <tr key={"keytr" + i}>
@@ -105,7 +105,7 @@ export default function ArticleListContainer({ ...props }) {
           <Pagination
             paginate={paginate}
             // styles={styles}
-            root={"/articles/"}
+            root={"/articles"}
             // page_at={paginate?.page_at || 1}
             clickEvent={controller.searchComponent.onPaginateClick}
           />

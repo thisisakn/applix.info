@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb';
-import ArticleDetail, { IArticleDetail } from '@/app/models/articleDetail.models';
-import Article, { IArticle } from '@/app/models/article.models';
+import ArticleDetail, { IArticleDetail } from '@/app/models/ArticleDetail.models';
+import Article, { IArticle } from '@/app/models/Article.models';
 // export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
 class SaveArticleDetail<T extends Record<string, any>> {

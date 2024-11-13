@@ -62,3 +62,7 @@
 .caption{
   font-size: 14px;
 }
+
+.errorMessage{
+  color:red;
+}

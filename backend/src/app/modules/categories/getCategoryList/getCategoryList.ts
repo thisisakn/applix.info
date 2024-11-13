@@ -1,4 +1,4 @@
-import Category, { ICategory } from '@/app/models/category.models';
+import Category, { ICategory } from '@/app/models/Category.models';
 // export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
 class GetCategoryList {
