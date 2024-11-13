@@ -1,13 +1,20 @@
 
+"use server";
+
 import React, { useState } from "react";
+// import * as cookies from 'cookie'
+
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
-
+import { GetServerSideProps } from 'next';
+// import { cookies } from 'next/headers';
 import { TApiResponse, TArticle } from '@/types';
 
-import ArticleListContainer from '@/containers/articles/listArticles/listArticle.container';
-import { RestApi } from '@/utility/restApi';
 
+import ArticleListContainer from '@/containers/articles/listArticles/listArticle.container';
+import { RestApi } from '@/utility/RestApi';
+import { redirect } from 'next/navigation'
+import { NextPageContext } from 'next';
 interface IProps {
   query: {
     searchWord: string
@@ -20,21 +27,47 @@ interface IServerSideProps {
   query: {
     pageAt?: number,
     searchWord?: string
-  }
+  },
+  req: any
 
 }
 
 export async function getServerSideProps(props: IServerSideProps) {
-  const { pageAt, searchWord } = props.query;
+  // export const getServerSideProps: GetServerSideProps = async (context) => {
+  const { req, query } = props;
+
+  const token = req.cookies?.token;
+  if (!token) {
+    return {
+      redirect: {
+        destination: '/login',  // Where to redirect
+        permanent: false,       // Temporary redirect (HTTP 302 by default)
+      }
+    };
+  }
+
+  console.log('token', token)
+  const { pageAt, searchWord } = query;
   const parameters = {
     pageAt: (pageAt || 1) as number,
     orderBy: 1,
     orderType: 'desc',
     searchWord: searchWord,
   }
-  const result = await RestApi.post('api/v1/dashboard/article/list', parameters) as TApiResponse<TArticle>
+
+  const result = await RestApi.post('api/v1/dashboard/article/list', parameters, token) as TApiResponse<TArticle>
+  if (result.statusCode == 403) {
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,  // Temporary redirect
+      }
+    }
+  }
   const articleList = result.data;
-  return { props: { articleList, query: props.query } }
+  return { props: { articleList, query: query } }
+
+
 }
 
 export default function ArticleList({ articleList, query }: IProps) {

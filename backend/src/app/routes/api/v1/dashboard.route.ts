@@ -48,37 +48,39 @@ import TutorialController from '@/app/controllers/api/v1/dashboard/TutorialContr
 import CategoryDashboardController from '@/app/controllers/api/v1/dashboard/categoryDashboardController';
 import AuthController from '@/app/controllers/api/v1/dashboard/authController';
 
+import { isDashboardUser } from '@/app/middlewares/isDashboardUser';
+
 export default routers
   .addPrefix('/api/v1/dashboard', (routers) => {
     routers
       .addRoute([POST], '/login', [AuthController.login])
-      .addRoute([POST], '/image/upload', [uploadImage])
+      .addRoute([POST], '/image/upload', [isDashboardUser, uploadImage])
 
       .addPrefix('/article', (routers) => {
         routers
-          .addRoute([POST], '/list', [ArticleDashboardController.getAllArticles])
-          .addRoute([POST], '/save', [ArticleDashboardController.saveArticle])
-          .addRoute([POST], '/detail', [ArticleDashboardController.getDetail])
-          .addRoute([POST], '/detail/save', [ArticleDashboardController.saveArticleDetail])
-          .addRoute([POST], '/detail/delete', [ArticleDashboardController.deleteArticleDetail])
-          .addRoute([POST], '/attach/category', [ArticleDashboardController.attachCategory])
+          .addRoute([POST], '/list', [isDashboardUser, ArticleDashboardController.getAllArticles])
+          .addRoute([POST], '/save', [isDashboardUser, ArticleDashboardController.saveArticle])
+          .addRoute([POST], '/detail', [isDashboardUser, ArticleDashboardController.getDetail])
+          .addRoute([POST], '/detail/save', [isDashboardUser, ArticleDashboardController.saveArticleDetail])
+          .addRoute([POST], '/detail/delete', [isDashboardUser, ArticleDashboardController.deleteArticleDetail])
+          .addRoute([POST], '/attach/category', [isDashboardUser, ArticleDashboardController.attachCategory])
         return routers;
       })
 
       .addPrefix('/tutorial', (routers) => {
         routers
-          .addRoute([POST], '/list', [ArticleDashboardController.getAllArticles])
-          .addRoute([POST], '/save', [TutorialController.save])
-          .addRoute([POST], '/detail', [ArticleDashboardController.getDetail])
-          .addRoute([POST], '/detail/save', [ArticleDashboardController.saveArticleDetail])
-          .addRoute([POST], '/attach/category', [ArticleDashboardController.attachCategory])
+          .addRoute([POST], '/list', [isDashboardUser, ArticleDashboardController.getAllArticles])
+          .addRoute([POST], '/save', [isDashboardUser, TutorialController.save])
+          .addRoute([POST], '/detail', [isDashboardUser, ArticleDashboardController.getDetail])
+          .addRoute([POST], '/detail/save', [isDashboardUser, ArticleDashboardController.saveArticleDetail])
+          .addRoute([POST], '/attach/category', [isDashboardUser, ArticleDashboardController.attachCategory])
         return routers;
       })
 
       .addPrefix('/category', (routers) => {
         routers
-          .addRoute([POST], '/list', [CategoryDashboardController.getCategoryList])
-          .addRoute([POST], '/save', [CategoryDashboardController.saveCategory])
+          .addRoute([POST], '/list', [isDashboardUser, CategoryDashboardController.getCategoryList])
+          .addRoute([POST], '/save', [isDashboardUser, CategoryDashboardController.saveCategory])
         return routers;
       })
 

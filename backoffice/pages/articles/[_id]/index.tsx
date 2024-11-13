@@ -5,18 +5,20 @@ const { publicRuntimeConfig } = getConfig();
 
 import { TApiResponse, TDic, TArticle, TCategory, TArticleDetail } from '@/types';
 import SetupArticleContainer from '@/containers/articles/setupArticle/SetupArticle.container';
-import { RestApi } from '@/utility/restApi';
+import { RestApi } from '@/utility/RestApi';
 import { b64toBlob } from '@/utility/ajax.function';
 
 interface IServierSideProps {
   params: {
     _id: string
-  }
+  },
+  req: any
 }
 
 interface IProps {
   serverSideCategoryList: TCategory[],
   serverSideArticle: TArticle
+  token: string
 }
 
 type TResult = {
@@ -25,18 +27,27 @@ type TResult = {
 }
 
 export async function getServerSideProps(props: IServierSideProps) {
-  const { params: { _id } } = props;
+  const { params: { _id }, req } = props;
+  const token = req.cookies?.token;
+  if (!token) {
+    return {
+      redirect: {
+        destination: '/login',  // Where to redirect
+        permanent: false,       // Temporary redirect (HTTP 302 by default)
+      }
+    };
+  }
   const parameters = {};
-  const result = await RestApi.post('api/v1/dashboard/category/list', parameters) as TApiResponse<TCategory>
+  const result = await RestApi.post('api/v1/dashboard/category/list', parameters, token) as TApiResponse<TCategory>
   const serverSideCategoryList = result.data?.data;
 
-  const detailResult = await RestApi.post('api/v1/dashboard/article/detail', { _id }) as TApiResponse<TArticle>
+  const detailResult = await RestApi.post('api/v1/dashboard/article/detail', { _id }, token) as TApiResponse<TArticle>
   const serverSideArticle = detailResult.data;
 
-  return { props: { serverSideCategoryList, serverSideArticle } }
+  return { props: { serverSideCategoryList, serverSideArticle, token } }
 }
 
-export default function NewArticle({ serverSideCategoryList, serverSideArticle }: IProps) {
+export default function NewArticle({ serverSideCategoryList, serverSideArticle, token }: IProps) {
   const articleCategories = serverSideArticle.categories.map((category: TCategory) => category._id);
   const header = {
     title: "Report List",
@@ -206,7 +217,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
               _id: tmp._id,
               articleId: controller.id
             }
-            await RestApi.post('api/v1/dashboard/article/detail/delete', payLoad) as TResult;
+            await RestApi.post('api/v1/dashboard/article/detail/delete', payLoad, token) as TResult;
           }
 
           tmpArray.splice(index, 1);
@@ -236,7 +247,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
       const payLoad = new FormData();
       payLoad.append('imgFile', blob, fileInfo.name);
 
-      return await RestApi.upload('api/v1/dashboard/image/upload', payLoad) as TResult;
+      return await RestApi.upload('api/v1/dashboard/image/upload', payLoad, token) as TResult;
     },
 
     async uploadImage(fileInfo: TFileInfo) {
@@ -263,7 +274,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
         image: _articleImage
       }
       try {
-        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TApiResponse<TArticle>
+        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad, token) as TApiResponse<TArticle>
         if (result.statusCode == 200) {
           const data: TArticle = result.data?.data as TArticle;
           setId(data._id);
@@ -293,7 +304,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
       const lastElement = _articleDetails[index];
       if (lastElement.value != '') {
         const selectedElement = { ..._articleDetails[index], articleId: _id };
-        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement) as TApiResponse<TArticle>;
+        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement, token) as TApiResponse<TArticle>;
         console.log('result', result)
         controller.updateArticleDetail(index, '_id', result.data?.data._id);
         return result;
@@ -305,7 +316,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle }
         _id: _id,
         categories: _selectedCategoryList.map((_id) => ({ categoryId: _id }))
       }
-      const result: TArticle = await RestApi.post('api/v1/dashboard/article/attach/category', payLoad) as TArticle
+      const result: TArticle = await RestApi.post('api/v1/dashboard/article/attach/category', payLoad, token) as TArticle
       return result;
     }
   }

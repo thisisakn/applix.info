@@ -1,5 +1,5 @@
 
-import { RestApi } from '@/utility/restApi';
+import { RestApi } from '@/utility/RestApi';
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 

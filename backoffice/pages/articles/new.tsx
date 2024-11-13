@@ -5,18 +5,32 @@ const { publicRuntimeConfig } = getConfig();
 
 import { TApiResponse, TDic, TArticle, TCategory, TArticleDetail } from '@/types';
 import NewArticleContainer from '@/containers/articles/setupArticle/SetupArticle.container';
-import { RestApi } from '@/utility/restApi';
+import { RestApi } from '@/utility/RestApi';
 import { b64toBlob } from '@/utility/ajax.function';
 
-export async function getServerSideProps() {
+import { NextPageContext, NextApiRequest } from 'next';
+export async function getServerSideProps(props: NextPageContext) {
+
+  const req: NextApiRequest = props.req as NextApiRequest;
+  const token = req.cookies?.token;
+  if (!token) {
+    return {
+      redirect: {
+        destination: '/login',  // Where to redirect
+        permanent: false,       // Temporary redirect (HTTP 302 by default)
+      }
+    };
+  }
+
   const parameters = {};
-  const result = await RestApi.post('api/v1/dashboard/category/list', parameters) as TApiResponse<TCategory>
+  const result = await RestApi.post('api/v1/dashboard/category/list', parameters, token) as TApiResponse<TCategory>
   const serverSideCategoryList = result.data?.data;
-  return { props: { serverSideCategoryList } }
+  return { props: { serverSideCategoryList, token } }
 }
 
 interface IProps {
-  serverSideCategoryList: TCategory[]
+  serverSideCategoryList: TCategory[],
+  token: string
 }
 
 type TResult = {
@@ -24,7 +38,7 @@ type TResult = {
   fileName: string,
 }
 
-export default function NewArticle({ serverSideCategoryList }: IProps) {
+export default function NewArticle({ serverSideCategoryList, token }: IProps) {
   const header = {
     title: "Report List",
     description: "this is description",
@@ -202,7 +216,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
       const payLoad = new FormData();
       payLoad.append('imgFile', blob, fileInfo.name);
 
-      return await RestApi.upload('api/v1/dashboard/image/upload', payLoad) as TResult;
+      return await RestApi.upload('api/v1/dashboard/image/upload', payLoad, token) as TResult;
     },
 
     async uploadImage(fileInfo: TFileInfo) {
@@ -229,7 +243,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
         image: _articleImage
       }
       try {
-        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad) as TApiResponse<TArticle>
+        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad, token) as TApiResponse<TArticle>
         if (result.statusCode == 200) {
           const data: TArticle = result.data?.data as TArticle;
           setId(data._id);
@@ -259,7 +273,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
       const lastElement = _articleDetails[index];
       if (lastElement.value != '') {
         const selectedElement = { ..._articleDetails[index], articleId: _id };
-        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement) as TApiResponse<TArticle>;
+        const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement, token) as TApiResponse<TArticle>;
         controller.updateArticleDetail(index, '_id', result.data?.data._id);
         return result;
       }
@@ -270,7 +284,7 @@ export default function NewArticle({ serverSideCategoryList }: IProps) {
         _id: _id,
         categories: _selectedCategoryList.map((_id) => ({ categoryId: _id }))
       }
-      const result: TArticle = await RestApi.post('api/v1/dashboard/article/attach/category', payLoad) as TArticle
+      const result: TArticle = await RestApi.post('api/v1/dashboard/article/attach/category', payLoad, token) as TArticle
       return result;
     }
   }

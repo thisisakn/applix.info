@@ -10,7 +10,7 @@ const { FORBIDDEN_ERROR } = ERRORS;
 
 export const isAuthorizeAccess = (req: Request, res: Response, next: NextFunction) => {
 
-  const token = req.headers['x-access-token'] as any as string;
+  const token = req.headers['Authorization'] as any as string;
   if (!token) throw FORBIDDEN_ERROR;
 
   jwt.verify(token, JWT_KEY, function (err, auth) {

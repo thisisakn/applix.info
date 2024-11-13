@@ -43,6 +43,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
 export default function MainLayout({ children, ...props }: Props) {
 
+  // useEffect(() => {},[])
   const [showLoadingBox, setShowLoadingBox] = useState(false);
   const { head } = props;
 
