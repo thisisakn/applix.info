@@ -169,6 +169,7 @@ export default function Index(props: IProps) {
               height={0}
               style={{ width: '100%', height: 'auto' }}
             />
+
           </div>
 
           <div className={styles.ArticleDetailHeaderInnerRight}>
@@ -209,7 +210,11 @@ export default function Index(props: IProps) {
       <div className={styles.ArticleDetailBody}>
         <div className={styles.ArticleDetailBodyInner}>
           <div className={styles.ArticleDetailBodyInnerLeft}>
-
+            <div
+              className="fb-share-button"
+              data-href="https://www.your-domain.com/your-page.html"
+              data-layout="button_count">
+            </div>
             <div className={styles.ArticleIntro}
               dangerouslySetInnerHTML={{
                 __html: article.intro.replace(/\n/g, '<br>')
