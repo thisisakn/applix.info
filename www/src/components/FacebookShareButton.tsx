@@ -8,7 +8,12 @@ interface FacebookShareButtonProps {
 
 declare global {
   interface Window {
-    FB: any; // Type for Facebook SDK object (it will be initialized dynamically)
+    FB: {
+      init: (config: { appId: string, autoLogAppEvents: boolean, xfbml: boolean, version: string }) => void;
+      XFBML: {
+        parse: () => void;
+      };
+    }; // Type for Facebook SDK object (it will be initialized dynamically)
   }
 }
 
