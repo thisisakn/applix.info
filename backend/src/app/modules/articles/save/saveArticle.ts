@@ -3,14 +3,14 @@ export { SaveArticleValidator } from '@/app/modules/articles/save/saveArticle.va
 
 class SaveArticle<T extends Record<string, any>> {
   async execute(input: T) {
-    const { _id, title, status, metaTag, intro, description, image, link } = input;
+    const { _id, title, status, metaTag, intro, description, image, link, isFeatured } = input;
 
     const article = new Article();
     const result = { data: {} };
     if (_id) {
       const updatedAt = new Date();
       const data: T = {
-        title, status, metaTag, intro, description, image, link, updatedAt
+        title, status, metaTag, intro, description, image, link, isFeatured, updatedAt
       } as any as T
       result.data = await article.update<IArticle>(data as any as IArticle, _id)
     }
@@ -18,7 +18,7 @@ class SaveArticle<T extends Record<string, any>> {
       const createdAt = new Date();
       const updatedAt = new Date();
       const data: T = {
-        title, status, metaTag, intro, description, image, link, createdAt, updatedAt
+        title, status, metaTag, intro, description, image, link, isFeatured, hitCount: 0, createdAt, updatedAt
       } as any as T
       result.data = await article.save<IArticle>(data as any as IArticle);
     }

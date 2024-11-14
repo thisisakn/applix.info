@@ -8,6 +8,8 @@ export interface IArticle {
   metaTag: string
   intro: string
   description: string
+  hitCount: number
+  isFeatured: boolean
   articleDetails: { articleDetailId: ObjectId }[]
   categories?: { categoryId: ObjectId }[]
   createdAt: Date,

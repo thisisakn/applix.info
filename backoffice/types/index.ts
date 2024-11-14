@@ -43,6 +43,7 @@ export type TArticle = {
   _id: string,
   title: string,
   link: string,
+  isFeatured: boolean,
   metaTag: string,
   description: string,
   image: string,

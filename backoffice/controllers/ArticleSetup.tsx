@@ -44,7 +44,7 @@ export async function getServerSideProps(props: IServierSideProps) {
   if (params && params._id) {
     const detailResult = await RestApi.post('api/v1/dashboard/article/detail', { _id: params._id }, token) as TApiResponse<TArticle>
     const serverSideArticle = detailResult.data;
-
+    console.log('serverSideArticle', serverSideArticle)
     return { props: { serverSideCategoryList, serverSideArticle, token } }
   }
   else {
@@ -71,6 +71,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle, 
   const [_articleImage, setArticleImage] = useState(serverSideArticle ? serverSideArticle.image : '');
   const [_link, setLink] = useState(serverSideArticle ? serverSideArticle.link : '');
   const [_status, setStatus] = useState<number>(1);
+  const [_isFeatured, setIsFeatured] = useState<boolean>(serverSideArticle ? serverSideArticle.isFeatured : false);
   const [_metaTag, setMetaTag] = useState(serverSideArticle ? serverSideArticle.metaTag : '');
   const [_intro, setIntro] = useState(serverSideArticle ? serverSideArticle.intro : '');
   const [_description, setDescription] = useState(serverSideArticle ? serverSideArticle.description : '');
@@ -111,6 +112,9 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle, 
 
     get status() { return _status },
     setStatus(value: number) { setStatus(value) },
+
+    get isFeatured() { return _isFeatured },
+    setIsFeatured(value: boolean) { setIsFeatured(value) },
 
     get metaTag() { return _metaTag },
     setMetaTag(value: string) { setMetaTag(value) },
@@ -173,9 +177,9 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle, 
           addMore();
           // return true;
         }
-
       }
     },
+
     async clickNext() {
       if (_activeTag === 'infoElements') {
         if (_title === '' || _link === '' || _metaTag === '' || _articleImage === '' || _description === '' || _intro === '') {
@@ -208,7 +212,6 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle, 
     },
 
     async removeArticleDetail(index: number) {
-
       Swal.fire({
         title: "Do you want to delete?",
         showCancelButton: true,
@@ -228,13 +231,10 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle, 
             }
             await RestApi.post('api/v1/dashboard/article/detail/delete', payLoad, token) as TResult;
           }
-
           tmpArray.splice(index, 1);
           setArticleDetails([...tmpArray]);
         }
       });
-
-
     },
 
     updateArticleDetail<T>(index: number, key: keyof T, value: T[keyof T]) {
@@ -261,13 +261,11 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle, 
 
     async uploadImage(fileInfo: TFileInfo) {
       const result: TResult = await controller.upload(fileInfo) as TResult;
-      console.log('uploadImage', result)
       setArticleImage(result.fileName)
     },
 
     async uploadArticleDetail(fileInfo: TFileInfo, index: number) {
       const result: TResult = await this.upload(fileInfo) as TResult;
-      console.log('uploadArticleDetail', result)
       this.updateArticleDetail(index, 'value', result.fileName);
     },
 
@@ -277,11 +275,13 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle, 
         title: _title,
         link: _link,
         status: _status,
+        isFeatured: _isFeatured,
         metaTag: _metaTag,
         intro: _intro,
         description: _description,
         image: _articleImage
       }
+
       try {
         const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/save', payLoad, token) as TApiResponse<TArticle>
         if (result.statusCode == 200) {

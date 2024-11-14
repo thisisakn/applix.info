@@ -37,16 +37,16 @@ export default function IntroContainer({ ...props }) {
             />
           </div>
           <div className={styles.row}>
-            <label>* Status</label>
+            <label>* is Featured</label>
 
             <div className={styles.radioContainers}>
               <div>
-                <input type="radio" id="Draft" name="fav_language" value="1" onChange={() => controller.setStatus(1)} checked={controller.status === 1} />
-                <label htmlFor="Draft">Draft</label><br />
+                <input type="radio" id="no" name="fav_language" value="1" onChange={() => controller.setIsFeatured(false)} checked={controller.isFeatured == false} />
+                <label htmlFor="no">no</label><br />
               </div>
               <div>
-                <input type="radio" id="Publish" name="fav_language" value="2" onChange={() => controller.setStatus(2)} checked={controller.status === 2} />
-                <label htmlFor="Publish">Publish</label><br />
+                <input type="radio" id="yes" name="fav_language" value="2" onChange={() => controller.setIsFeatured(true)} checked={controller.isFeatured == true} />
+                <label htmlFor="yes">Yes</label><br />
               </div>
             </div>
           </div>
