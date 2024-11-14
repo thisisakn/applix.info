@@ -30,7 +30,7 @@ export default function MainLayout({ children, ...props }: Props) {
 
   // console.log(head.activeLink)
   type TNavigationKey = "General" | "People" | "Role & Permission" | "SetUp" | "Location" | "Tutorials & Articles";
-  const navigations = {
+  const Navigation = {
     "General": [
       { "icon": "crown", "name": "Shop", "link": "shop" },
       { "icon": "tags", "name": "Items", "link": "item" },
@@ -71,18 +71,21 @@ export default function MainLayout({ children, ...props }: Props) {
   }, [
     props.showLoadingBox
   ]);
+
   const NavigationToggle = () => {
-    console.log('logout')
     document.cookie = `token=; path=/; max-age=0;`;
     document.location = '/login';
   }
 
-  let NavigationList = Object.keys(navigations).map((key) => {
-    return <NavContainer key={key + "navcontainer"} activeLink={
-      (navigations[key as TNavigationKey].find(element => element.link == head.activeLink) ? true : false)
-    }
+  const NavigationList = Object.keys(Navigation).map((key) => {
+    return <NavContainer
+      key={key + "navContainer"}
+      activeNavGroup={
+        (Navigation[key as TNavigationKey].find(element => element.link == head.activeLink) ? true : false)
+      }
+      activeLink={head.activeLink}
       title={key}
-      items={navigations[key as TNavigationKey]}
+      items={Navigation[key as TNavigationKey]}
     />
   })
   return (

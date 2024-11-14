@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 import { chunkArray } from '@/utility/chunkarray.function';
 
-import styles from '@/styles/components/navigator.module.css';
+import styles from './navigator.module.css';
 
 interface INavItem {
   icon: string
@@ -12,24 +12,29 @@ interface INavItem {
 };
 interface INavContainer {
   children?: ReactNode
-  activeLink?: boolean
+  activeNavGroup?: boolean
+  activeLink?: string
   items: INavItem[]
   title: string
 }
+
 export default function NavContainer({ ...props }: INavContainer) {
 
   // console.log('activelink',props.activeLink)
-  const [isShow, setShow] = useState(props.activeLink ? true : false);
+  const [isShow, setShow] = useState(props.activeNavGroup ? true : false);
   const { items } = props;
+  console.log('\n\n\n\ncol', props, '\n\n\n\n')
   const chunkItems = chunkArray(items, 2);
 
   const itemList = chunkItems.map((rows, ii) => {
     const colList = rows.map((col, iii) => {
-      return (<div key={"itemlistdivkey" + ii + "itemlistchild" + iii} className={styles.col} >
+      // console.log('\n\n\n\ncol', col, '\n\n\n\n')
+      const className = col.link == props.activeLink ? styles.colActive : styles.col;
+      return (<div key={"itemListDivKey" + ii + "itemListChild" + iii} className={className} >
 
-        <Link key={"linkkey" + ii} href={"/" + col.link}>
-          <i key={"ikey" + ii} className={'fas fa-' + col.icon} style={{ fontSize: 25, marginBottom: 10 }} />
-          <span key={"spkey" + ii} >{col.name}</span>
+        <Link key={"linkKey" + ii} href={"/" + col.link}>
+          <i key={"iKey" + ii} className={'fas fa-' + col.icon} style={{ fontSize: 25, marginBottom: 10 }} />
+          <span key={"spKey" + ii} >{col.name}</span>
         </Link>
       </div>)
     })
@@ -39,7 +44,7 @@ export default function NavContainer({ ...props }: INavContainer) {
     }
 
     return (
-      <div key={"keyitem" + ii} className={styles.row}>
+      <div key={"keyItem" + ii} className={styles.row}>
         {
           colList
         }
@@ -47,33 +52,12 @@ export default function NavContainer({ ...props }: INavContainer) {
     );
   });
 
-  //let isShow = props.isActiveLink;
 
   const onTitleClick = () => {
     //isShow = !isShow;
     setShow(!isShow);
   }
-  // let icon = "";
-  // switch (props.title) {
-  //   case "General":
-  //     icon = "home";
-  //     break;
-  //   case "People":
-  //     icon = "users";
-  //     break;
-  //   case "Role & Permission":
-  //     icon = "users-cog";
-  //     break;
-  //   case "SetUp":
-  //     icon = "cube";
-  //     break;
-  //   case "Location":
-  //     icon = "map-marked-alt";
-  //     break;
-  //   default:
-  //     break;
-  // }
-  // <i className={ " fas fa-"+icon} style={{fontSize:20,color:"var(--white)"}} />
+
   return (
     <div className={styles.container}>
       <div onClick={onTitleClick} className={styles.title}>

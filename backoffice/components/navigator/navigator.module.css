@@ -61,6 +61,27 @@
     align-items: center;
 }
 
+.colActive{
+  width:45%;
+
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.colActive a{
+  width:100%;
+
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    text-decoration: none;
+    color: #0b94a6;
+    font-family:"Darker Grotesque";
+  
+}
 .col{
     width:45%;
 
@@ -72,16 +93,16 @@
 }
 
 .col a{
-    width:100%;
+  width:100%;
 
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    
-    text-decoration: none;
-    color: var(--theme-atag);
-    font-family:"Darker Grotesque";
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  text-decoration: none;
+  color: var(--theme-atag);
+  font-family:"Darker Grotesque";
     
 }
 
