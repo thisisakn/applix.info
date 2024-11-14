@@ -8,6 +8,7 @@ const APP_DOMAIN = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
 
 import styles from "./Tutorial.module.css";
 import { ICategory } from 'app/types';
+import { dateFormat } from 'app/utility/dateformat.function';
 export default function Tutorial({ ...props }) {
   // let item = {
   //     id:"1",
@@ -47,7 +48,7 @@ export default function Tutorial({ ...props }) {
           </Link>
         </div>
         <div className={styles.footerContainer}>
-          <label className="componentArticleReleaseDate">{item.createdAt}</label>
+          <label className="componentArticleReleaseDate">{dateFormat(item.createdAt, "dd MMM yyyy")}</label>
           <Link
             href={APP_DOMAIN + "tutorial/" + item.link}
             className={styles.componentArticleAbutton}>

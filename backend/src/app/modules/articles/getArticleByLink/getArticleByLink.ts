@@ -15,11 +15,19 @@ class GetArticleByLink {
       const detail = result[0]
       const categories_ids: ObjectId[] = detail.categories.map((category: ICategory) => category._id) as ObjectId[];
       detail.relatedItems = await this.getRelated(categories_ids);
+      this.updateHitCount((detail.hitCount || 0) + 1, detail._id);
       return detail;
     }
     else {
       return {}
     }
+  }
+
+  updateHitCount(hitCount: number, _id: ObjectId) {
+    const article = new Article();
+    type THitCount = { hitCount: number }
+    const data: THitCount = { hitCount }
+    article.update<THitCount>(data, _id);
   }
 
   async getRelated(categories_ids: ObjectId[]) {

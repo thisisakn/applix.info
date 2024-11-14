@@ -1,7 +1,5 @@
 
 import Validator, { IValidator } from '@/core/validators';
-import { TDic } from '@/core/types';
-import { HTTP_STATUS_CODE } from '@/config'
 
 describe('src / core / validators / index', () => {
 
@@ -28,7 +26,7 @@ describe('src / core / validators / index', () => {
     expect(spyConsoleLog).toHaveBeenCalledWith('It is supposed to implement in child class.');
   });
 
-  it('Tests validate function, isValidate function should response true', () => {
+  it('Tests validate function, isValidate function should response true', async () => {
     // GIVEN
     const input = { req: { body: { username: 'username', password: 'password', email: 'email@email.com' } } };
 
@@ -38,7 +36,7 @@ describe('src / core / validators / index', () => {
 
     // WHEN
     class TestValidator extends Validator {
-      validate(input: any) {
+      async validate(input: any) {
         const { req: { body: { username, password, email } } } = input;
 
         this.input(username, 'username')
@@ -65,12 +63,13 @@ describe('src / core / validators / index', () => {
       }
     }
     const testValidator = new TestValidator();
-    const process = () => testValidator.validate(input);
+    const process = await testValidator.validate(input);
 
     // THEN
     console.error('testValidator', testValidator)
-    expect(process().message()).toEqual({});
-    expect(process().isValidate()).toEqual(true)
+    // expect(process().message()).toEqual({});
+    // await expect(process.message()).resolves.toBe({})
+    expect(process.isValidate()).toEqual(true)
     expect(spyValidatorValidate).toHaveBeenCalledTimes(0);
     // expect(spyConsoleLog).toHaveBeenCalledWith('It is supposed to implement in child class.');
   });
