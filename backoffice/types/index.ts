@@ -44,6 +44,7 @@ export type TArticle = {
   title: string,
   link: string,
   isFeatured: boolean,
+  hitCount: number,
   metaTag: string,
   description: string,
   image: string,

@@ -29,6 +29,8 @@ export default function ArticleListContainer({ ...props }) {
     const categories = x.categories.map((category: TCategory) => {
       return <div key={'category' + category._id}>{category.name}</div>
     })
+
+    const starIcon = <i className={"far fa-star"} style={{ fontSize: 20, color: 'var(--theme)' }}></i>
     return (
       <tr key={"keytr" + i}>
         <td style={{ width: "13%" }}>{x._id}</td>
@@ -40,7 +42,9 @@ export default function ArticleListContainer({ ...props }) {
             alt={x.title}
           /></td>
         <td style={{ width: "20%" }}>&nbsp;&nbsp;{x.title}</td>
-        <td style={{ textAlign: 'center', width: 150 }}> {categories}</td>
+        <td style={{ textAlign: 'center', width: 80 }}> {categories}</td>
+        <td style={{ textAlign: 'center', width: 35 }}> {x.isFeatured ? starIcon : ''}</td>
+        <td style={{ textAlign: 'center', width: 50 }}> {x.hitCount || 0}</td>
         <td style={{ textAlign: 'center', width: '15%' }}> {dateFormat(x.createdAt, "yyyy-MM-dd h:mm tt")}</td>
         <td style={{ width: "12%" }}>&nbsp;&nbsp;{dateFormat(x.updatedAt, "yyyy-MM-dd h:mm tt")}</td>
         <td style={{ padding: 5, width: '10%' }}>
@@ -117,6 +121,8 @@ export default function ArticleListContainer({ ...props }) {
                 <th>Image</th>
                 <th>Title</th>
                 <th>Category(ies)</th>
+                <th>Featured</th>
+                <th>Hit Count</th>
                 <th>Created At</th>
                 <th>Updated At</th>
                 <th >Action </th>
