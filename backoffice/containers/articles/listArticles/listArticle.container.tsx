@@ -6,7 +6,7 @@ const { publicRuntimeConfig } = getConfig();
 
 import { TArticle, TCategory } from '@/types';
 import { dateFormat } from '@/utility/dateformat.function';
-import MainLayout from '@/layouts/MainLayout';
+import MainLayout from '@/layouts';
 
 import SearchBox from '@/components/searchbox/search.component';
 import OrderByBox from '@/components/orderbybox/orderbybox.component';

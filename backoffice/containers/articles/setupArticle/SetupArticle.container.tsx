@@ -1,4 +1,4 @@
-import MainLayout from '@/layouts/MainLayout';
+import MainLayout from '@/layouts';
 import IntroContainer from './IntroContainer';
 import CategoryListContainer from './CategoryListContainer';
 import DetailContainer from './DetailContainer';
