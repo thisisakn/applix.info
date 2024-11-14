@@ -7,7 +7,7 @@ import Header from 'app/components/header';
 import NotFound from 'app/components/items/notfound';
 import RelatedArticle from 'app/components/items/relatedArticle';
 import styles from 'app/styles/ArticleDetail.module.css';
-
+import { dateFormat } from 'app/utility/dateformat.function';
 // import HorizonalAdsense from 'app/components/googleAdsense/HorizonalAdsense';
 
 import getConfig from 'next/config'
@@ -191,7 +191,7 @@ export default function Index(props: IProps) {
               </div>
               <div className={styles.ArticleDetailHeaderInnerRightAuthorDetail}>
                 <label>Author : Aung Kyaw Nyunt</label>
-                <label>Created At : {article.createdAt}</label>
+                <label>Created At : {dateFormat(article.createdAt, "dd MMM yyyy")}</label>
               </div>
             </div>
           </div>

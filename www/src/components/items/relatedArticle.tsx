@@ -8,6 +8,7 @@ const { publicRuntimeConfig } = getConfig()
 const IMAGE_Domain = publicRuntimeConfig.NEXT_PUBLIC_ImageDomain;
 const APP_DOMAIN = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
 import { ICategory } from 'app/types';
+import { dateFormat } from 'app/utility/dateformat.function';
 import styles from "../../styles/componentArticle.module.css";
 
 export default function RelatedArticle({ ...props }) {
@@ -50,7 +51,7 @@ export default function RelatedArticle({ ...props }) {
           </Link>
         </div>
         <div className={styles.footerContainer}>
-          <label className="componentArticleReleaseDate">{item.created_at}</label>
+          <label className="componentArticleReleaseDate">{dateFormat(item.createdAt, "dd MMM yyyy")}</label>
           <Link href={APP_DOMAIN + "tutorial/" + item.link} className="componentArticleAbutton">
             Read  &nbsp;<i color="#ffffff" className={" fas fa-chevron-circle-right"} />
           </Link>
