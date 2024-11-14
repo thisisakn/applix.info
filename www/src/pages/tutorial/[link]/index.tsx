@@ -10,6 +10,8 @@ import styles from 'app/styles/ArticleDetail.module.css';
 import { dateFormat } from 'app/utility/dateformat.function';
 // import HorizonalAdsense from 'app/components/googleAdsense/HorizonalAdsense';
 
+import FacebookShareButton from 'app/components/FacebookShareButton';
+
 import getConfig from 'next/config'
 const { publicRuntimeConfig } = getConfig()
 
@@ -152,7 +154,7 @@ export default function Index(props: IProps) {
           title={article.title}
           description={article.metaTag || article.intro}
           image={NEXT_PUBLIC_ImageDomain + article.image}
-          url={NEXT_PUBLIC_AppDomain + "article/" + postId}
+          url={NEXT_PUBLIC_AppDomain + "tutorial/" + postId}
         />
       }
     >
@@ -175,6 +177,18 @@ export default function Index(props: IProps) {
           <div className={styles.ArticleDetailHeaderInnerRight}>
             <div className={styles.ArticleDetailHeaderInnerRightTitle}>
               <h1 className="PageTitle"> {article.title}</h1>
+              {/* <FacebookShareButton
+                url={NEXT_PUBLIC_AppDomain + "tutorial/" + article.link}
+                quote={article.intro}
+              />
+               */}
+              <div className="divFacebookShareContainer">
+                <label>Sharing is Caring, Pls help to share with your friend</label>
+                <FacebookShareButton
+                  url={NEXT_PUBLIC_AppDomain + "tutorial/" + article.link}
+                  quote={article.intro}
+                />
+              </div>
             </div>
             <div className={styles.ArticleDetailHeaderInnerRightCategory}>
               {categories}
@@ -210,11 +224,13 @@ export default function Index(props: IProps) {
       <div className={styles.ArticleDetailBody}>
         <div className={styles.ArticleDetailBodyInner}>
           <div className={styles.ArticleDetailBodyInnerLeft}>
-            <div
-              className="fb-share-button"
-              data-href="https://www.your-domain.com/your-page.html"
-              data-layout="button_count">
-            </div>
+            {/* <div className="divFacebookShareContainer">
+              <label>Sharing is Caring, Pls help to share with your friend</label>
+              <FacebookShareButton
+                url={NEXT_PUBLIC_AppDomain + "tutorial/" + article.link}
+                quote={article.intro}
+              />
+            </div> */}
             <div className={styles.ArticleIntro}
               dangerouslySetInnerHTML={{
                 __html: article.intro.replace(/\n/g, '<br>')

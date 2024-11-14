@@ -32,7 +32,7 @@ export default function Document() {
         `}
         </Script>
 
-        <Script id="facebook">
+        {/* <Script id="facebook">
           {`
           (function(d, s, id) {
           var js, fjs = d.getElementsByTagName(s)[0];
@@ -42,8 +42,12 @@ export default function Document() {
           fjs.parentNode.insertBefore(js, fjs);
           }(document, 'script', 'facebook-jssdk'));
         `}
-        </Script>
+        </Script> */}
 
+        {/* <Script async defer crossOrigin="anonymous"
+          src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0"
+          strategy="beforeInteractive"
+        ></Script> */}
       </body>
     </Html>
   );
