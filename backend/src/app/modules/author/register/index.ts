@@ -1,4 +1,4 @@
-import User, { IUser } from '@/app/models/User.models';
+import User, { IUser } from '@/app/models/User';
 // export type { IAuthorFields } from '@/app/models/author.models';
 export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
