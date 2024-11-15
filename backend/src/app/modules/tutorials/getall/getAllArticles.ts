@@ -1,5 +1,5 @@
 import { isNumber } from '@/app/utilities';
-import Article, { IArticle } from '@/app/models/Article.models';
+import Article, { IArticle } from '@/app/models/Article';
 interface IProps {
   pageAt?: number,
   searchWord?: string,

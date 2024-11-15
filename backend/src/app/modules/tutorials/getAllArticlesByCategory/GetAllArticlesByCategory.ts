@@ -1,5 +1,5 @@
 import { isNumber } from '@/app/utilities';
-import Article, { IArticle } from '@/app/models/Article.models';
+import Article, { IArticle } from '@/app/models/Article';
 import getCategoryByName from '@/app/modules/categories/getCategoryByName/getCategoryByName';
 interface IProps {
   pageAt?: number,

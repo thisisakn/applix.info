@@ -1,4 +1,4 @@
-import Article, { IArticle } from '@/app/models/Article.models';
+import Article, { IArticle } from '@/app/models/Article';
 import { ObjectId } from 'mongodb';
 // export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
