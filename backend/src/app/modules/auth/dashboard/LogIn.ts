@@ -1,9 +1,8 @@
-// import Article, { IArticle } from '@/app/models/article.models';
-// import { ObjectId } from 'mongodb';
+
 import jwt from 'jsonwebtoken';
 import { ObjectId } from 'mongodb';
 
-import User from '@/app/models/User.models';
+import User from '@/app/models/User';
 export { LogInValidator } from './LogIn.Validator';
 import { HTTP_CONFIG, ERRORS } from '@/config';
 const { JWT_KEY } = HTTP_CONFIG;

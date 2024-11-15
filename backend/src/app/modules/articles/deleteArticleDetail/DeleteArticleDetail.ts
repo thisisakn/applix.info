@@ -1,5 +1,5 @@
 import { ObjectId } from 'mongodb';
-import ArticleDetail, { IArticleDetail } from '@/app/models/ArticleDetail.models';
+import ArticleDetail, { IArticleDetail } from '@/app/models/ArticleDetail';
 import Article, { IArticle } from '@/app/models/Article';
 export { DeleteArticleDetailValidator } from './DeleteArticleDetail.validator';
 

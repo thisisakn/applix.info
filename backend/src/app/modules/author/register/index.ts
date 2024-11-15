@@ -1,5 +1,4 @@
 import User, { IUser } from '@/app/models/User';
-// export type { IAuthorFields } from '@/app/models/author.models';
 export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
 // type TSchema<T> = { [K in keyof T]: T[K] };
