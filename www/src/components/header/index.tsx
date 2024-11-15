@@ -31,7 +31,7 @@ export default function Header({ ...props }) {
       <meta property="og:type" content="article" />
       <meta property="og:title" content={props.title ? props.title : "Aung Kyaw Nyunt"} />
       <meta property="og:description" content={props.description ? props.description : "Aung Kyaw Nyunt's portfolio website as well as tutorial website for aws tutorial, docker tutorial, devops tutorial, programming tutorial , etc..."} />
-      <meta property="og:image" content={props.image ? props.image : "https://d2y7r2fmr1u4v.cloudfront.net/author/akn.png"} />
+      <meta property="og:image" content={props.image ? props.image : "https://www.applix.info/media/akn.png"} />
       <meta property="og:image:alt" content={props.title ? props.title : "Aung Kyaw Nyunt"} />
       <meta property="fb:app_id" content="275373384703871" />
       <meta property="og:locale" content="en_US" />
@@ -44,10 +44,6 @@ export default function Header({ ...props }) {
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:site" content="@applix.info" />
       <meta name="twitter:creator" content="@akn" />
-      <meta property="og:url" content={props.url ? props.url : "https://www.applix.info"} />
-      <meta property="og:title" content={props.title ? props.title : "Aung Kyaw Nyunt"} />
-      <meta property="og:description" content={props.description ? props.description : "Aung Kyaw Nyunt's portfolio website as well as tutorial website for aws tutorial, docker tutorial, devops tutorial, programming tutorial , etc..."} />
-      <meta property="og:image" content={props.image ? props.image : "https://d2y7r2fmr1u4v.cloudfront.net/author/akn.png"} />
 
       <meta name="a.validate.02" content="YaNi53bzv7MsOb9ZmhTMGEKxy7Rn3I_ZoIYa" />
 
