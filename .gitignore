@@ -8,7 +8,7 @@ out/
 /.pnp
 .pnp.js
 
-.next
+# .next
 # testing
 /coverage
 **/package-lock.json
