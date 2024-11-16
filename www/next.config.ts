@@ -8,9 +8,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // 'localhost:9000', 'localhost', 'http://localhost:9000',
       {
-        protocol: 'http',
-        hostname: 'localhost',
-        port: '4000',
+        protocol: 'https',
+        hostname: 'www.applix.info',
+        port: '',
         pathname: '/media/**',
       },
       {
