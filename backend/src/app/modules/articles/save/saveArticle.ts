@@ -9,8 +9,9 @@ class SaveArticle<T extends Record<string, any>> {
     const result = { data: {} };
     if (_id) {
       const updatedAt = new Date();
+      const createdAt = new Date();
       const data: T = {
-        title, status, metaTag, intro, description, image, link, isFeatured, updatedAt
+        title, status, metaTag, intro, description, image, link, isFeatured, createdAt, updatedAt
       } as any as T
       result.data = await article.update<IArticle>(data as any as IArticle, _id)
     }
