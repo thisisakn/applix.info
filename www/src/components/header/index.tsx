@@ -47,6 +47,8 @@ export default function Header({ ...props }) {
 
       <meta name="a.validate.02" content="YaNi53bzv7MsOb9ZmhTMGEKxy7Rn3I_ZoIYa" />
 
+      <meta name="google-adsense-account" content="ca-pub-8018701717083970" />
+
       <link rel="icon" href="/media/logo.svg" />
       {/* <link
         rel="stylesheet"
