@@ -4,4 +4,4 @@ exports.id=47,exports.ids=[47],exports.modules={7469:e=>{e.exports={mainContaine
           gtag('js', new Date());
 
           gtag('config', '${l.NEXT_PUBLIC_GA_MEASUREMENT_ID}');
-        `})]})]})}},9361:()=>{}};
+        `}),(0,t.jsx)(r(),{id:"GoogleAdsense",async:!0,src:"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8018701717083970",crossOrigin:"anonymous"})]})]})}},9361:()=>{}};
