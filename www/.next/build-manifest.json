@@ -5,8 +5,8 @@
   "devFiles": [],
   "ampDevFiles": [],
   "lowPriorityFiles": [
-    "static/JXn-F6txyp_wvj1k8ECDo/_buildManifest.js",
-    "static/JXn-F6txyp_wvj1k8ECDo/_ssgManifest.js"
+    "static/gAPQNRBXosRPk0JULLi9k/_buildManifest.js",
+    "static/gAPQNRBXosRPk0JULLi9k/_ssgManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -42,7 +42,7 @@
       "static/chunks/webpack-8cac0b4b405cede1.js",
       "static/chunks/framework-e78c0713ba93908d.js",
       "static/chunks/main-a91b4584597b0ba0.js",
-      "static/css/a1bfb8d2fd338eab.css",
+      "static/css/cf6345f38d43f40a.css",
       "static/chunks/pages/_app-9fa255167c030d49.js"
     ],
     "/_error": [
@@ -68,6 +68,15 @@
       "static/chunks/180-d4815d69184e78e6.js",
       "static/css/290bb17928571699.css",
       "static/chunks/pages/category/[...parameters]-84d771b4f0dacbfd.js"
+    ],
+    "/privacy-policy": [
+      "static/chunks/webpack-8cac0b4b405cede1.js",
+      "static/chunks/framework-e78c0713ba93908d.js",
+      "static/chunks/main-a91b4584597b0ba0.js",
+      "static/chunks/854-0c847e200fa98d83.js",
+      "static/chunks/180-d4815d69184e78e6.js",
+      "static/css/b1a61644f45b1bbf.css",
+      "static/chunks/pages/privacy-policy-3cdb536b365a622b.js"
     ],
     "/tutorial": [
       "static/chunks/webpack-8cac0b4b405cede1.js",

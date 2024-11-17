@@ -325,3 +325,22 @@ code::before {
   color:#788eba;
   font-size: 12px;
 }
+
+.privacyPolicyContainer{
+  /* background-color:red; */
+  width:100%;
+
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.privacyPolicyContainerInner{
+  /* background-color:blue; */
+  width:80%;
+  font-size: 14px;;
+}
+.privacyPolicyContainerInner h4, h5, h3{
+ color:#788eba;
+  
+}
