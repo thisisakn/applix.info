@@ -5,8 +5,8 @@
   "devFiles": [],
   "ampDevFiles": [],
   "lowPriorityFiles": [
-    "static/dA141m8mnSHC7LYB7LNZB/_buildManifest.js",
-    "static/dA141m8mnSHC7LYB7LNZB/_ssgManifest.js"
+    "static/JXn-F6txyp_wvj1k8ECDo/_buildManifest.js",
+    "static/JXn-F6txyp_wvj1k8ECDo/_ssgManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -17,7 +17,7 @@
       "static/chunks/main-a91b4584597b0ba0.js",
       "static/chunks/854-0c847e200fa98d83.js",
       "static/chunks/180-d4815d69184e78e6.js",
-      "static/css/c5291409efc75864.css",
+      "static/css/ac511a236e7ada2e.css",
       "static/chunks/pages/index-977c858f2a91469f.js"
     ],
     "/404": [
@@ -66,7 +66,7 @@
       "static/chunks/main-a91b4584597b0ba0.js",
       "static/chunks/854-0c847e200fa98d83.js",
       "static/chunks/180-d4815d69184e78e6.js",
-      "static/css/3aec7617564701ed.css",
+      "static/css/290bb17928571699.css",
       "static/chunks/pages/category/[...parameters]-84d771b4f0dacbfd.js"
     ],
     "/tutorial": [
@@ -75,7 +75,7 @@
       "static/chunks/main-a91b4584597b0ba0.js",
       "static/chunks/854-0c847e200fa98d83.js",
       "static/chunks/180-d4815d69184e78e6.js",
-      "static/css/9a66880bc8db779d.css",
+      "static/css/069d24ea6eaca851.css",
       "static/chunks/pages/tutorial-bbb2f73989908a44.js"
     ],
     "/tutorial/[link]": [
@@ -93,7 +93,7 @@
       "static/chunks/main-a91b4584597b0ba0.js",
       "static/chunks/854-0c847e200fa98d83.js",
       "static/chunks/180-d4815d69184e78e6.js",
-      "static/css/9a66880bc8db779d.css",
+      "static/css/069d24ea6eaca851.css",
       "static/chunks/pages/tutorial/page/[...parameters]-5577b1d5c7aa98ba.js"
     ]
   },

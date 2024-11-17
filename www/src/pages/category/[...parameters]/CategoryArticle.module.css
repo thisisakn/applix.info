@@ -57,6 +57,13 @@
 }
 
 @media only screen and (max-width: 600px) {
+  .CategoryBodyInner{
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media only screen and (max-width: 600px) {
     
 }
 /* end header responsive */
