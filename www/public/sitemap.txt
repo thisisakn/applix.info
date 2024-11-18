@@ -20,3 +20,5 @@ https://www.applix.info/tutorial/why-serverless
 https://www.applix.info/tutorial/how-to-enable-ssh-in-cpanel
 https://www.applix.info/tutorial/Beginner-Friendly-Node.js-Jest-Tutorial
 https://www.applix.info/tutorial/JavaScript-Function-Cheat-Sheet
+https://www.applix.info/tutorial/Linux-Commands-Cheat-Sheet
+https://www.applix.info/tutorial/TypeScript-Cheat-Sheet
