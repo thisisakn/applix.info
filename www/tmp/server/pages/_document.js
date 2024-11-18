@@ -1,7 +1,0 @@
-"use strict";(()=>{var e={};e.id=220,e.ids=[220],e.modules={3212:(e,s,r)=>{r.r(s),r.d(s,{default:()=>g});var t=r(8732),a=r(883),i=r(8133),n=r.n(i),o=r(4324);let{publicRuntimeConfig:c}=r.n(o)()();function g(){return(0,t.jsxs)(a.Html,{lang:"en",children:[(0,t.jsx)(a.Head,{}),(0,t.jsxs)("body",{children:[(0,t.jsx)(a.Main,{}),(0,t.jsx)(a.NextScript,{}),(0,t.jsx)("link",{rel:"stylesheet",href:"https://use.fontawesome.com/releases/v5.13.1/css/all.css",integrity:"sha384-xxzQGERXS00kBmZW/6qxqJPyxW3UR0BPsL4c8ILaIWXva5kFi7TxkIIaMiKtqV1Q",crossOrigin:"anonymous"}),(0,t.jsx)(n(),{src:"https://www.googletagmanager.com/gtag/js?id="+c.NEXT_PUBLIC_GA_MEASUREMENT_ID,strategy:"beforeInteractive"}),(0,t.jsx)(n(),{id:"google-analytics",strategy:"afterInteractive",children:`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){window.dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', '${c.NEXT_PUBLIC_GA_MEASUREMENT_ID}');
-        `}),(0,t.jsx)(n(),{id:"GoogleAdsense",async:!0,src:"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8018701717083970",crossOrigin:"anonymous"})]})]})}},4324:e=>{e.exports=require("next/config")},361:e=>{e.exports=require("next/dist/compiled/next-server/pages.runtime.prod.js")},2015:e=>{e.exports=require("react")},2326:e=>{e.exports=require("react-dom")},8732:e=>{e.exports=require("react/jsx-runtime")},3873:e=>{e.exports=require("path")}};var s=require("../webpack-runtime.js");s.C(e);var r=e=>s(s.s=e),t=s.X(0,[111],()=>r(3212));module.exports=t})();
