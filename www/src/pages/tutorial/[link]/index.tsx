@@ -154,7 +154,7 @@ export default function Index(props: IProps) {
           title={article.title}
           description={article.metaTag || article.intro}
           image={NEXT_PUBLIC_ImageDomain + article.image}
-          url={NEXT_PUBLIC_AppDomain + "tutorial/" + postId}
+          url={NEXT_PUBLIC_AppDomain + "tutorial/" + article.link}
         />
       }
     >
