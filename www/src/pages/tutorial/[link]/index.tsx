@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { useRouter } from 'next/router'
+// import { useRouter } from 'next/router'
 import Link from 'next/link'
 
 import MainLayout from 'app/components/layouts/MainLayout'
@@ -102,8 +102,8 @@ const ArticleDetailElements = (props: IArticleDetailElements) => {
 }
 
 export default function Index(props: IProps) {
-  const router = useRouter();
-  const { postId } = router.query;
+  // const router = useRouter();
+  // const { postId } = router.query;
 
   const { article, relatedItems, statusCode } = props;
 
