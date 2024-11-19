@@ -1,9 +1,1 @@
-{
-  "/_app": "pages/_app.js",
-  "/_error": "pages/_error.js",
-  "/_document": "pages/_document.js",
-  "/tutorial/[link]": "pages/tutorial/[link].js",
-  "/": "pages/index.js",
-  "/tutorial/page/[...parameters]": "pages/tutorial/page/[...parameters].js",
-  "/category/[...parameters]": "pages/category/[...parameters].js"
-}
+{"/_app":"pages/_app.js","/_document":"pages/_document.js","/404":"pages/404.html","/500":"pages/500.html","/api/hello":"pages/api/hello.js","/privacy-policy":"pages/privacy-policy.html","/_error":"pages/_error.js","/category":"pages/category.js","/category/[...parameters]":"pages/category/[...parameters].js","/tutorial/[link]":"pages/tutorial/[link].js","/tutorial/page/[...parameters]":"pages/tutorial/page/[...parameters].js","/":"pages/index.js","/tutorial":"pages/tutorial.js"}
