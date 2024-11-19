@@ -30,7 +30,9 @@ export default function RelatedArticle({ ...props }) {
   </Link>);
   return (
     <div className={styles.mainContainer}>
-      <div className={styles.imageContainer}>
+
+
+      <Link href={APP_DOMAIN + "tutorial/" + item.link} className={styles.imageContainer}>
         <Image
           alt={item.title}
           src={IMAGE_Domain + item.image}
@@ -39,7 +41,7 @@ export default function RelatedArticle({ ...props }) {
           sizes="100vw"
           style={{ width: '100%', height: 'auto' }}
         />
-      </div>
+      </Link>
 
       <div className={styles.body}>
         <div className={styles.categoryContainer}>
