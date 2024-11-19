@@ -22,3 +22,5 @@ https://www.applix.info/tutorial/Beginner-Friendly-Node.js-Jest-Tutorial
 https://www.applix.info/tutorial/JavaScript-Function-Cheat-Sheet
 https://www.applix.info/tutorial/Linux-Commands-Cheat-Sheet
 https://www.applix.info/tutorial/TypeScript-Cheat-Sheet
+https://www.applix.info/tutorial/DNS-Command-Line-Cheat-Sheet
+https://www.applix.info/tutorial/Frontend-Performance-Optimization-Key-Strategies-and-Best-Practices
