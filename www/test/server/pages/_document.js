@@ -1,7 +1,0 @@
-"use strict";(()=>{var e={};e.id=220,e.ids=[220],e.modules={3212:(e,r,t)=>{t.r(r),t.d(r,{default:()=>c});var s=t(8732),a=t(883),i=t(8133),n=t.n(i),o=t(4324);let{publicRuntimeConfig:x}=t.n(o)()();function c(){return(0,s.jsxs)(a.Html,{lang:"en",children:[(0,s.jsx)(a.Head,{}),(0,s.jsxs)("body",{children:[(0,s.jsx)(a.Main,{}),(0,s.jsx)(a.NextScript,{}),(0,s.jsx)("link",{rel:"stylesheet",href:"https://use.fontawesome.com/releases/v5.13.1/css/all.css",integrity:"sha384-xxzQGERXS00kBmZW/6qxqJPyxW3UR0BPsL4c8ILaIWXva5kFi7TxkIIaMiKtqV1Q",crossOrigin:"anonymous"}),(0,s.jsx)(n(),{src:"https://www.googletagmanager.com/gtag/js?id="+x.NEXT_PUBLIC_GA_MEASUREMENT_ID,strategy:"beforeInteractive"}),(0,s.jsx)(n(),{id:"google-analytics",strategy:"afterInteractive",children:`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){window.dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', '${x.NEXT_PUBLIC_GA_MEASUREMENT_ID}');
-        `})]})]})}},4324:e=>{e.exports=require("next/config")},361:e=>{e.exports=require("next/dist/compiled/next-server/pages.runtime.prod.js")},2015:e=>{e.exports=require("react")},2326:e=>{e.exports=require("react-dom")},8732:e=>{e.exports=require("react/jsx-runtime")},3873:e=>{e.exports=require("path")}};var r=require("../webpack-runtime.js");r.C(e);var t=e=>r(r.s=e),s=r.X(0,[111],()=>t(3212));module.exports=s})();
