@@ -54,6 +54,7 @@ export default function ArticleListContainer({ ...props }) {
               btnType="btn-secondary"
               icon="info-circle"
               clickEvent={() => {
+                controller.setShowLoadingBox(true);
                 document.location = `/articles/${x._id}`;
               }}
             />

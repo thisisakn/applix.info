@@ -6,7 +6,7 @@ import Link from 'next/link'
 import getConfig from 'next/config';
 const { publicRuntimeConfig } = getConfig();
 
-import styles from 'app/styles/MainLayout.module.css'
+import styles from './MainLayout.module.css'
 
 import Header from '../header';
 
@@ -18,6 +18,7 @@ interface IMainLayout {
   children: React.ReactNode;
   head: React.ReactNode;
   title: string;
+  isLoading?: boolean
 }
 
 export default function MainLayout({ children, ...props }: IMainLayout) {

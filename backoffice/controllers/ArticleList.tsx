@@ -42,7 +42,7 @@ export async function getServerSideProps(props: IServerSideProps) {
     };
   }
 
-  console.log('token', token)
+  // console.log('token', token)
   const { pageAt, searchWord } = query;
   const parameters = {
     pageAt: (pageAt || 1) as number,
@@ -80,6 +80,10 @@ export default function ArticleList({ articleList, query }: IProps) {
   const [__orderBy, setOrderBy] = useState(1);
   const [__orderType, setOrderType] = useState("desc");
 
+  // useEffect(() => {
+  //   // code to run after render goes here
+  //   setShowLoadingBox(false)
+  // });
   const controller = {
     get imageDomain() { return publicRuntimeConfig.NEXT_PUBLIC_ImageDomain },
 
@@ -105,6 +109,7 @@ export default function ArticleList({ articleList, query }: IProps) {
       },
       onPaginateClick: (e: React.MouseEvent<HTMLElement>, i: number) => {
         e.preventDefault();
+        setShowLoadingBox(true);
         const url = `articles?pageAt=${i}${controller.searchWord ? "&searchWord=" + controller.searchWord : ""}`
         document.location = url
       }
@@ -119,6 +124,7 @@ export default function ArticleList({ articleList, query }: IProps) {
       header={header}
       articleList={articleList}
       controller={controller}
+      showLoadingBox={_showLoadingBox}
     ></ArticleListContainer>
   )
 }

@@ -41,7 +41,8 @@ export default function MainLayout({ children, ...props }: Props) {
     "People": [
       { "icon": "user-shield", "name": "Admin", "link": "admin" },
       { "icon": "user-tag", "name": "Merchants", "link": "merchant" },
-      { "icon": "user-tie", "name": "Users", "link": "user" }
+      { "icon": "user-tie", "name": "Users", "link": "user" },
+      { "icon": "user-tie", "name": "Authors", "link": "author" }
     ],
     "Role & Permission": [
       { "icon": "user-shield", "name": "Admin Role", "link": "admin-role" },

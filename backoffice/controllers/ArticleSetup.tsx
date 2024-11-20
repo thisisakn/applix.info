@@ -88,6 +88,7 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle, 
       : [{ _id: '', type: 'code', title: '', asc_index: 0 }]
   );
 
+
   type TFileInfo = {
     name: string,
     content: string
