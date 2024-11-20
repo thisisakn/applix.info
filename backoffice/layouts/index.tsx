@@ -60,9 +60,9 @@ export default function MainLayout({ children, ...props }: Props) {
       { "icon": "building", "name": "State/Division", "link": "state-division" },
       { "icon": "map-signs", "name": "Township", "link": "township" }
     ],
-    "Tutorials & Articles": [
+    "Articles": [
       { "icon": "suitcase", "name": "Article", "link": "articles" },
-      { "icon": "shapes", "name": "Tutorial", "link": "tutorials" }
+      { "icon": "shapes", "name": "Questions And Answer", "link": "questions" }
     ],
   };
 
