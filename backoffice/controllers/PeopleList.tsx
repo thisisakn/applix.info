@@ -42,7 +42,6 @@ export async function getServerSideProps(props: IServerSideProps) {
     };
   }
 
-  // console.log('token', token)
   const { pageAt, searchWord } = query;
   const parameters = {
     pageAt: (pageAt || 1) as number,

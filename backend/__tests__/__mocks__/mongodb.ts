@@ -5,7 +5,6 @@
 
 class MongoClient {
   async coneect() {
-    console.log('hello world hahaha')
     return true;
   }
   db() {

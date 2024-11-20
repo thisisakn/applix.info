@@ -14,7 +14,6 @@ class RegisterAuthor<T extends Record<string, any>> {
     // } as any as T
     // const author = new Author();
     // const result = await author.save<IAuthorFields>(data);
-    // // console.log('xr', result)
 
     // return result;
   }

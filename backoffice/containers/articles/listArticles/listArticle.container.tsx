@@ -24,7 +24,6 @@ const OrderBy = [
 export default function ArticleListContainer({ ...props }) {
   const { header, showLoadingBox, articleList, controller } = props;
   const { data, paginate } = articleList;
-  // console.log('data', data)
   const articleRow = data.map((x: TArticle, i: number) => {
     const categories = x.categories.map((category: TCategory) => {
       return <div key={'category' + category._id}>{category.name}</div>

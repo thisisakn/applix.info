@@ -14,7 +14,6 @@ class GetArticleByLink {
 
   async query(input: IProps) {
     const { link } = input;
-    console.log('link', link)
     const query = [];
 
     // filter by _id

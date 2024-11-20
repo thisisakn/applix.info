@@ -6,11 +6,7 @@ import styles from '@/styles/components/loadingbox.module.css';
 
 export default function LoadingBox({ ...props }) {
   const [showLoadingBox, setShowLoadingBox] = useState(props.showLoadingBox);
-  // useEffect(() => {
-  //   console.log('show', showLoadingBox)
-  // }, []);
   useEffect(() => {
-    // console.log('props.showLoadingBox show', showLoadingBox)
     setShowLoadingBox(props.showLoadingBox);
   }, [props.showLoadingBox]);
 

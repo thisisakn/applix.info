@@ -17,7 +17,6 @@ export default class ArticleDashboardController {
   static async saveArticle(req: Request, res: Response) {
     const { _id, title, status, metaTag, intro, description, image, link, isFeatured } = req.body;
     const input = { _id, title, status, metaTag, intro, description, image, link, isFeatured };
-    console.log('isFeatured', isFeatured)
     const result = await saveArticle.execute(input);
 
     res.status(HTTP_STATUS_CODE.OK).json(result)

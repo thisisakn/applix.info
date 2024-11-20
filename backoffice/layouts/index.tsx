@@ -28,7 +28,6 @@ export default function MainLayout({ children, ...props }: Props) {
   const [showLoadingBox, setShowLoadingBox] = useState(false);
   const { head } = props;
 
-  // console.log(head.activeLink)
   type TNavigationKey = "General" | "People" | "Role & Permission" | "SetUp" | "Location" | "Tutorials & Articles";
   const Navigation = {
     "General": [

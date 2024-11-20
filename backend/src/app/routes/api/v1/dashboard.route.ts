@@ -10,10 +10,9 @@ const { UPLOAD_FILE_DIR } = HTTP_CONFIG;
 const routers = new Routers();
 
 const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
+  // res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
 
-  res.header('Access-Control-Allow-Origin', 'http://localhost:4003');
-  console.log('req.', req.body)
+  // res.header('Access-Control-Allow-Origin', 'http://localhost:4003');
   const files = req.files;
   type TFile = {
     name?: string,
@@ -32,7 +31,6 @@ const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
   if (tmpfile) {
     const fileName = Date.now() + '-' + tmpfile.name?.replace(/ /g, "-")
     const filePath = UPLOAD_FILE_DIR + fileName;
-    console.log('filePath', filePath)
     tmpfile.mv(filePath);
     res.status(200).json({
       message: '',

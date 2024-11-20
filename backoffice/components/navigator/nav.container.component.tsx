@@ -20,15 +20,12 @@ interface INavContainer {
 
 export default function NavContainer({ ...props }: INavContainer) {
 
-  // console.log('activelink',props.activeLink)
   const [isShow, setShow] = useState(props.activeNavGroup ? true : false);
   const { items } = props;
-  console.log('\n\n\n\ncol', props, '\n\n\n\n')
   const chunkItems = chunkArray(items, 2);
 
   const itemList = chunkItems.map((rows, ii) => {
     const colList = rows.map((col, iii) => {
-      // console.log('\n\n\n\ncol', col, '\n\n\n\n')
       const className = col.link == props.activeLink ? styles.colActive : styles.col;
       return (<div key={"itemListDivKey" + ii + "itemListChild" + iii} className={className} >
 

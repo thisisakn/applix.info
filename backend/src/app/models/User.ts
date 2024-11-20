@@ -24,6 +24,5 @@ export default class User extends MongodbModel {
   //   super(record);
   // }
   hello() {
-    console.log('hello world')
   }
 }

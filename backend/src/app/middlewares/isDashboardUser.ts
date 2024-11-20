@@ -11,7 +11,6 @@ const { DASHBOARD_USER } = PEOPLE_ROLE;
 
 export const isDashboardUser = (req: Request, res: Response, next: NextFunction) => {
 
-  console.log('req.headers', req.headers)
   const token = req.headers['authorization'] as any as string;
   if (!token) throw FORBIDDEN_ERROR;
 
@@ -27,7 +26,7 @@ export const isDashboardUser = (req: Request, res: Response, next: NextFunction)
     if (err) throw FORBIDDEN_ERROR;
     const { lt } = auth as TAuth;
     if (lt !== DASHBOARD_USER) throw FORBIDDEN_ERROR;
-    console.log('auth', auth)
+
     next();
   })
 }

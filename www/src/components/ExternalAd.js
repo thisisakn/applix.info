@@ -33,7 +33,6 @@ export default function ExternalAd() {
                 onLoad={() => {
                     setTimeout(function () {
                         document.write = oldDocumentWrite;
-                        console.log('finished loading');
                     }, 100)
                 }}
             ></Script>

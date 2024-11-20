@@ -44,7 +44,6 @@ export async function getServerSideProps(props: IServierSideProps) {
   if (params && params._id) {
     const detailResult = await RestApi.post('api/v1/dashboard/article/detail', { _id: params._id }, token) as TApiResponse<TArticle>
     const serverSideArticle = detailResult.data;
-    console.log('serverSideArticle', serverSideArticle)
     return { props: { serverSideCategoryList, serverSideArticle, token } }
   }
   else {
@@ -315,7 +314,6 @@ export default function NewArticle({ serverSideCategoryList, serverSideArticle, 
       if (lastElement.value != '') {
         const selectedElement = { ..._articleDetails[index], articleId: _id };
         const result: TApiResponse<TArticle> = await RestApi.post('api/v1/dashboard/article/detail/save', selectedElement, token) as TApiResponse<TArticle>;
-        console.log('result', result)
         controller.updateArticleDetail(index, '_id', result.data?.data._id);
         return result;
       }

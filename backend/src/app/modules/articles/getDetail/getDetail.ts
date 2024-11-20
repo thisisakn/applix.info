@@ -14,7 +14,6 @@ class GetDetail {
 
   async query(input: IProps) {
     const { _id } = input;
-    console.log('_id', _id)
     const query = [];
 
     // filter by _id

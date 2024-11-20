@@ -23,8 +23,6 @@ type TMethods = 'POST' | 'GET';
 
 
 const makeRequest = async (method: TMethods, url: string, data: unknown, token: string) => {
-  // console.log('cookies', cookies)
-  console.log('make requestt token=>', token)
   return await new Promise((resolve, reject) => {
     const _url = publicRuntimeConfig.NEXT_PUBLIC_ApiDomain + url;
     fetch(_url, {
@@ -59,7 +57,6 @@ const makeRequest = async (method: TMethods, url: string, data: unknown, token: 
         resolve(result)
       })
       .catch(error => {
-        console.log('Error=>:', error)
         reject(error)
       });
   });
@@ -86,7 +83,6 @@ const upload = async (method: TMethods, url: string, data: any, token: string) =
         resolve(res.json())
       })
       // .then((result) => {
-      //   console.log('result=====>', result)
       //   resolve(result)
       // })
       .catch(error => {

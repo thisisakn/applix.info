@@ -14,8 +14,6 @@ export const onImageUpload = async (input, dirName) => {
         payLoad.append('name', 'category' + generateCode(40));
         payLoad.append('dirs', dirName);
         payLoad.append('img', file);
-        console.log('e.target.result', file)
-        console.log('payload')
         submitFormData(payLoad, 'imageservice').then(e => resolve(e)).catch(e => reject(e))
         // }
         // reader.readAsDataURL(input.files[0]);
@@ -38,7 +36,6 @@ setData(data)
 export const getData = async (_parameters, _serviceName) => {
 
   const _url = publicRuntimeConfig.NEXT_PUBLIC_ApiDomain + _serviceName;
-  console.log('_url=>', _url)
   _parameters.row_count = 10;
 
   return await new Promise((resolve) => {
@@ -183,11 +180,9 @@ export const submitFormData = async (_payLoad, _serviceName) => {
       method: 'POST'
     })
       .then(async (res) => {
-        console.log('res', res)
         return { 'statusCode': res.status, data: await res.json() }
       })
       .then((re) => {
-        console.log('data', re)
         resolve(
           {
             statusCode: re.statusCode,
@@ -212,11 +207,9 @@ export const updateFormData = async (_payLoad, _serviceName) => {
       method: 'POST'
     })
       .then(async (res) => {
-        console.log('res', res)
         return { 'statusCode': res.status, data: await res.json() }
       })
       .then((re) => {
-        console.log('data', re)
         resolve(
           {
             statusCode: re.statusCode,
