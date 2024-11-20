@@ -53,7 +53,7 @@ import { isDashboardUser } from '@/app/middlewares/isDashboardUser';
 export default routers
   .addPrefix('/api/v1/dashboard', (routers) => {
     routers
-      .addRoute([POST], '/login', [AuthController.login])
+      .addRoute([POST], '/login', [AuthController.dashboardLogin])
       .addRoute([POST], '/image/upload', [isDashboardUser, uploadImage])
 
       .addPrefix('/article', (routers) => {

@@ -13,11 +13,6 @@ import ArticleController from '@/app/controllers/api/v1/www/ArticleController';
 export default routers
   .addPrefix('/api/v1/www', (routers) => {
     routers
-      // .addRoute([POST], '/gethomedata', [testFun])
-      // .addRoute([POST], '/articlelist/bycategory/:id', [getArticleListByCategory])
-      // .addRoute([POST], '/article/:link', [articleDetailFun])
-      // .addRoute([GET], '/profile', [isAuthorizeAccess, testFun])
-
       .addPrefix('/articles', (routers) => {
         routers
           .addRoute([POST], '/list', [ArticleController.getAllArticles])

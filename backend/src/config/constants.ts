@@ -1,3 +1,9 @@
+export const PEOPLE_ROLE = {
+  ADMIN: 'later',
+  DASHBOARD_USER: 'dhb',
+  USER: 'uht',
+  AUTHOR: 'ath'
+}
 export const REQUEST_METHODS = {
   GET: 'get',
   POST: 'post',
