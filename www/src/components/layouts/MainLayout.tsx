@@ -42,6 +42,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
       }
       {/* Begin Body */}
       {/* <div id="fb-root"></div> */}
+      <div id="fb-root"></div>
       <div className={styles.mainViewPort}>
         {/* Start Header */}
         <div className={styles.mainHeaderContainer}>
