@@ -207,6 +207,7 @@ export default function Index(props: IProps) {
               <div className={styles.ArticleDetailHeaderInnerRightAuthorDetail}>
                 <label>Author : Aung Kyaw Nyunt</label>
                 <label>Software Enginner</label>
+                <label>Contact : aungkyawnyunt2004@gmail.com or akn.cloud86@gmail.com</label>
               </div>
             </div>
           </div>
