@@ -50,11 +50,17 @@ class GetAllArticlesByCategory {
     }
 
     const query = [];
-
+    // console.log('searchWord', searchWord)
     if (searchWord) {
       query.push(
         {
-          $match: { "title": searchWord }
+          $match: {
+            // "title": searchWord 
+            "title": {
+              "$regex": searchWord,
+              "$options": "i" // Makes the search case-insensitive
+            }
+          }
         })
     }
 
@@ -104,6 +110,7 @@ class GetAllArticlesByCategory {
       },
     });
 
+    // console.log('query', JSON.stringify(query))
     return await (new Article()).aggregate(query);
   }
 }
