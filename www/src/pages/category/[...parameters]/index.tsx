@@ -72,7 +72,7 @@ function Category(props: IProps) {
 
   if (statusCode != 200) {
     return (
-      <MainLayout title="haha"
+      <MainLayout title="Applix"
         head={
           <Header
             title="Article Not Found"
@@ -89,7 +89,7 @@ function Category(props: IProps) {
 
   return (
     <MainLayout
-      title="haha"
+      title="Applix"
       head={
         <Header
           title={category.name + " Tutorial"}

@@ -32,15 +32,21 @@ export default function Document() {
         `}
         </Script>
 
-        <Script
+        {/* <Script
           id='GoogleAdsense'
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8018701717083970"
           crossOrigin="anonymous"
         >
-        </Script>
+        </Script> */}
 
-        <Script id="facebook" strategy="afterInteractive">
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+          crossOrigin="anonymous"
+        ></script>
+
+        {/* <Script id="facebook" strategy="afterInteractive">
           {`
           (function(d, s, id) {
 var js, fjs = d.getElementsByTagName(s)[0];
@@ -50,7 +56,9 @@ js.src = "https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v3.0";
 fjs.parentNode.insertBefore(js, fjs);
 }(document, 'script', 'facebook-jssdk'));
         `}
-        </Script>
+        </Script> */}
+
+
 
       </body>
     </Html>

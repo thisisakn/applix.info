@@ -1,6 +1,7 @@
 import Image from 'next/image'
 // import { useRouter } from 'next/router'
 import Link from 'next/link'
+import dynamic from "next/dynamic";
 
 import MainLayout from 'app/components/layouts/MainLayout'
 import Header from 'app/components/header';
@@ -10,7 +11,10 @@ import styles from 'app/styles/ArticleDetail.module.css';
 import { dateFormat } from 'app/utility/dateformat.function';
 // import HorizonalAdsense from 'app/components/googleAdsense/HorizonalAdsense';
 
-import FacebookShareButton from 'app/components/FacebookShareButton';
+// import FacebookShareButton from 'app/components/FacebookShareButton';
+const FacebookShareButton = dynamic(() => import('app/components/FacebookShareButton'), {
+  ssr: false, // Disable SSR for this component
+});
 
 import getConfig from 'next/config'
 const { publicRuntimeConfig } = getConfig()
@@ -109,7 +113,7 @@ export default function Index(props: IProps) {
 
   if (statusCode != 200) {
     return (
-      <MainLayout title="haha"
+      <MainLayout title="Applix"
         head={
           <Header
             title="Article Not Found"
@@ -148,7 +152,7 @@ export default function Index(props: IProps) {
 
   const authorImage = NEXT_PUBLIC_ImageDomain + 'akn.png'
   return (
-    <MainLayout title="haha"
+    <MainLayout title="Applix"
       head={
         <Header
           title={article.title}
@@ -177,16 +181,12 @@ export default function Index(props: IProps) {
           <div className={styles.ArticleDetailHeaderInnerRight}>
             <div className={styles.ArticleDetailHeaderInnerRightTitle}>
               <h1 className="PageTitle"> {article.title}</h1>
-              {/* <FacebookShareButton
-                url={NEXT_PUBLIC_AppDomain + "tutorial/" + article.link}
-                quote={article.intro}
-              />
-               */}
+              <label>Created At : {dateFormat(article.createdAt, "dd MMM yyyy")}</label>
               <div className="divFacebookShareContainer">
                 <label>Sharing is Caring, Pls help to share with your friend</label>
                 <FacebookShareButton
                   url={NEXT_PUBLIC_AppDomain + "tutorial/" + article.link}
-                  quote={article.intro}
+                // quote={article.intro}
                 />
               </div>
             </div>
@@ -206,7 +206,7 @@ export default function Index(props: IProps) {
               </div>
               <div className={styles.ArticleDetailHeaderInnerRightAuthorDetail}>
                 <label>Author : Aung Kyaw Nyunt</label>
-                <label>Created At : {dateFormat(article.createdAt, "dd MMM yyyy")}</label>
+                <label>Software Enginner</label>
               </div>
             </div>
           </div>

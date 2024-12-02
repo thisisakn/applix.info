@@ -59,7 +59,7 @@ function Home({ serverSideData }: IProps) {
 
   return (
     <MainLayout title=""
-      head={< Header title="Aung Kyaw Nyunt" />}
+      head={< Header title="Applix" />}
     >
       {/* Start Banner */}
       <div className={styles.mainContainer} >

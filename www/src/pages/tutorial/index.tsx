@@ -118,7 +118,7 @@ export default function TutorialIndex(props: IProps) {
         <Pagination
           paginate={paginate}
           // styles={styles}
-          root={`/tutorial/page/`}
+          root={`/tutorial/page`}
           // page_at={paginate?.page_at || 1}
           clickEvent={(e: React.MouseEvent<HTMLElement>, i: number) => {
             e.preventDefault();

@@ -17,7 +17,7 @@ export default function Header({ ...props }) {
   //   }, []);
   return (
     <Head>
-      <title>{props.title ? props.title : "Aung Kyaw Nyunt"}</title>
+      <title>{props.title ? props.title : "Applix"}</title>
       <base href={APP_DOMAIN} />
       {/* FOR SE */}
       <meta name="viewport" content="width=device-width, initial-scale=1" />
