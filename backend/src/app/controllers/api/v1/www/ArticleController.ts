@@ -8,12 +8,20 @@ import getArticleByLink from '@/app/modules/articles/getArticleByLink/getArticle
 import GetAllArticlesByCategory from '@/app/modules/articles/getAllArticlesByCategory/GetAllArticlesByCategory';
 import { GetAllArticlesByCategoryValidator } from '@/app/modules/articles/getAllArticlesByCategory/GetAllArticlesByCategory.validator';
 import GetCategoryList from '@/app/modules/categories/getCategoryList/GetCategoryList';
+import GetCount from '@/app/modules/articles/getCount/getCount';
 
 export default class ArticleController {
 
+  static async getCount(req: Request, res: Response) {
+    // const { pageAt, searchWord, limit } = req.body;
+    const input = {};
+    const result = await GetCount.execute(input);
+    res.status(HTTP_STATUS_CODE.OK).json(result)
+  }
+
   static async getAllArticles(req: Request, res: Response) {
-    const { pageAt, searchWord, limit } = req.body;
-    const input = { pageAt, searchWord, limit };
+    const { pageAt, searchWord, limit, feature, orderBy } = req.body;
+    const input = { pageAt, searchWord, limit, feature, orderBy };
     const result = await getAllArticles.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }

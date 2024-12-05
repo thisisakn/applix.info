@@ -18,6 +18,7 @@ export default routers
           .addRoute([POST], '/list', [ArticleController.getAllArticles])
           .addRoute([POST], '/list/by-category', [ArticleController.getAllArticlesByCategory])
           .addRoute([POST], '/get-article-by-link', [ArticleController.getArticleByLink])
+          .addRoute([POST], '/get-count', [ArticleController.getCount])
         return routers;
       })
       .addPrefix('/category', (routers) => {

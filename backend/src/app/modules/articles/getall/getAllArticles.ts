@@ -3,12 +3,14 @@ import Article, { IArticle } from '@/app/models/Article';
 interface IProps {
   pageAt?: number,
   searchWord?: string,
-  limit?: number
+  feature?: boolean,
+  limit?: number,
+  orderBy?: string,
 }
 
 class GetAllArticles {
   async execute(input: IProps) {
-    let PAGE_LIMIT = input.limit || 10;
+    const PAGE_LIMIT = input.limit || 10;
     const result = await this.query(input, Number(PAGE_LIMIT));
     if (result.length >= 1) {
       const { data, paginate: [paginate] } = result[0];
@@ -23,7 +25,7 @@ class GetAllArticles {
   }
 
   async query(input: IProps, PAGE_LIMIT: number) {
-    const { pageAt, searchWord } = input;
+    const { pageAt, searchWord, feature, orderBy } = input;
     let page = 0;
     if (pageAt) {
       page = isNumber(pageAt) ? pageAt : 1 || 1;
@@ -36,10 +38,25 @@ class GetAllArticles {
     if (searchWord) {
       query.push({
         $match: {
-          'title': { $regex: searchWord },
+          "title": {
+            "$regex": searchWord,
+            "$options": "i" // Makes the search case-insensitive
+          }
         },
       }
       )
+    }
+
+    if (feature && feature === true) {
+      query.push({
+        $match: {
+          isFeatured: true, // Only match tutorials that are featured
+          // createdAt: {
+          //   $gte: startOfMonth, // Tutorials created from the start of the month
+          //   $lte: endOfMonth, // Tutorials created until the end of the month
+          // },
+        },
+      });
     }
 
     // for category
@@ -59,12 +76,18 @@ class GetAllArticles {
       },
     });
 
+    let orderByQuery: { createdAt?: number, hitCount?: number } = { createdAt: -1 }
+    if (orderBy && orderBy === 'hitCount') {
+      orderByQuery = {
+        hitCount: -1, // -1 means descending order
+      };
+    }
     // for pagination
     const paginationPageAt = page;
     const fromPage: number = PAGE_LIMIT * page;
     query.push({
       $facet: {
-        data: [{ $sort: { createdAt: -1 } }, { $skip: fromPage }, { $limit: PAGE_LIMIT }],
+        data: [{ $sort: orderByQuery }, { $skip: fromPage }, { $limit: PAGE_LIMIT }],
         paginate: [
           {
             $count: 'total',
@@ -82,7 +105,7 @@ class GetAllArticles {
         ],
       },
     });
-
+    // console.log('query', JSON.stringify(query))
     return await (new Article()).aggregate(query);
   }
 }
