@@ -25,7 +25,8 @@ class GetAllArticles {
   }
 
   async query(input: IProps, PAGE_LIMIT: number) {
-    const { pageAt, searchWord, feature, orderBy } = input;
+    const { pageAt, searchWord, feature, orderBy, forThisMonth } = input;
+
     let page = 0;
     if (pageAt) {
       page = isNumber(pageAt) ? pageAt : 1 || 1;
@@ -55,6 +56,26 @@ class GetAllArticles {
           //   $gte: startOfMonth, // Tutorials created from the start of the month
           //   $lte: endOfMonth, // Tutorials created until the end of the month
           // },
+        },
+      });
+    }
+
+    if (forThisMonth && forThisMonth == true) {
+      const startOfMonth = new Date();
+      startOfMonth.setDate(1);
+      startOfMonth.setHours(0, 0, 0, 0); // Start of the current month
+
+      const endOfMonth = new Date();
+      endOfMonth.setMonth(endOfMonth.getMonth() + 1); // Move to the next month
+      endOfMonth.setDate(0); // Last day of the current month
+      endOfMonth.setHours(23, 59, 59, 999); // End of the current month
+      query.push({
+        $match: {
+          // isFeatured: true, // Only match tutorials that are featured
+          createdAt: {
+            $gte: startOfMonth, // Tutorials created from the start of the month
+            $lte: endOfMonth, // Tutorials created until the end of the month
+          },
         },
       });
     }

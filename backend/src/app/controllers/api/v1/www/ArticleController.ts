@@ -20,8 +20,8 @@ export default class ArticleController {
   }
 
   static async getAllArticles(req: Request, res: Response) {
-    const { pageAt, searchWord, limit, feature, orderBy } = req.body;
-    const input = { pageAt, searchWord, limit, feature, orderBy };
+    const { pageAt, searchWord, limit, feature, orderBy, forThisMonth } = req.body;
+    const input = { pageAt, searchWord, limit, feature, orderBy, forThisMonth };
     const result = await getAllArticles.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
