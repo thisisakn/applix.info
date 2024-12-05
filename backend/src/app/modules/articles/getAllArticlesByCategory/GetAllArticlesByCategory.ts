@@ -10,7 +10,7 @@ interface IProps {
 
 class GetAllArticlesByCategory {
   async execute(input: IProps) {
-    let PAGE_LIMIT = input.limit || 10;
+    const PAGE_LIMIT = input.limit || 10;
     const result = await this.query(input, Number(PAGE_LIMIT));
     const category = await getCategoryByName.execute({ name: input.categoryName });
     if (result.length >= 1) {
