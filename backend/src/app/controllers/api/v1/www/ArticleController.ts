@@ -13,7 +13,6 @@ import GetCount from '@/app/modules/articles/getCount/getCount';
 export default class ArticleController {
 
   static async getCount(req: Request, res: Response) {
-    // const { pageAt, searchWord, limit } = req.body;
     const input = {};
     const result = await GetCount.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
@@ -44,9 +43,11 @@ export default class ArticleController {
 
   // @Validate<GetArticleByLinkValidator>(GetArticleByLinkValidator)
   static async getCategoryList(req: Request, res: Response) {
-    // const { link } = req.body;
-    // const input = { link };
-    const result = await GetCategoryList.execute();
+    const input = {};
+    const result = await GetCategoryList.execute(input);
+    console.group('getCategoryList');
+    console.log('result',result)
+    console.groupEnd();
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
 }

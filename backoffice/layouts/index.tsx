@@ -51,7 +51,7 @@ export default function MainLayout({ children, ...props }: Props) {
     "SetUp": [
       { "icon": "suitcase", "name": "Brands", "link": "brand" },
       { "icon": "shapes", "name": "Units", "link": "unit" },
-      { "icon": "sitemap", "name": "Categories", "link": "category" },
+      { "icon": "sitemap", "name": "Categories", "link": "categories" },
       { "icon": "project-diagram", "name": "Category Group", "link": "category-group    " },
       { "icon": "dollar-sign", "name": "Currencies", "link": "currency" },
     ],

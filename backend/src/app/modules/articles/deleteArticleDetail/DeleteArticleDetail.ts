@@ -3,7 +3,7 @@ import ArticleDetail, { IArticleDetail } from '@/app/models/ArticleDetail';
 import Article, { IArticle } from '@/app/models/Article';
 export { DeleteArticleDetailValidator } from './DeleteArticleDetail.validator';
 
-class DeleteArticleDetail<T extends Record<string, any>> {
+export default new class DeleteArticleDetail<T extends Record<string, any>> {
   async execute(input: T) {
     const data = await this.updateArticleDetail(input);
     this.detachArticleDetails(input.articleId, data._id);
@@ -42,5 +42,3 @@ class DeleteArticleDetail<T extends Record<string, any>> {
     }
   }
 }
-
-export default new DeleteArticleDetail();

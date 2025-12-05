@@ -1,23 +1,17 @@
 import Category, { ICategory } from '@/app/models/Category';
-// export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
-
-class GetCategoryList {
-  async execute() {
-    // const { _id, name, description, meta, parent_id } = input;
-
-    //   const data: T = {
-    //     name, description, meta, parent_id
-    //   } as any as T
-    //   const category = new Category(data as any as ICategory);
-    //   return await _id ?
-    //     category.update(data as any as ICategory, _id)
-    //     :
-    //     category.save(data as any as ICategory);
-    // }
-    const data = await (new Category()).getAll({});
-    return { data }
-
-  }
+interface IProps {
+  pageAt?: number,
+  searchWord?: string,
+  feature?: boolean,
+  limit?: number,
+  orderBy?: string,
+  forThisMonth?: boolean,
 }
 
-export default new GetCategoryList();
+export default new class GetCategoryList {
+  async execute(input: IProps) {
+    console.log('input', input)
+    const data = await (new Category()).getAll({});
+    return { data };
+  }
+}

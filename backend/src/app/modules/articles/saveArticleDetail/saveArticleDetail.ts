@@ -1,9 +1,8 @@
 import { ObjectId } from 'mongodb';
 import ArticleDetail, { IArticleDetail } from '@/app/models/ArticleDetail';
 import Article, { IArticle } from '@/app/models/Article';
-// export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
-class SaveArticleDetail<T extends Record<string, any>> {
+export default new class SaveArticleDetail<T extends Record<string, any>> {
   async execute(input: T) {
     const { articleId } = input;
     const data = await this.saveDetail(input);
@@ -48,8 +47,5 @@ class SaveArticleDetail<T extends Record<string, any>> {
       articleDetails = [{ articleDetailId: new ObjectId(articleDetailId) }]
       article.update<IArticle>({ articleDetails } as any as IArticle, articleId)
     }
-
-  }
-}
-
-export default new SaveArticleDetail();
+  };
+};

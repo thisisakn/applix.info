@@ -3,7 +3,7 @@ import Article, { IArticle } from '@/app/models/Article';
 interface IProps {
 }
 
-class GetCount {
+export default new class GetCount {
   async execute(input: IProps) {
     const result = await this.query();
     if (result.length >= 1) {
@@ -68,6 +68,4 @@ class GetCount {
 
     return await (new Article()).aggregate(query);
   }
-}
-
-export default new GetCount();
+};

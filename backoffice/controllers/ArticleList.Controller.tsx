@@ -65,7 +65,7 @@ export async function getServerSideProps(props: IServerSideProps) {
 
 }
 
-export default function ArticleList({ articleList, query }: IProps) {
+export default function ArticleListController({ articleList, query }: IProps) {
   const { searchWord } = query;
   const header = {
     title: "Article List",

@@ -26,7 +26,6 @@ export default class ArticleDashboardController {
     const { _id } = req.body;
     const input = { _id };
 
-    // const result = await attachCategories.execute(input);
     const result = await getDetail.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }
@@ -72,7 +71,6 @@ export default class ArticleDashboardController {
     const { pageAt, searchWord } = req.body;
     const input = { pageAt, searchWord };
 
-    // const result = await attachCategories.execute(input);
     const result = await getAllArticles.execute(input);
     res.status(HTTP_STATUS_CODE.OK).json(result)
   }

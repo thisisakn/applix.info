@@ -1,8 +1,7 @@
 import Article, { IArticle } from '@/app/models/Article';
 import { ObjectId } from 'mongodb';
-// export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
-class AttachArticleDetails<T extends Record<string, any>> {
+export default new class AttachArticleDetails<T extends Record<string, any>> {
   async execute(input: T) {
     const { _id, articleDetails } = input;
 
@@ -14,5 +13,3 @@ class AttachArticleDetails<T extends Record<string, any>> {
     return article.update<IArticle>(data as any as IArticle, _id)
   }
 }
-
-export default new AttachArticleDetails();

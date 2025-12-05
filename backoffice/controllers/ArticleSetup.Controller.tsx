@@ -53,12 +53,12 @@ export async function getServerSideProps(props: IServierSideProps) {
 
 }
 
-export default function NewArticle({ serverSideCategoryList, serverSideArticle, token }: IProps) {
+export default function NewArticleController({ serverSideCategoryList, serverSideArticle, token }: IProps) {
   const articleCategories = serverSideArticle ? serverSideArticle.categories.map((category: TCategory) => category._id) : [];
   const header = {
-    title: "Report List",
+    title: "Article : SetUp",
     description: "this is description",
-    pageName: "Report : List",
+    pageName: "Article : SetUp",
     activeLink: "articles"
   };
 

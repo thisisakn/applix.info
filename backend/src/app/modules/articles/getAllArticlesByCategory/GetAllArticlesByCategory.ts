@@ -8,7 +8,7 @@ interface IProps {
   limit?: number
 }
 
-class GetAllArticlesByCategory {
+export default new class GetAllArticlesByCategory {
   async execute(input: IProps) {
     const PAGE_LIMIT = input.limit || 10;
     const result = await this.query(input, Number(PAGE_LIMIT));
@@ -110,9 +110,6 @@ class GetAllArticlesByCategory {
       },
     });
 
-    // console.log('query', JSON.stringify(query))
     return await (new Article()).aggregate(query);
   }
-}
-
-export default new GetAllArticlesByCategory();
+};

@@ -4,12 +4,10 @@ import Category, { ICategory } from '@/app/models/Category';
 interface IInput {
   name: string
 }
-class GetCategoryByName {
+export default new class GetCategoryByName {
   async execute(input: IInput) {
     const { name } = input;
     return await (new Category()).find({ name: { $regex: new RegExp(`^${name}$`, 'i') } });
 
   }
 }
-
-export default new GetCategoryByName();

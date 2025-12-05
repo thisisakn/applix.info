@@ -1,11 +1,10 @@
-import { isNumber } from '@/app/utilities';
 import Article, { IArticle } from '@/app/models/Article';
 import { ObjectId } from 'mongodb';
 interface IProps {
   _id: ObjectId
 }
 
-class GetDetail {
+export default new class GetDetail {
   async execute(input: IProps) {
 
     const result = await this.query(input);
@@ -77,6 +76,4 @@ class GetDetail {
     const data = await (new Article()).aggregate(query);
     return data
   }
-}
-
-export default new GetDetail();
+};

@@ -1,7 +1,6 @@
 import Category, { ICategory } from '@/app/models/Category';
-// export { RegistrationValidator } from '@/app/modules/author/register/register.validator';
 
-class SaveCategory<T extends Record<string, any>> {
+export default new class SaveCategory<T extends Record<string, any>> {
   async execute(input: T) {
     const { _id, name, description, meta, parent_id } = input;
 
@@ -14,6 +13,4 @@ class SaveCategory<T extends Record<string, any>> {
       :
       category.save<ICategory>(data as any as ICategory);
   }
-}
-
-export default new SaveCategory();
+};

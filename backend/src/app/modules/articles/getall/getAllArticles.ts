@@ -6,9 +6,10 @@ interface IProps {
   feature?: boolean,
   limit?: number,
   orderBy?: string,
+  forThisMonth?: boolean,
 }
 
-class GetAllArticles {
+export default new class GetAllArticles {
   async execute(input: IProps) {
     const PAGE_LIMIT = input.limit || 10;
     const result = await this.query(input, Number(PAGE_LIMIT));
@@ -125,10 +126,7 @@ class GetAllArticles {
           },
         ],
       },
-    });
-    // console.log('query', JSON.stringify(query))
+    })
     return await (new Article()).aggregate(query);
   }
-}
-
-export default new GetAllArticles();
+};

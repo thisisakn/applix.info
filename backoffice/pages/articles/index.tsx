@@ -1,1 +1,1 @@
-export { default, getServerSideProps } from '@/controllers/ArticleList';
+export { default, getServerSideProps } from '@/controllers/ArticleList.Controller';

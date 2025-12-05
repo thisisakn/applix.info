@@ -7,10 +7,10 @@ const { NEXT_PUBLIC_AppDomain } = publicRuntimeConfig;
 
 export default function PrivacyPolicy() {
   return (
-    <MainLayout title=""
+    <MainLayout title="Privacy Policy"
       head={
         <Header
-          title={" Tutorial"}
+          title={"Privacy Policy"}
           description={'this is des'}
           // image={NEXT_PUBLIC_ImageDomain + category.image}
           url={NEXT_PUBLIC_AppDomain + "privacy-policy"}

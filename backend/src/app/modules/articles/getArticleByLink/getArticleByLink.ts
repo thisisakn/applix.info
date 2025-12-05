@@ -6,11 +6,10 @@ interface IProps {
   link: string
 }
 
-class GetArticleByLink {
+export default new class GetArticleByLink {
   async execute(input: IProps) {
 
     const result = await this.getDetail(input);
-    // return result.length > 0 ? result[0] : {}
     if (result.length > 0) {
       const detail = result[0]
       const categories_ids: ObjectId[] = detail.categories.map((category: ICategory) => category._id) as ObjectId[];
@@ -130,6 +129,4 @@ class GetArticleByLink {
 
     return await (new Article()).aggregate(query);
   }
-}
-
-export default new GetArticleByLink();
+};

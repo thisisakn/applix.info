@@ -1,7 +1,7 @@
 import Article, { IArticle } from '@/app/models/Article';
 export { SaveArticleValidator } from '@/app/modules/articles/save/saveArticle.validator';
 
-class SaveArticle<T extends Record<string, any>> {
+export default new class SaveArticle<T extends Record<string, any>> {
   async execute(input: T) {
     const { _id, title, status, metaTag, intro, description, image, link, isFeatured } = input;
 
@@ -9,7 +9,6 @@ class SaveArticle<T extends Record<string, any>> {
     const result = { data: {} };
     if (_id) {
       const updatedAt = new Date();
-      // const createdAt = new Date();
       const data: T = {
         title, status, metaTag, intro, description, image, link, isFeatured, updatedAt
       } as any as T
@@ -25,6 +24,4 @@ class SaveArticle<T extends Record<string, any>> {
     }
     return result;
   }
-}
-
-export default new SaveArticle();
+};
