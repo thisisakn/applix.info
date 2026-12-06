@@ -65,7 +65,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                 <Link href="https://www.youtube.com/@applixinfo" target="_blank">
                   Youtube
                 </Link>
-                <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a" target="_blank">
+                <Link href="https://www.linkedin.com/in/aungkyawnyunt" target="_blank">
                   Linkedin
                 </Link>
               </div>
@@ -99,6 +99,9 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                 </Link>
                 <Link href="/category/aws">
                   AWS
+                </Link>
+                 <Link href="/category/gcp">
+                  GCP
                 </Link>
                 <Link href="/category/devops">
                   DevOps
@@ -160,12 +163,12 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                   </Link>
                 </div>
                 <div className={styles.footerRow}>
-                  <Link href="https://github.com/helloakn" target="_blank">
+                  <Link href="https://github.com/thisisakn" target="_blank">
                     GitHub
                   </Link>
                 </div>
                 <div className={styles.footerRow}>
-                  <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a" target="_blank">
+                  <Link href="https://www.linkedin.com/in/aungkyawnyunt" target="_blank">
                     Linkedin
                   </Link>
                 </div>
@@ -186,7 +189,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                 <div className={styles.footerRow}>
                   <i className="fas fa-dice-d20"></i>
                   <label className={styles.footerLabel}>
-                    <Link href="https://www.linkedin.com/in/aung-kyaw-nyunt-02755313a">
+                    <Link href="https://www.linkedin.com/in/aungkyawnyunt">
                       Linkedin
                     </Link>
                   </label>

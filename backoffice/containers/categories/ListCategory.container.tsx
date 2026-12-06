@@ -21,13 +21,15 @@ const OrderBy = [
   { "value": 3, "name": "Creation Date" }
 ];
 
-export default function ArticleListContainer({ ...props }) {
-  const { header, showLoadingBox, articleList, controller } = props;
-  const { data, paginate } = articleList;
-  const articleRow = data.map((x: TArticle, i: number) => {
-    const categories = x.categories.map((category: TCategory) => {
-      return <div key={'category' + category._id}>{category.name}</div>
-    })
+export default function CategoryListContainer({ ...props }) {
+  const { header, showLoadingBox, categoryList, controller } = props;
+  console.log('categoryList=>',categoryList)
+  const { data, paginate={} } = categoryList;
+  console.log('data=>',data)
+  const categoryRow = data.map((x: TCategory, i: number) => {
+    // const categories = x.categories.map((category: TCategory) => {
+    //   return <div key={'category' + category._id}>{category.name}</div>
+    // })
 
     const starIcon = <i className={"far fa-star"} style={{ fontSize: 20, color: 'var(--theme)' }}></i>
     return (
@@ -38,12 +40,12 @@ export default function ArticleListContainer({ ...props }) {
             src={publicRuntimeConfig.NEXT_PUBLIC_ImageDomain + x.image}
             width={50}
             height={50}
-            alt={x.title}
+            alt={x.name}
           /></td>
         <td style={{ width: "20%" }}>&nbsp;&nbsp;{x.title}</td>
-        <td style={{ textAlign: 'center', width: 80 }}> {categories}</td>
-        <td style={{ textAlign: 'center', width: 35 }}> {x.isFeatured ? starIcon : ''}</td>
-        <td style={{ textAlign: 'center', width: 50 }}> {x.hitCount || 0}</td>
+        {/* <td style={{ textAlign: 'center', width: 80 }}> {categories}</td> */}
+        {/* <td style={{ textAlign: 'center', width: 35 }}> {x.isFeatured ? starIcon : ''}</td> */}
+        {/* <td style={{ textAlign: 'center', width: 50 }}> {x.hitCount || 0}</td> */}
         <td style={{ textAlign: 'center', width: '15%' }}> {dateFormat(x.createdAt, "yyyy-MM-dd h:mm tt")}</td>
         <td style={{ width: "12%" }}>&nbsp;&nbsp;{dateFormat(x.updatedAt, "yyyy-MM-dd h:mm tt")}</td>
         <td style={{ padding: 5, width: '10%' }}>
@@ -129,7 +131,7 @@ export default function ArticleListContainer({ ...props }) {
               </tr>
             </thead>
             <tbody>
-              {articleRow}
+              {categoryRow}
             </tbody>
           </table>
 

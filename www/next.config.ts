@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
     // domains: ['localhost:9000', 'localhost', 'http://localhost:9000'],
     remotePatterns: [
       // 'localhost:9000', 'localhost', 'http://localhost:9000',
+      
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '9090',
+        pathname: '/**',
+      },
       {
         protocol: 'https',
         hostname: 'www.applix.info',
