@@ -68,7 +68,7 @@ export default function IntroContainer({ ...props }) {
           <ImagePicker
             // setCategoryImage={controller.categoryImage}
             // setFileInfo={setFileInfo}
-            image={controller.imageDomain + controller.articleImage}
+            image={controller.imageDomain + 'articles/' +controller.articleImage}
             callBack={controller.uploadImage}
             imgWidth="80%"
             imgHeight="80%"

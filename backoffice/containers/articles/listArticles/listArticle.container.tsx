@@ -30,12 +30,14 @@ export default function ArticleListContainer({ ...props }) {
     })
 
     const starIcon = <i className={"far fa-star"} style={{ fontSize: 20, color: 'var(--theme)' }}></i>
+    const ImageSrc = publicRuntimeConfig.NEXT_PUBLIC_ImageDomain + 'articles/' + x.image;
+    console.log('ImageSrc===>>>',ImageSrc)
     return (
       <tr key={"keytr" + i}>
         <td style={{ width: "13%" }}>{x._id}</td>
         <td style={{ width: "7%" }}>&nbsp;&nbsp;
           <Image
-            src={publicRuntimeConfig.NEXT_PUBLIC_ImageDomain + x.image}
+            src={ImageSrc}
             width={50}
             height={50}
             alt={x.title}
