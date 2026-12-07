@@ -73,9 +73,10 @@ const ArticleDetailElements = (props: IArticleDetailElements) => {
   */
 
   type TType = 'image' | 'code' | 'command' | 'text';
+  const IMAGE_LINK = NEXT_PUBLIC_ImageDomain + 'articles/' + articleDetail.value;
   const valueElement = {
     image: <Image
-      src={NEXT_PUBLIC_ImageDomain + articleDetail.value}
+      src={IMAGE_LINK}
       alt={articleDetail.title as string}
       width={0}
       height={0}
@@ -113,7 +114,7 @@ export default function Index(props: IProps) {
 
   if (statusCode != 200) {
     return (
-      <MainLayout title="Applix"
+      <MainLayout title="Aung Kyaw Nyunt"
         head={
           <Header
             title="Article Not Found"
@@ -151,13 +152,14 @@ export default function Index(props: IProps) {
   });
 
   const authorImage = NEXT_PUBLIC_ImageDomain + 'akn.png'
+  const IMAGE_LINK = NEXT_PUBLIC_ImageDomain + 'articles/' + article.image;
   return (
-    <MainLayout title="Applix"
+    <MainLayout title="Aung Kyaw Nyunt"
       head={
         <Header
           title={article.title}
           description={article.metaTag || article.intro}
-          image={NEXT_PUBLIC_ImageDomain + article.image}
+          image={IMAGE_LINK}
           url={NEXT_PUBLIC_AppDomain + "tutorial/" + article.link}
         />
       }
@@ -167,7 +169,7 @@ export default function Index(props: IProps) {
         <div className={styles.ArticleDetailHeaderInner}>
           <div className={styles.ArticleDetailHeaderInnerLeft}>
             <Image
-              src={NEXT_PUBLIC_ImageDomain + article.image}
+              src={IMAGE_LINK}
               alt={article.title as string}
               className={styles.ArticleDetailImage}
               sizes="100vw"

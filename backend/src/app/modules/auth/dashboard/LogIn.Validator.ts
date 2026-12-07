@@ -17,7 +17,8 @@ export class LogInValidator extends Validator {
     if (!result) {
       throw {
         code: 400,
-        msg: this.message()
+        // msg: this.message()
+        msg:"Something is wrong"
       }
     }
     return this;

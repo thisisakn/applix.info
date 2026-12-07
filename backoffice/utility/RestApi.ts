@@ -35,6 +35,8 @@ const makeRequest = async (method: TMethods, url: string, data: unknown, token: 
       method: method
     })
       .then(async (res) => {
+        console.log('method===>>>',method)
+        console.log('res==>>>>>',res)
         const data = await res.json();
         if (res.status === 200) {
           return { statusCode: res.status, data: data }

@@ -7,9 +7,16 @@ const nextConfig: NextConfig = {
     // domains: ['localhost:9000', 'localhost', 'http://localhost:9000'],
     remotePatterns: [
       // 'localhost:9000', 'localhost', 'http://localhost:9000',
+      
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '9090',
+        pathname: '/**',
+      },
       {
         protocol: 'https',
-        hostname: 'www.applix.info',
+        hostname: 'www.aungkyawnyunt.com',
         port: '',
         pathname: '/media/**',
       },
@@ -37,7 +44,8 @@ const nextConfig: NextConfig = {
     // Will only be available on the server side
     NEXT_PUBLIC_AppDomain: process.env.NEXT_PUBLIC_AppDomain,
     NEXT_PUBLIC_ApiDomain: process.env.NEXT_PUBLIC_ApiDomain,
-    NEXT_PUBLIC_ImageDomain: process.env.NEXT_PUBLIC_ImageDomain
+    NEXT_PUBLIC_ImageDomain: process.env.NEXT_PUBLIC_ImageDomain,
+    NEXT_PUBLIC_SITE_TITLE: process.env.NEXT_PUBLIC_SITE_TITLE
   },
   publicRuntimeConfig: {
     NEXT_PUBLIC_ApiDomain: process.env.NEXT_PUBLIC_ApiDomain,
@@ -46,7 +54,8 @@ const nextConfig: NextConfig = {
     staticFolder: '/static',
     NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
     NEXT_PUBLIC_GAdsense_Client: process.env.NEXT_PUBLIC_GAdsense_Client,
-    NEXT_PUBLIC_Email: process.env.NEXT_PUBLIC_Email
+    NEXT_PUBLIC_Email: process.env.NEXT_PUBLIC_Email,
+    NEXT_PUBLIC_SITE_TITLE: process.env.NEXT_PUBLIC_SITE_TITLE
   }
 };
 

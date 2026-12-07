@@ -11,8 +11,10 @@ interface IProps {
 
 export default new class GetAllArticles {
   async execute(input: IProps) {
+    console.log('input=>',input)
     const PAGE_LIMIT = input.limit || 10;
     const result = await this.query(input, Number(PAGE_LIMIT));
+    console.log('result=>',result)
     if (result.length >= 1) {
       const { data, paginate: [paginate] } = result[0];
       if (data.length >= 1) {

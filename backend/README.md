@@ -158,3 +158,33 @@ export default routers
 .addRoute([GET,POST,PUT], '/profile', [ testFun])
 ```
 - - -
+
+### Insert a user
+
+Pass the email, password, and position as command-line arguments. The position
+must be `normal`, `admin`, `author`, or `root`. An optional fourth argument sets
+the user's name; if omitted, the email is used:
+
+```sh
+npm run migration:insert-user -- 'user@example.com' 'your-password' admin
+# Optional name:
+npm run migration:insert-user -- 'user@example.com' 'your-password' admin 'Example User'
+```
+
+The script uses `MONGO_SVR_URL` and `MONGO_DB_NAME` from `.env`, inserts into
+the `User` collection, and fails if that email already exists. Quote arguments
+containing shell-special characters. Command-line passwords may be saved in
+shell history or visible to local process-inspection tools. The current login
+implementation compares passwords directly, so this script stores the password
+as provided to remain compatible with it.
+
+### Insert the PHP category
+
+Run the migration with MongoDB connection settings configured in `.env`:
+
+```sh
+npm run migration:insert-category
+```
+
+It inserts `PHP` with `parent_id: 0` into the `Category` collection and skips
+the insert if that category already exists.

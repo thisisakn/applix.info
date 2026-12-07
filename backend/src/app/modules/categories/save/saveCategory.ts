@@ -1,5 +1,6 @@
 import Category, { ICategory } from '@/app/models/Category';
 
+export { saveCategoryValidator } from './saveCategory.Validator';
 export default new class SaveCategory<T extends Record<string, any>> {
   async execute(input: T) {
     const { _id, name, description, meta, parent_id } = input;

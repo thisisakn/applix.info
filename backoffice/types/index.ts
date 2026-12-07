@@ -27,9 +27,12 @@ export interface TArticleDetail {
 export type TCategory = {
   _id: string,
   name: string,
+  image?:string,
+
   description: string,
   meta: string,
   parent_id: number,
+  createdAt?:Date|string,
   deleted_at: string
 }
 

@@ -15,7 +15,7 @@ interface IProps {
     searchWord: string,
     pageAt: number,
   },
-  articleList: TCategory[],
+  categoryList: TCategory[],
 }
 
 interface IServerSideProps {
@@ -46,9 +46,9 @@ export async function getServerSideProps(props: IServerSideProps) {
     orderType: 'desc',
     searchWord: searchWord,
   }
-
-  const result = await RestApi.post('api/v1/dashboard/cartegory/list', parameters, token) as TApiResponse<TCategory>;
-  console.log('result', result);
+  console.log('token=>',token)
+  const result = await RestApi.post('api/v1/dashboard/category/list', parameters, token) as TApiResponse<TCategory>;
+  console.log('result===>>>', result);
   if (result.statusCode == 403) {
     return {
       redirect: {
@@ -57,11 +57,11 @@ export async function getServerSideProps(props: IServerSideProps) {
       }
     }
   }
-  const articleList = result.data;
-  return { props: { articleList, query: query } }
+  const categoryList = result.data;
+  return { props: { categoryList, query: query } }
 }
 
-export default function CategoryListController({ articleList, query }: IProps) {
+export default function CategoryListController({ categoryList, query }: IProps) {
   const { searchWord } = query;
   const header = {
     title: "Categories List",
@@ -110,7 +110,7 @@ export default function CategoryListController({ articleList, query }: IProps) {
   return (
     <CategoryListContainer
       header={header}
-      articleList={articleList}
+      categoryList={categoryList}
       controller={controller}
       showLoadingBox={_showLoadingBox}
     ></CategoryListContainer>

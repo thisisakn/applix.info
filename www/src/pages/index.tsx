@@ -59,7 +59,7 @@ function Home({ serverSideData }: IProps) {
 
   return (
     <MainLayout title=""
-      head={< Header title="Applix" />}
+      head={< Header title="Aung Kyaw Nyunt" />}
     >
       {/* Start Banner */}
       <div className={styles.mainContainer} >
@@ -72,7 +72,7 @@ function Home({ serverSideData }: IProps) {
               <div className={styles.bannerRowRight} >
                 <div className={styles.divGreeting}>
                   Hello There! < br />
-                  I&#39;m Aung Kyaw Nyunt (Kevin).
+                  I&#39;m Aung Kyaw Nyunt (Alex).
                 </div>
               </div>
             </div>
@@ -120,7 +120,7 @@ function Home({ serverSideData }: IProps) {
                 <i className="fas fa-dice-d20" />
               </div>
               <div className={styles.bannerAddressDetail} >
-                https://www.applix.info<br />
+                https://www.aungkyawnyunt.com<br />
               </div>
             </div>
             {/* END Banner Address */}
@@ -173,30 +173,58 @@ function Home({ serverSideData }: IProps) {
         <div className={styles.bannerAboutMeInnerContainer}>
 
           <div className={styles.AboutMeTitle}>
-            About Me
+            Professional Summary
           </div>
           <div className={styles.AboutMeDetail} >
-            I am Software Engineer from Myanmar with the 16 years of intensive work experience in IT Fields and who has always been interested in the new technologies.< br /> Strong expertise in migrating applications, optimizing legacy systems, and implementing modern technologies.< br /> <br />
-            Proficient in a range of programming languages and frameworks, with a proven ability to deliver projects on time and diverse tech stack and committed to best practices in CI / CD and technical documentation.< br />
+            Technical Lead and Senior Software Engineer with 16+ years of experience in software engineering, system architecture, and technical leadership.<br/>
+            Proven track record of leading engineering teams of up to 20 developers, delivering enterprise-scale applications, and driving digital transformation initiatives across insurance, fintech, e-commerce, and outsourcing domains.<br/>
+            Strong expertise in Node.js, TypeScript, JavaScript, React.js, Vue.js, Python, PHP, Java, AWS, Docker, Jenkins, and CI/CD automation.<br/><br/>
 
-            I can deliver high quality work for either small nor huge.< br /> <br />
+            Experienced in designing scalable microservices architectures, modernizing legacy systems, implementing cloud migration strategies, and building high-performance, business-critical applications.<br/>
+            Skilled in mentoring engineers, conducting code reviews, stakeholder management, and delivering secure, maintainable, and business-focused software solutions in Agile environments.
+
+
+
             I would be glad to offer you my creative services for: <br />
             ~Backend Engineer(NodeJs, PHP, Python) < br />
             ~Frontend Engineer. (ReactJs, NextJs) < br />
             ~Mobile Application Developer(ReactNative) < br />
-            ~Cloud Solution Architect(AWS)
+            ~Cloud Solution Architect(AWS)< br />
           </div>
 
           <div className={styles.AboutMeTitle} >
-            My Mission Statement
+            Core Competencies
           </div>
           <div className={styles.StatementDetail} >
             <ul className={styles.StatementUL}>
-              <li>Provide Schedule and Delivery On Time.</li>
-              < li > {'Provide Impact Analytics (To provide "Pros and Cons")'} </li>
-              < li > {'Provide Option(example: I will provide two examples and give you the suggestions as well as "Pros and Cons", so you will have the right choice.)'} </li>
-              < li > Provide Documentation. (PDF format from me or you provide me confluence or something ...) </li>
-              < li > I would provide future support for free. (depend on projects) </li>
+              <li>{'Software Architecture & System Design – Designing scalable enterprise systems and microservices architectures'}</li>
+<li>{'Technical Leadership – Leading engineering teams, project ownership, and roadmap planning'}</li>
+<li>{'Team Mentoring & Coaching – Mentoring developers, conducting code reviews, and knowledge sharing'}</li>
+<li>{'Cloud Infrastructure (AWS) – AWS Lambda, ECS/Fargate, S3, API Gateway, Amplify, serverless deployments'}</li>
+<li>{'CI/CD & DevOps – Jenkins, GitHub Actions, CodePipeline, Ansible, Docker, automated deployments'}</li>
+<li>{'API Design & Integration – RESTful API, WebRTC, real-time messaging systems'}</li>
+<li>{'Performance Optimization – System tuning, caching strategies, database optimization'}</li>
+<li>{'Database Design & Management – MongoDB, PostgreSQL, MySQL, Redis, Elasticsearch'}</li>
+<li>{'Agile / Scrum Methodologies – Sprint planning, backlog management, cross-functional collaboration'}</li>
+<li>{'Stakeholder Communication – Translating technical solutions to business impact'}</li>
+<li>{'Project Management & Strategic Planning – Planning, execution, and risk management for multi-team projects'}</li>
+<li>{'Problem Solving & Critical Thinking – Root-cause analysis and solution design'}</li>
+<li>{'Soft Skills – Conflict resolution, time management, decision making, continuous learning'}</li>
+            </ul>
+          </div>
+
+          <div className={styles.AboutMeTitle} >
+           Technical Skills
+          </div>
+          <div className={styles.StatementDetail} >
+            <ul className={styles.StatementUL}>
+              <li>Languages: TypeScript, JavaScript (ES6+), Node.js, Java, Python, PHP, C#</li>
+              <li>Frontend & Mobile: React.js, Next.js, Vue.js, React Native, HTML5, CSS3, Apache Cordova </li>
+              <li> {'Backend Frameworks: Express.js, Spring Boot, Laravel, Django, Flask, CodeIgniter'} </li>
+              <li> {'Databases & Caching: PostgreSQL, MongoDB, MySQL/MariaDB, MS SQL Server, Redis, Elasticsearch, SQLite'}</li>
+              <li>{'Cloud & DevOps: AWS (ECS/Fargate, Lambda, S3, API Gateway, Amplify), GCP, Azure, Docker, GitHub Actions, Jenkins, AWS CodePipeline, Ansible'} </li>
+              <li>{'Messaging, Real-Time & Testing: Apache Kafka, RabbitMQ, WebRTC, WebSockets, unit and integration testing, Selenium'} </li>
+              <li>{'AI-Assisted Development: Claude Code, Cursor, GitHub Copilot'} </li>
             </ul>
           </div>
 

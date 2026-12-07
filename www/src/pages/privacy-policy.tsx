@@ -19,11 +19,11 @@ export default function PrivacyPolicy() {
     >
       <div className='privacyPolicyContainer'>
         <div className='privacyPolicyContainerInner'>
-          <h3>Privacy Policy for Applix</h3>
+          <h3>Privacy Policy for Aung Kyaw Nyunt</h3>
           <div>
             Effective Date: Nov 17, 2024 <br /><br />
-            At Applix, accessible from https://www.applix.info, one of our main priorities is the privacy of our visitors.<br />
-            This Privacy Policy document outlines the types of information that is collected and recorded by Applix and how we use it.<br /><br />
+            At Aung Kyaw Nyunt, accessible from https://www.aungkyawnyunt.com, one of our main priorities is the privacy of our visitors.<br />
+            This Privacy Policy document outlines the types of information that is collected and recorded by Aung Kyaw Nyunt and how we use it.<br /><br />
 
             By using our website, you agree to the collection and use of information in accordance with this policy.<br /><br />
             If you have any questions or concerns about this Privacy Policy, please contact us at aungkyawnyunt2004@gmail.com.<br /><br />
@@ -70,7 +70,7 @@ export default function PrivacyPolicy() {
             We do not sell, rent, or trade your personal information to third parties. However, we may share your data in the following limited circumstances:
             <ul>
               <li>Third-Party Service Providers: We use third-party companies to perform tasks such as website hosting, email distribution, and data analysis. These service providers may have access to your personal data only as necessary to perform their tasks and are obligated not to disclose or use it for any other purpose.</li>
-              <li>Business Transfers: If Applix is involved in a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction. We will notify you if this occurs and provide options regarding your data.</li>
+              <li>Business Transfers: If Aung Kyaw Nyunt is involved in a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction. We will notify you if this occurs and provide options regarding your data.</li>
               <li>Legal Compliance: We may disclose your personal information if required by law, such as to comply with a legal obligation, protect the rights and safety of others, or prevent fraud.</li>
             </ul>
             <hr />
@@ -118,8 +118,8 @@ export default function PrivacyPolicy() {
 
             If you have any questions or concerns about this Privacy Policy or wish to exercise your rights, please contact us:
             <br />
-            Email: contact@applix.info
-            Website: https://www.applix.info
+            Email: contact@aungkyawnyunt.com
+            Website: https://www.aungkyawnyunt.com
             <br />
 
           </div>
