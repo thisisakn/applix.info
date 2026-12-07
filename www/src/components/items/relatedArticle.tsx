@@ -28,6 +28,7 @@ export default function RelatedArticle({ ...props }) {
     className={styles.componentArticleAbutton} >
     {element.name}
   </Link>);
+  const IMAGE_LINK = IMAGE_Domain + 'articles/'+item.image;
   return (
     <div className={styles.mainContainer}>
 
@@ -35,7 +36,7 @@ export default function RelatedArticle({ ...props }) {
       <Link href={APP_DOMAIN + "tutorial/" + item.link} className={styles.imageContainer}>
         <Image
           alt={item.title}
-          src={IMAGE_Domain + item.image}
+          src={IMAGE_LINK}
           width={0}
           height={0}
           sizes="100vw"

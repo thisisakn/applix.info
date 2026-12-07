@@ -16,7 +16,7 @@ module.exports = {
   //   ]
   // },
   images: {
-    domains: ['localhost:9003', 'localhost:4003', 'localhost', 'http://localhost:9003', 'www.applix.info'],
+    domains: ['localhost:9003', 'localhost:4003', 'localhost', 'http://localhost:9003', 'www.aungkyawnyunt.com'],
     // remotePatterns: [
     //   {
     //     protocol: 'https',

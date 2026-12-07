@@ -4,7 +4,7 @@ import NotFound from 'app/components/items/notfound';
 
 export default function Custom404() {
   return (
-    <MainLayout title="Applix"
+    <MainLayout title="Aung Kyaw Nyunt"
       head={
         <Header
           title="500 :("

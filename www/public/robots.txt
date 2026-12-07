@@ -1,1 +1,1 @@
-sitemap: http://www.applix.info/sitemap.txt
+sitemap: https://www.aungkyawnyunt.com/sitemap.txt

@@ -59,7 +59,7 @@ function Home({ serverSideData }: IProps) {
 
   return (
     <MainLayout title=""
-      head={< Header title="Applix" />}
+      head={< Header title="Aung Kyaw Nyunt" />}
     >
       {/* Start Banner */}
       <div className={styles.mainContainer} >
@@ -120,7 +120,7 @@ function Home({ serverSideData }: IProps) {
                 <i className="fas fa-dice-d20" />
               </div>
               <div className={styles.bannerAddressDetail} >
-                https://www.applix.info<br />
+                https://www.aungkyawnyunt.com<br />
               </div>
             </div>
             {/* END Banner Address */}

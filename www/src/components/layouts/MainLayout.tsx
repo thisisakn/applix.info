@@ -11,8 +11,7 @@ import styles from './MainLayout.module.css'
 import Header from '../header';
 
 
-const APP_DOMAIN = publicRuntimeConfig.NEXT_PUBLIC_AppDomain;
-
+const { NEXT_PUBLIC_AppDomain:APP_DOMAIN, NEXT_PUBLIC_SITE_TITLE } = publicRuntimeConfig;
 
 interface IMainLayout {
   children: React.ReactNode;
@@ -38,7 +37,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
       {
         props.head ?
           props.head :
-          <Header title={props.title} />
+          <Header title={props.title || NEXT_PUBLIC_SITE_TITLE} />
       }
       {/* Begin Body */}
       {/* <div id="fb-root"></div> */}
@@ -62,7 +61,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                 <Link href="https://github.com/helloakn" target="_blank">
                   GitHub
                 </Link>
-                <Link href="https://www.youtube.com/@applixinfo" target="_blank">
+                <Link href="https://www.youtube.com/@Aung Kyaw Nyuntinfo" target="_blank">
                   Youtube
                 </Link>
                 <Link href="https://www.linkedin.com/in/aungkyawnyunt" target="_blank">
@@ -84,13 +83,13 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
 
                   <Image
                     src="media/logo.svg"
-                    alt="Applix"
+                    alt="Aung Kyaw Nyunt"
                     width={0}
                     height={0}
                     sizes="100vw"
                     style={{ width: 'auto', height: '70%' }}
                   />
-                  <label>applix.info</label>
+                  <label>aungkyawnyunt.com</label>
                 </Link>
               </div>
               <div className={styles.menuInnerContainerBigRight}>
@@ -147,8 +146,8 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
 
             <div className={styles.footerColumn}>
 
-              <Link href="https://www.applix.info">
-                https://www.applix.info
+              <Link href="https://www.aungkyawnyunt.com">
+                https://www.aungkyawnyunt.com
               </Link> <br />
               &#169; All right Reserved. Inspired Codes...
 
@@ -158,7 +157,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
               <div className={styles.footerCaption}>Channel</div>
               <div className={styles.footerParagraph}>
                 <div className={styles.footerRow}>
-                  <Link href="https://www.youtube.com/@applixinfo" target="_blank">
+                  <Link href="https://www.youtube.com/@Aung Kyaw Nyuntinfo" target="_blank">
                     Youtube
                   </Link>
                 </div>
@@ -221,7 +220,7 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
 
 
       </div >
-      {/* Begin Body */}
+      {/* End Body */}
 
     </>
   )

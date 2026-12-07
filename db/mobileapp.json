@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "title": "QR Code Scanner",
+        "image": "mobile/m1.png",
+        "description": "QR Code Scanner.\r\ncan be used for barcode scanner.\r\ncan be use for qr",
+        "available_on": "[{\"name\":\"google play store\",\"link\":\"https://www.google.com\"},{\"name\":\"IOS play store\",\"link\":\"https://www.google.com\"}]",
+        "created_at": "2022-02-05 21:16:34",
+        "updated_at": "2022-02-05 21:16:34",
+        "deleted_at": ""
+    },
+    {
+        "id": 2,
+        "title": "Singapore Currency Exchange Rate",
+        "image": "mobile/m2.png",
+        "description": "Singapore Currency Exchange RateSingapore Currency Exchange RateSingapore Currency Exchange Rate",
+        "available_on": "[{\"name\":\"google play store\",\"link\":\"https://www.google.com\"},{\"name\":\"IOS play store\",\"link\":\"https://www.google.com\"}]",
+        "created_at": "2022-02-05 21:16:34",
+        "updated_at": "2022-02-05 21:16:34",
+        "deleted_at": ""
+    },
+    {
+        "id": 3,
+        "title": "Myanmar Exam Result",
+        "image": "mobile/m4.png",
+        "description": "Singapore Currency Exchange RateSingapore Currency Exchange RateSingapore Currency Exchange Rate",
+        "available_on": "[{\"name\":\"google play store\",\"link\":\"https://www.google.com\"},{\"name\":\"IOS play store\",\"link\":\"https://www.google.com\"}]",
+        "created_at": "2022-02-05 21:16:34",
+        "updated_at": "2022-02-05 21:16:34",
+        "deleted_at": ""
+    },
+    {
+        "id": 4,
+        "title": "Myanmar Calculator",
+        "image": "mobile/m3.png",
+        "description": "Singa pore Curre ncy Exchange RateSi ngapore Curre ncy Ex change Ra teSingapore Currency Excha nge Rate",
+        "available_on": "[{\"name\":\"google play store\",\"link\":\"https://www.google.com\"},{\"name\":\"IOS play store\",\"link\":\"https://www.google.com\"}]",
+        "created_at": "2022-02-05 21:16:34",
+        "updated_at": "2022-02-05 21:16:34",
+        "deleted_at": ""
+    }
+]

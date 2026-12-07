@@ -25,13 +25,14 @@ export default function Tutorial({ ...props }) {
       {element.name}
     </Link>
   });
-
+console.log('IMAGE_Domain + item.image=>',IMAGE_Domain +'articles/'+ item.image)
+  const IMAGE_LINK = IMAGE_Domain + 'articles/'+item.image;
   return (
     <div className={styles.mainContainer}>
       <Link href={APP_DOMAIN + "tutorial/" + item.link} className={styles.imageContainer}>
         <Image
           alt={item.title}
-          src={IMAGE_Domain + item.image}
+          src={IMAGE_LINK}
           width={0}
           height={0}
           sizes="100vw"
