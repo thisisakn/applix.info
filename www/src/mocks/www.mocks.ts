@@ -1,7 +1,6 @@
 import { mockArticleCategory, TArticleCategory } from './articleCategory.mocks'
 import { mockArticleDetails } from './articleDetail.mocks'
 import { mockArticles } from './article.mocks'
-import { mockAuthors } from './author.mocks'
 import { mockCategories } from './category.mocks'
 export const Categories = mockCategories;
 type TArticle = {
@@ -18,8 +17,8 @@ type TArticle = {
   updated_at: string;
   deleted_at: string;
 
-  categories?: any,
-  articleDetail?: any,
+  categories?: (typeof mockCategories)[number][],
+  articleDetail?: (typeof mockArticleDetails)[number][],
 };
 
 export const Articles = mockArticles.map((article: TArticle): TArticle => {
