@@ -4,7 +4,7 @@
 // });
 
 class MongoClient {
-  async coneect() {
+  async connect() {
     return true;
   }
   db() {

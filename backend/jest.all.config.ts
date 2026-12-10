@@ -11,6 +11,8 @@ const config: Config.InitialOptions = {
     moduleNameMapper: {
         "@/(.*)": "<rootDir>/src/$1"
     },
+    testPathIgnorePatterns: ["/dist/"],
+    modulePathIgnorePatterns: ["<rootDir>/dist/"],
     setupFiles: ["<rootDir>/__tests__/jest.setup.ts"],
 };
 export default config;
