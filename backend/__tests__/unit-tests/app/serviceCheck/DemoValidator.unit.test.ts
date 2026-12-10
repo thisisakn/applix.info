@@ -7,19 +7,10 @@ describe('src - validators - serviceCheck - DemoValidator', () => {
 
     // WHEN
     const demoValidator = new DemoValidator();
-    const process = new Promise((resolve, reject) => {
-      try {
-        demoValidator.validate(input);
-        resolve(true);
-      }
-      catch (e) {
-        reject(e)
-      }
-    })
-
     // THEN
-    expect(process).rejects.toEqual({ code: HTTP_STATUS_CODE.BAD_REQUEST, msg: 'ID is Required' });
-    expect(demoValidator.isValidate()).toBe(false);
+    await expect(Promise.resolve().then(() => demoValidator.validate(input)))
+      .rejects.toEqual({ code: HTTP_STATUS_CODE.BAD_REQUEST, msg: 'ID is Required' });
+    expect(await demoValidator.isValidate()).toBe(false);
   });
   test('TEST validate function, isValidate SHOULD true WHEN id is required', async () => {
     // GIVEN
@@ -27,18 +18,13 @@ describe('src - validators - serviceCheck - DemoValidator', () => {
 
     // WHEN
     const demoValidator = new DemoValidator();
-    const process = new Promise((resolve, reject) => {
-      try {
-        demoValidator.validate(input);
-        resolve(true);
-      }
-      catch (e) {
-        reject(e)
-      }
-    })
+    const process = Promise.resolve().then(() => {
+      demoValidator.validate(input);
+      return true;
+    });
 
     // THEN
-    expect(process).resolves.toBe(true)
-    expect(demoValidator.isValidate()).toBe(true);
+    await expect(process).resolves.toBe(true);
+    expect(await demoValidator.isValidate()).toBe(true);
   })
 });

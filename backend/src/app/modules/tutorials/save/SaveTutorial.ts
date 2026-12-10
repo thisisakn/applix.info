@@ -1,4 +1,4 @@
-import Tutorial, { ITutorial } from '@/app/models/tutorial.model';
+import Tutorial, { ITutorial } from '@/app/models/Tutorial';
 export { SaveTutorialValidator } from './SaveTutorial.validator';
 
 class SaveTutorial<T extends Record<string, any>> {

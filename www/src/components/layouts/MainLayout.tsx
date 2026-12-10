@@ -58,10 +58,10 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
           <div className={styles.menuSmallContainer}>
             <div className={styles.menuInnerContainer}>
               <div className={styles.menuInnerContainerSmallLeft}>
-                <Link href="https://github.com/helloakn" target="_blank">
+                <Link href="https://github.com/thisisakn" target="_blank">
                   GitHub
                 </Link>
-                <Link href="https://www.youtube.com/@Aung Kyaw Nyuntinfo" target="_blank">
+                <Link href="https://www.youtube.com/@aungkyawnyunt" target="_blank">
                   Youtube
                 </Link>
                 <Link href="https://www.linkedin.com/in/aungkyawnyunt" target="_blank">
@@ -99,8 +99,8 @@ export default function MainLayout({ children, ...props }: IMainLayout) {
                 <Link href="/category/aws">
                   AWS
                 </Link>
-                 <Link href="/category/gcp">
-                  GCP
+                 <Link href="/category/artificialintelligence">
+                  AI
                 </Link>
                 <Link href="/category/devops">
                   DevOps

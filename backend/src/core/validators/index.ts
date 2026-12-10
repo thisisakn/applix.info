@@ -16,6 +16,7 @@ export default class Validator {
   private $attribute: string = '';
   private $message: { [key: string]: any } = {};
   private $operation: Promise<any>[] = []
+  private $manualIsValid?: boolean;
 
   constructor() {
     for (const [funName, fn] of Object.entries(functions)) {
@@ -73,11 +74,11 @@ export default class Validator {
       });
 
     })
-    return Object.keys(this.$message).length === 0;
+    return this.$manualIsValid !== false && Object.keys(this.$message).length === 0;
   }
 
   setValidate(tf: boolean): void {
-    this.$isValidate = tf;
+    this.$manualIsValid = tf;
   }
   message(): TDic {
     return this.$message;

@@ -53,7 +53,7 @@ describe('src / core / validators / index', () => {
         this.input(email, 'email')
           .isEmail('Invalid Email address');
 
-        if (!this.isValidate()) {
+        if (!(await this.isValidate())) {
           throw {
             code: 400,
             msg: this.message()
@@ -69,7 +69,7 @@ describe('src / core / validators / index', () => {
     console.error('testValidator', testValidator)
     // expect(process().message()).toEqual({});
     // await expect(process.message()).resolves.toBe({})
-    expect(process.isValidate()).toEqual(true)
+    expect(await process.isValidate()).toEqual(true)
     expect(spyValidatorValidate).toHaveBeenCalledTimes(0);
     // expect(spyConsoleLog).toHaveBeenCalledWith('It is supposed to implement in child class.');
   });

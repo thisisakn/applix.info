@@ -91,7 +91,41 @@ export default new class GetAllArticlesByCategory {
     const fromPage: number = PAGE_LIMIT * page;
     query.push({
       $facet: {
-        data: [{ $sort: { createdAt: -1 } }, { $skip: fromPage }, { $limit: PAGE_LIMIT }],
+        data: [
+          { $sort: { createdAt: -1 } },
+          { $skip: fromPage },
+          { $limit: PAGE_LIMIT },
+          {
+            $project: {
+              _id: 1,
+              name: 1,
+              description: 1,
+              meta: 1,
+              parent_id: 1,
+              createdAt: 1,
+              image: 1,
+              intro: 1,
+              isFeatured: 1,
+              link: 1,
+              metaTag: 1,
+              status: 1,
+              title: 1,
+              updatedAt: 1,
+              categories: {
+                $map: {
+                  input: '$categories',
+                  as: 'category',
+                  in: {
+                    _id: '$$category._id',
+                    name: '$$category.name',
+                    description: '$$category.description',
+                    parent_id: '$$category.parent_id',
+                  },
+                },
+              },
+            },
+          },
+        ],
         paginate: [
           {
             $count: 'total',

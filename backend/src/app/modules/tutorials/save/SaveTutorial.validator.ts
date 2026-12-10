@@ -1,8 +1,8 @@
 import { ObjectId } from 'mongodb';
 import Validator from '@/core/validators';
-import Article, { IArticle } from '@/app/models/Article';
+import Tutorial from '@/app/models/Tutorial';
 
-export class SaveArticleValidator extends Validator {
+export class SaveTutorialValidator extends Validator {
   async validate(input: any) {
     const { req: { body: { _id, title, status, metaTag, intro, description, image, link } } } = input;
 
@@ -32,8 +32,8 @@ export class SaveArticleValidator extends Validator {
             }
           ]
         }
-        const article: any[] = await (new Article()).aggregate(query)
-        return article.length == 0;
+        const tutorials: any[] = await (new Tutorial()).aggregate(query)
+        return tutorials.length == 0;
       }, 'The title already existed in the records.')
       .custom(async () => {
         let query: any[] = [];
@@ -58,8 +58,8 @@ export class SaveArticleValidator extends Validator {
             }
           ]
         }
-        const article: any[] = await (new Article()).aggregate(query)
-        return article.length == 0;
+        const tutorials: any[] = await (new Tutorial()).aggregate(query)
+        return tutorials.length == 0;
       }, 'The link already existed in the records.')
 
     this.input(status, 'status')

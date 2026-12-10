@@ -1,7 +1,7 @@
 import Validator from '@/core/validators';
 
 export class RegistrationValidator extends Validator {
-  validate(input: any) {
+  async validate(input: any) {
     const { req: { body: { username, password, email } } } = input;
 
     this.input(username, 'username')
@@ -18,7 +18,7 @@ export class RegistrationValidator extends Validator {
     this.input(email, 'email')
       .isEmail('Invalid Email address');
 
-    if (!this.isValidate()) {
+    if (!(await this.isValidate())) {
       throw {
         code: 400,
         msg: this.message()
