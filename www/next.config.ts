@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
   images: {
+    domains: ['aungkyawnyunt.com', 'www.aungkyawnyunt.com'],
     // domains: ['localhost:9000', 'localhost', 'http://localhost:9000'],
     remotePatterns: [
       // 'localhost:9000', 'localhost', 'http://localhost:9000',
