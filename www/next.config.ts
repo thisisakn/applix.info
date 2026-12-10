@@ -3,6 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'aungkyawnyunt.com' }],
+        destination: 'https://www.aungkyawnyunt.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   images: {
     domains: ['aungkyawnyunt.com', 'www.aungkyawnyunt.com'],
     // domains: ['localhost:9000', 'localhost', 'http://localhost:9000'],
