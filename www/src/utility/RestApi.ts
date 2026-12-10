@@ -4,7 +4,13 @@ const { publicRuntimeConfig } = getConfig();
 type TMethods = 'POST' | 'GET';
 const makeRequest = async (method: TMethods, url: string, data: unknown) => {
   return await new Promise((resolve, reject) => {
-    const _url = publicRuntimeConfig.NEXT_PUBLIC_ApiDomain + url;
+    const apiDomain = publicRuntimeConfig.NEXT_PUBLIC_ApiDomain;
+    if (typeof apiDomain !== 'string' || apiDomain.length === 0) {
+      throw new Error('NEXT_PUBLIC_ApiDomain is not configured');
+    }
+
+    const baseUrl = apiDomain.endsWith('/') ? apiDomain : `${apiDomain}/`;
+    const _url = new URL(url.replace(/^\/+/, ''), baseUrl).toString();
     fetch(_url, {
       body: JSON.stringify(data),
       headers: {
