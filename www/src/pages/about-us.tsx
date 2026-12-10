@@ -4,7 +4,7 @@ import getConfig from 'next/config'
 const { publicRuntimeConfig } = getConfig()
 
 const { NEXT_PUBLIC_AppDomain } = publicRuntimeConfig;
-import styles from 'app/styles/AboutUs.module.css';
+import styles from 'app/styles/Aboutus.module.css';
 
 export default function PrivacyPolicy() {
   return (
