@@ -11,8 +11,14 @@ const nextConfig: NextConfig = {
       {
         protocol: 'http',
         hostname: 'localhost',
+        port: '4000',
+        pathname: '/api/v1/images/**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
         port: '9090',
-        pathname: '/**',
+        pathname: '/api/v1/images/**',
       },
       {
         protocol: 'https',
@@ -34,6 +40,10 @@ const nextConfig: NextConfig = {
       },
     ],
     localPatterns: [
+      {
+        pathname: '/api/v1/images/**',
+        search: '',
+      },
       {
         pathname: '/media/**',
         search: '',
