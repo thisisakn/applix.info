@@ -46,7 +46,11 @@ export default new class GetDetail {
         pipeline: [
           {
             $match: {
-              deleted_at: { $exists: false }
+              // deleted_at: { $exists: false }
+              $or: [
+                { deleted_at: { $exists: false } },
+                { deleted_at: '' },
+              ],
             }
           },
           // {
@@ -74,6 +78,7 @@ export default new class GetDetail {
 
 
     const data = await (new Article()).aggregate(query);
+    console.log('detail=>', data)
     return data
   }
 };

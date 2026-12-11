@@ -8494,4 +8494,55 @@ export const mockArticleDetails = [{
   "created_at": "2022-02-23 03:27:27",
   "updated_at": "2022-02-23 03:27:27",
   "deleted_at": ""
+},
+{
+  "_id": {
+    "$oid": "6b1c39b899d993876b4148c5"
+  },
+  "type": "command",
+  "asc_index": 0,
+  "title": "Step 1: Set Up Your Key & SDK",
+  "value": "pip install -U google-genai\nexport GEMINI_API_KEY=\"your-api-key-here\"",
+  "before_description": "Store your API key in an environment variable (GEMINI_API_KEY or GOOGLE_API_KEY) so you never hardcode it into your files. Note that if your key was created directly inside Google Cloud Vertex AI Express Mode rather than Google AI Studio, pass vertexai=True when initializing the client.",
+  "after_description": null,
+  "createdAt": {
+    "$date": "2026-12-11T17:58:16.478Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-11T17:58:16.478Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1c39c999d993876b4148c6"
+  },
+  "type": "code",
+  "asc_index": 1,
+  "title": "Step 2: Make Your First LLM Call",
+  "value": "from google import genai\n\n# Automatically reads GEMINI_API_KEY from your environment\n# If using a Vertex AI Express key, use: genai.Client(vertexai=True, api_key=\"YOUR_KEY\")\nclient = genai.Client()\n\nresponse = client.models.generate_content(\n    model=\"gemini-3.8-flash\",\n    contents=\"Explain how an LLM works in 3 short bullet points.\"\n)\n\nprint(response.text)\n",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2026-12-11T17:58:33.961Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-11T17:58:33.961Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1c39de99d993876b4148c7"
+  },
+  "type": "text",
+  "asc_index": 2,
+  "title": "Step 3: Core LLM Concepts to Practice Next",
+  "value": "Once your first call works, build small scripts around these four building blocks:\n1. System Instructions & Temperature: Pass a config object to control tone, role, and creativity (temperature=0.0 for factual tasks, higher for brainstorming).\n2. Streaming & Multi-Turn Chat: Use generate_content_stream to print tokens as they arrive, and client.chats.create() to maintain conversation history automatically.\n3. Structured JSON Output: Enforce a strict JSON schema (using Pydantic in Python or Zod in JS) so your app can reliably parse LLM responses into databases or UI components.\n4. Tool / Function Calling & RAG: Give the model access to custom functions (like querying an API or database) or feed retrieved document chunks into the prompt to answer questions over your own data",
+  "before_description": "",
+  "after_description": "",
+  "createdAt": {
+    "$date": "2026-12-11T17:58:54.294Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-11T17:58:54.294Z"
+  }
 }]

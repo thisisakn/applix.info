@@ -2843,4 +2843,48 @@ export const mockArticles = [{
       }
     }
   ]
+},
+{
+  "_id": {
+    "$oid": "6b1c394c99d993876b4148c4"
+  },
+  "title": "LLM Tutorail",
+  "status": 1,
+  "metaTag": "Large Language Model, LLM Tutorial",
+  "intro": "A Large Language Model (LLM) is an artificial intelligence system trained on massive amounts of text to understand, generate, and reason with human language. Models like Google's Gemini, OpenAI's GPT, and Anthropic's Claude are all examples of LLMs.",
+  "description": "\nHow It Works in Simple Terms\n\n• Next-Token Prediction. At its core, an LLM works like an ultra-advanced autocomplete. It breaks text into small pieces called tokens (words or parts of words) and predicts the most likely next token one by one based on everything that came before it.\n• Transformer Architecture. Modern LLMs use a neural network design called a Transformer. Its key feature, self-attention, allows the model to look at all words in a sentence or document simultaneously to understand context, nuance, and relationships between distant words.\n• Two-Stage Training. First, during pre-training, the model reads billions of web pages, books, and code files to learn grammar, facts, and patterns. Second, during post-training (fine-tuning), humans and automated systems train it to follow instructions safely, answer questions helpfully, and solve multi-step problems.\n\nWhat You Can Do With an LLM\n\n• Write & Summarize. Draft emails, translate languages, or condense long reports into key bullet points.\n• Code & Debug. Write functions, explain error messages, and convert code from one programming language to another.\n• Extract & Structure Data. Turn messy, unstructured text (like receipts or customer reviews) into clean JSON formats that software can process—just like the Pydantic example in your main.py script.\n• Reason & Use Tools. Connect to external databases, search engines, or custom Python functions to act as an AI agent.\n",
+  "image": "1797011675664-LLM-Tutorial.png",
+  "link": "LLM-Tutorail",
+  "isFeatured": true,
+  "hitCount": 0,
+  "createdAt": {
+    "$date": "2026-12-11T17:56:28.251Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-11T17:56:28.251Z"
+  },
+  "categories": [
+    {
+      "categoryId": {
+        "$oid": "6724fd9234248f82a9c712e4"
+      }
+    }
+  ],
+  "articleDetails": [
+    {
+      "articleDetailId": {
+        "$oid": "6b1c39b899d993876b4148c5"
+      }
+    },
+    {
+      "articleDetailId": {
+        "$oid": "6b1c39c999d993876b4148c6"
+      }
+    },
+    {
+      "articleDetailId": {
+        "$oid": "6b1c39de99d993876b4148c7"
+      }
+    }
+  ]
 }]
