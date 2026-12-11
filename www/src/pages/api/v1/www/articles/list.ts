@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { mockArticles } from 'app/mocks/article.mocks';
 import { mockArticleCategory } from 'app/mocks/articleCategory.mocks';
 import { mockCategories } from 'app/mocks/category.mocks';
+import { normalizeMockId } from 'app/mocks/mockId';
 
 type ArticleListResponse = {
   data: {
@@ -70,7 +71,7 @@ export default function handler(
   const total = articles.length;
   const start = (pageAt - 1) * limit;
   const data = articles.slice(start, start + limit).map((article) => ({
-    _id: String(article.id),
+    _id: normalizeMockId(article.id),
     title: article.title,
     link: article.link,
     metaTag: article.meta_tag,
@@ -85,7 +86,8 @@ export default function handler(
           category.deleted_at === '' &&
           mockArticleCategory.some(
             (relation) =>
-              relation.article_id === article.id &&
+              normalizeMockId(relation.article_id) ===
+                normalizeMockId(article.id) &&
               relation.category_id === category.id,
           ),
       )

@@ -937,7 +937,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 73,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 4,
     "asc_index": 1,
     "title": "Tabel of Content :",
@@ -950,7 +950,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 74,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 4,
     "asc_index": 2,
     "title": "Understanding CIDR blocks",
@@ -963,7 +963,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 75,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 4,
     "asc_index": 3,
     "title": "Calculation the IP address Range by Prefix",
@@ -976,7 +976,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 76,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 4,
     "title": "Create VPC with custom Public/Private Subnet",
@@ -989,7 +989,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 77,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 5,
     "title": "Let's go to VPC console and Create.new one. ",
@@ -1002,7 +1002,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 78,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 6,
     "title": "",
@@ -1015,7 +1015,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 79,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 7,
     "title": "",
@@ -1028,7 +1028,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 80,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 8,
     "title": "Create vpc with 1 CIDR block and 1 public subnet.",
@@ -1041,7 +1041,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 81,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 9,
     "title": "",
@@ -1054,7 +1054,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 82,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 10,
     "title": "Create Private Subnet",
@@ -1067,7 +1067,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 83,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 11,
     "title": "Create NAT Gateway",
@@ -1080,7 +1080,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 84,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 12,
     "title": "",
@@ -1093,7 +1093,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 85,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 13,
     "title": "Create and Configure Private Route Table",
@@ -1106,7 +1106,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 86,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 14,
     "title": "",
@@ -1119,7 +1119,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 87,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 15,
     "title": "Edit routes",
@@ -1132,7 +1132,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 88,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 16,
     "title": "Add route",
@@ -1145,7 +1145,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 89,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 17,
     "title": "Choose NAT gateway",
@@ -1158,7 +1158,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 90,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 18,
     "title": "Save Change",
@@ -1171,7 +1171,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 91,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 19,
     "title": "Subnet Associations",
@@ -1184,7 +1184,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 92,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 1,
     "asc_index": 20,
     "title": "Save Association",
@@ -1197,7 +1197,7 @@ export const mockArticleDetails = [
   },
   {
     "id": 93,
-    "article_id": 12,
+    "article_id":{"$oid": "6b1ae7b026b8b31e2782a668"},
     "type": 4,
     "asc_index": 21,
     "title": "Conclusion:",

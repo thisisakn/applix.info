@@ -1,6 +1,8 @@
+import type { MockId } from './mockId';
+
 export type TArticleCategory = {
   _id: number,
-  article_id: number,
+  article_id: MockId,
   category_id: number,
   created_at: string,
   updated_at: string,
@@ -145,7 +147,7 @@ export const mockArticleCategory: TArticleCategory[] = [
   },
   {
     "_id": 21,
-    "article_id": 12,
+    "article_id": { "$oid": "6b1ae7b026b8b31e2782a668" },
     "category_id": 1,
     "created_at": "2022-02-23 03:27:27",
     "updated_at": "2022-02-23 03:27:27",
@@ -153,7 +155,7 @@ export const mockArticleCategory: TArticleCategory[] = [
   },
   {
     "_id": 22,
-    "article_id": 12,
+    "article_id": { "$oid": "6b1ae7b026b8b31e2782a668" },
     "category_id": 4,
     "created_at": "2022-02-23 03:27:27",
     "updated_at": "2022-02-23 03:27:27",

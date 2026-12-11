@@ -6,6 +6,9 @@ import styles from './introContainer.module.css';
 
 export default function IntroContainer({ ...props }) {
   const { controller } = props;
+
+  const ArticleImage = controller.imageDomain + 'articles/' +controller.articleImage;
+  console.log('ArticleImage===>',ArticleImage)
   return (<>
     <div className={styles.mainContainer}>
       <div className={styles.mainUp}>
@@ -68,7 +71,7 @@ export default function IntroContainer({ ...props }) {
           <ImagePicker
             // setCategoryImage={controller.categoryImage}
             // setFileInfo={setFileInfo}
-            image={controller.imageDomain + 'articles/' +controller.articleImage}
+            image={ArticleImage}
             callBack={controller.uploadImage}
             imgWidth="80%"
             imgHeight="80%"

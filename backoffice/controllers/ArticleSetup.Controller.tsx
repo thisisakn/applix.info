@@ -255,6 +255,7 @@ export default function NewArticleController({ serverSideCategoryList, serverSid
       const blob = b64toBlob(realData, contentType);
       const payLoad = new FormData();
       payLoad.append('imgFile', blob, fileInfo.name);
+      payLoad.append('type', '1');
 
       return await RestApi.upload('api/v1/dashboard/image/upload', payLoad, token) as TResult;
     },

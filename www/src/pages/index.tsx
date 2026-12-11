@@ -81,8 +81,7 @@ function Home({ serverSideData }: IProps) {
               </div>
               <div className={styles.bannerRowRight} >
                 <div className={styles.bannerPosition}>
-                  Software Engineer, DevOps Engineer, <br />
-                  Cloud Solution Architect.< br /> <br />
+                 Technical Lead | Senior Software Engineer | Software Architect |<br /> AWS & Cloud Engineering | Generative AI & LLMs
                 </div>
               </div>
             </div>
@@ -111,7 +110,7 @@ function Home({ serverSideData }: IProps) {
                 <i className="fas fa-map-marker-alt" />
               </div>
               <div className={styles.bannerAddressDetail} >
-                Bangkok, Thailand
+                Yangon, Myanmar
               </div>
             </div>
 
@@ -183,13 +182,17 @@ function Home({ serverSideData }: IProps) {
             Experienced in designing scalable microservices architectures, modernizing legacy systems, implementing cloud migration strategies, and building high-performance, business-critical applications.<br/>
             Skilled in mentoring engineers, conducting code reviews, stakeholder management, and delivering secure, maintainable, and business-focused software solutions in Agile environments.
 
-
+<br />
+<br />
+<br />
 
             I would be glad to offer you my creative services for: <br />
             ~Backend Engineer(NodeJs, PHP, Python) < br />
             ~Frontend Engineer. (ReactJs, NextJs) < br />
             ~Mobile Application Developer(ReactNative) < br />
-            ~Cloud Solution Architect(AWS)< br />
+            ~Cloud Engineering < br/>
+            ~Cloud Solution Architect< br />
+            ~Generative AI & LLMs< br />
           </div>
 
           <div className={styles.AboutMeTitle} >

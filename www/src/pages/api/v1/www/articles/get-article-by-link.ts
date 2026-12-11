@@ -3,6 +3,7 @@ import { mockArticles } from 'app/mocks/article.mocks';
 import { mockArticleCategory } from 'app/mocks/articleCategory.mocks';
 import { mockArticleDetails } from 'app/mocks/articleDetail.mocks';
 import { mockCategories } from 'app/mocks/category.mocks';
+import { normalizeMockId, type MockId } from 'app/mocks/mockId';
 
 type ArticleCategory = {
   _id: string;
@@ -46,14 +47,15 @@ type ArticleResponse = ArticleSummary & {
   relatedItems: ArticleSummary[];
 };
 
-const getCategories = (articleId: number): ArticleCategory[] =>
+const getCategories = (articleId: MockId): ArticleCategory[] =>
   mockCategories
     .filter(
       (category) =>
         category.deleted_at === '' &&
         mockArticleCategory.some(
           (relation) =>
-            relation.article_id === articleId &&
+            normalizeMockId(relation.article_id) ===
+              normalizeMockId(articleId) &&
             relation.category_id === category.id &&
             relation.deleted_at === '',
         ),
@@ -71,7 +73,7 @@ const getCategories = (articleId: number): ArticleCategory[] =>
 const mapArticleSummary = (
   article: (typeof mockArticles)[number],
 ): ArticleSummary => ({
-  _id: String(article.id),
+  _id: normalizeMockId(article.id),
   title: article.title,
   link: article.link,
   image: article.image.replace(/^media\/articles\//, ''),
@@ -109,14 +111,14 @@ export default function handler(
   const articleDetails = mockArticleDetails
     .filter(
       (detail) =>
-        detail.article_id === article.id &&
+        normalizeMockId(detail.article_id) === normalizeMockId(article.id) &&
         detail.deleted_at === '' &&
         !(article.id === 6 && detail.type === 3),
     )
     .sort((left, right) => left.asc_index - right.asc_index)
     .map((detail) => ({
       _id: String(detail.id),
-      article_id: String(detail.article_id),
+      article_id: normalizeMockId(detail.article_id),
       type:
         detail.type === 1
           ? 'image'
@@ -143,7 +145,7 @@ export default function handler(
   const relatedItems = mockArticles
     .filter(
       (item) =>
-        item.id !== article.id &&
+        normalizeMockId(item.id) !== normalizeMockId(article.id) &&
         item.status === 1 &&
         item.deleted_at === '' &&
         getCategories(item.id).some((category) =>

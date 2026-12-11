@@ -1,26 +1,55 @@
 
-import type { Request, Response, NextFunction } from 'express';
+import type { Request, Response } from 'express';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
-import { HTTP_CONFIG } from '@/config';
+import { HTTP_CONFIG, HTTP_STATUS_CODE } from '@/config';
 
-const { UPLOAD_FILE_DIR } = HTTP_CONFIG;
+export const uploadImage = async (req: Request, res: Response) => {
+  const fileDirType: string = req.body?.type || '2';
+  console.log('fileDirType',fileDirType)
+  const uploadedFile = req.files?.imgFile;
+  const file = Array.isArray(uploadedFile) ? uploadedFile[0] : uploadedFile;
 
-export const uploadImage = (req: Request, res: Response, next?: NextFunction) => {
-  const files = req.files;
-  type TFile = {
-    name?: string,
-    mimetype: string,
-    data: Buffer
-    mv: any
-  };
-  const tmpfile = files?.imgFile as any as TFile;
-  if (tmpfile) {
-    const fileName = Date.now() + '-' + tmpfile.name?.replace(/ /g, "-")
-    const filePath = UPLOAD_FILE_DIR + fileName;
-    tmpfile.mv(filePath);
-    res.status(200).json({
-      message: '',
-      fileName: fileName,
-    })
+  if (!file) {
+    res.status(HTTP_STATUS_CODE.BAD_REQUEST).json({
+      message: 'Image file is required',
+    });
+    return;
   }
+
+  if (file.truncated) {
+    res.status(HTTP_STATUS_CODE.BAD_REQUEST).json({
+      message: 'Image file exceeds the upload size limit',
+    });
+    return;
+  }
+
+  const uploadDirectory = HTTP_CONFIG.UPLOAD_FILE_DIR;
+  if (!uploadDirectory) {
+    throw new Error('UPLOAD_FILE_DIR is not configured');
+  }
+
+  const safeName = path
+    .basename(file.name)
+    .replace(/[^a-zA-Z0-9._-]/g, '-');
+  if (!safeName || safeName === '.' || safeName === '..') {
+    res.status(HTTP_STATUS_CODE.BAD_REQUEST).json({
+      message: 'Invalid image file name',
+    });
+    return;
+  }
+
+  const fileName = `${Date.now()}-${safeName}`;
+  const directoryPath = path.resolve(uploadDirectory)+(fileDirType=="1"?"/articles":"");
+  const filePath = path.join(directoryPath, fileName);
+  console.log('directoryPath=>',directoryPath)
+  await fs.mkdir(directoryPath, { recursive: true });
+  console.log('filePath=>',filePath)
+  await file.mv(filePath);
+
+  res.status(HTTP_STATUS_CODE.OK).json({
+    message: '',
+    fileName,
+  });
 }

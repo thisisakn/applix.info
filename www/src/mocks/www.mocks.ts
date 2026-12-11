@@ -2,9 +2,10 @@ import { mockArticleCategory, TArticleCategory } from './articleCategory.mocks'
 import { mockArticleDetails } from './articleDetail.mocks'
 import { mockArticles } from './article.mocks'
 import { mockCategories } from './category.mocks'
+import { normalizeMockId, type MockId } from './mockId'
 export const Categories = mockCategories;
 type TArticle = {
-  id: number;
+  id: MockId;
   status: number;
   title: string;
   link: string;
@@ -23,7 +24,7 @@ type TArticle = {
 
 export const Articles = mockArticles.map((article: TArticle): TArticle => {
   article.categories = mockCategories.filter(category => {
-    const tmpCategories = mockArticleCategory.filter((articleCategory: TArticleCategory) => articleCategory.category_id === category.id && article.id === articleCategory.article_id)
+    const tmpCategories = mockArticleCategory.filter((articleCategory: TArticleCategory) => articleCategory.category_id === category.id && normalizeMockId(article.id) === normalizeMockId(articleCategory.article_id))
 
     if (tmpCategories.length > 0) {
       return true;
@@ -33,7 +34,7 @@ export const Articles = mockArticles.map((article: TArticle): TArticle => {
     }
   })
 
-  article.articleDetail = mockArticleDetails.filter(articleDetail => articleDetail.article_id === article.id)
+  article.articleDetail = mockArticleDetails.filter(articleDetail => normalizeMockId(articleDetail.article_id) === normalizeMockId(article.id))
   return article;
 }).reverse();
 
