@@ -1,30 +1,13 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { mockArticles } from 'app/mocks/article.mocks';
-import { mockArticleCategory } from 'app/mocks/articleCategory.mocks';
-import { mockCategories } from 'app/mocks/category.mocks';
-import { normalizeMockId } from 'app/mocks/mockId';
+import {
+  isPublishedMockArticle,
+  mapMockArticleSummary,
+  type MockArticleSummary,
+} from 'app/mocks/mockArticleData';
 
 type ArticleListResponse = {
-  data: {
-    _id: string;
-    title: string;
-    link: string;
-    metaTag: string;
-    description: string;
-    image: string;
-    intro: string;
-    createdAt: string;
-    updatedAt: string;
-    categories: {
-      _id: string;
-      name: string;
-      image: string;
-      description: string;
-      meta: string;
-      parent_id: number;
-      deleted_at: string;
-    }[];
-  }[];
+  data: MockArticleSummary[];
   paginate: {
     total: number;
     pageAt: number;
@@ -58,49 +41,21 @@ export default function handler(
   const articles = mockArticles
     .filter(
       (article) =>
-        article.status === 1 &&
+        isPublishedMockArticle(article) &&
         (!searchWord ||
           article.title.toLowerCase().includes(searchWord.toLowerCase())),
     )
     .sort(
       (left, right) =>
-        new Date(right.created_at).getTime() -
-        new Date(left.created_at).getTime(),
+        new Date(mapMockArticleSummary(right).createdAt).getTime() -
+        new Date(mapMockArticleSummary(left).createdAt).getTime(),
     );
 
   const total = articles.length;
   const start = (pageAt - 1) * limit;
-  const data = articles.slice(start, start + limit).map((article) => ({
-    _id: normalizeMockId(article.id),
-    title: article.title,
-    link: article.link,
-    metaTag: article.meta_tag,
-    description: article.description,
-    image: article.image.replace(/^media\/articles\//, ''),
-    intro: article.intro,
-    createdAt: article.created_at,
-    updatedAt: article.updated_at,
-    categories: mockCategories
-      .filter(
-        (category) =>
-          category.deleted_at === '' &&
-          mockArticleCategory.some(
-            (relation) =>
-              normalizeMockId(relation.article_id) ===
-                normalizeMockId(article.id) &&
-              relation.category_id === category.id,
-          ),
-      )
-      .map((category) => ({
-        _id: String(category.id),
-        name: category.name,
-        image: category.image,
-        description: category.description,
-        meta: category.meta,
-        parent_id: category.parent_id,
-        deleted_at: category.deleted_at,
-      })),
-  }));
+  const data = articles
+    .slice(start, start + limit)
+    .map(mapMockArticleSummary);
 
   res.status(200).json({
     data,

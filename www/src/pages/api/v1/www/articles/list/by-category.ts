@@ -1,36 +1,18 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { mockArticleCategory } from 'app/mocks/articleCategory.mocks';
 import { mockArticles } from 'app/mocks/article.mocks';
 import { mockCategories } from 'app/mocks/category.mocks';
-import { normalizeMockId, type MockId } from 'app/mocks/mockId';
-
-type ArticleCategory = {
-  _id: string;
-  name: string;
-  image: string;
-  description: string;
-  meta: string;
-  parent_id: number;
-  deleted_at: string;
-};
-
-type ArticleSummary = {
-  _id: string;
-  title: string;
-  link: string;
-  metaTag: string;
-  description: string;
-  image: string;
-  intro: string;
-  createdAt: string;
-  updatedAt: string;
-  categories: ArticleCategory[];
-};
+import {
+  getMockArticleCategories,
+  isPublishedMockArticle,
+  mapMockArticleSummary,
+  type MockArticleCategory,
+  type MockArticleSummary,
+} from 'app/mocks/mockArticleData';
 
 type CategoryArticleListResponse = {
   data: {
-    category: ArticleCategory;
-    articles: ArticleSummary[];
+    category: MockArticleCategory;
+    articles: MockArticleSummary[];
   };
   paginate: {
     total: number;
@@ -38,29 +20,6 @@ type CategoryArticleListResponse = {
     totalPages: number;
   };
 };
-
-const getArticleCategories = (articleId: MockId): ArticleCategory[] =>
-  mockCategories
-    .filter(
-      (category) =>
-        category.deleted_at === '' &&
-        mockArticleCategory.some(
-          (relation) =>
-            normalizeMockId(relation.article_id) ===
-              normalizeMockId(articleId) &&
-            relation.category_id === category.id &&
-            relation.deleted_at === '',
-        ),
-    )
-    .map((category) => ({
-      _id: String(category.id),
-      name: category.name,
-      image: category.image,
-      description: category.description,
-      meta: category.meta,
-      parent_id: category.parent_id,
-      deleted_at: category.deleted_at,
-    }));
 
 export default function handler(
   req: NextApiRequest,
@@ -83,9 +42,7 @@ export default function handler(
   }
 
   const category = mockCategories.find(
-    (item) =>
-      item.deleted_at === '' &&
-      item.name.toLowerCase() === categoryName.toLowerCase(),
+    (item) => item.name.toLowerCase() === categoryName.toLowerCase(),
   );
   if (!category) {
     res.status(404).json({ message: 'Category not found' });
@@ -106,49 +63,35 @@ export default function handler(
   const articles = mockArticles
     .filter(
       (article) =>
-        article.status === 1 &&
-        article.deleted_at === '' &&
+        isPublishedMockArticle(article) &&
         (!searchWord ||
           article.title.toLowerCase().includes(searchWord.toLowerCase())) &&
-        mockArticleCategory.some(
-          (relation) =>
-            normalizeMockId(relation.article_id) ===
-              normalizeMockId(article.id) &&
-            relation.category_id === category.id &&
-            relation.deleted_at === '',
+        getMockArticleCategories(article).some(
+          (item) => item._id === category._id.$oid,
         ),
     )
     .sort(
       (left, right) =>
-        new Date(right.created_at).getTime() -
-        new Date(left.created_at).getTime(),
+        new Date(mapMockArticleSummary(right).createdAt).getTime() -
+        new Date(mapMockArticleSummary(left).createdAt).getTime(),
     );
 
   const total = articles.length;
   const start = (pageAt - 1) * limit;
   const pageArticles = articles.slice(start, start + limit).map((article) => ({
-    _id: normalizeMockId(article.id),
-    title: article.title,
-    link: article.link,
-    metaTag: article.meta_tag,
-    description: article.description,
-    image: article.image.replace(/^media\/articles\//, ''),
-    intro: article.intro,
-    createdAt: article.created_at,
-    updatedAt: article.updated_at,
-    categories: getArticleCategories(article.id),
+      ...mapMockArticleSummary(article),
   }));
 
   res.status(200).json({
     data: {
       category: {
-        _id: String(category.id),
+          _id: category._id.$oid,
         name: category.name,
-        image: category.image,
+          image: '',
         description: category.description,
         meta: category.meta,
         parent_id: category.parent_id,
-        deleted_at: category.deleted_at,
+          deleted_at: '',
       },
       articles: pageArticles,
     },

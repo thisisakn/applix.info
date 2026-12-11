@@ -1,29 +1,15 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { mockArticles } from 'app/mocks/article.mocks';
-import { mockArticleCategory } from 'app/mocks/articleCategory.mocks';
 import { mockArticleDetails } from 'app/mocks/articleDetail.mocks';
-import { mockCategories } from 'app/mocks/category.mocks';
-import { normalizeMockId, type MockId } from 'app/mocks/mockId';
-
-type ArticleCategory = {
-  _id: string;
-  name: string;
-  image: string;
-  description: string;
-  meta: string;
-  parent_id: number;
-  deleted_at: string;
-};
-
-type ArticleSummary = {
-  _id: string;
-  title: string;
-  link: string;
-  image: string;
-  createdAt: string;
-  updatedAt: string;
-  categories: ArticleCategory[];
-};
+import {
+  getMockArticleCategories,
+  getMockArticleId,
+  isPublishedMockArticle,
+  mapMockArticleSummary,
+  normalizeMockDate,
+  type MockArticleSummary,
+} from 'app/mocks/mockArticleData';
+import { normalizeMockId } from 'app/mocks/mockId';
 
 type ArticleDetail = {
   _id: string;
@@ -38,49 +24,14 @@ type ArticleDetail = {
   updated_at: string;
 };
 
-type ArticleResponse = ArticleSummary & {
+type ArticleResponse = MockArticleSummary & {
   status: number;
   metaTag: string;
   description: string;
   intro: string;
   articleDetails: ArticleDetail[];
-  relatedItems: ArticleSummary[];
+  relatedItems: MockArticleSummary[];
 };
-
-const getCategories = (articleId: MockId): ArticleCategory[] =>
-  mockCategories
-    .filter(
-      (category) =>
-        category.deleted_at === '' &&
-        mockArticleCategory.some(
-          (relation) =>
-            normalizeMockId(relation.article_id) ===
-              normalizeMockId(articleId) &&
-            relation.category_id === category.id &&
-            relation.deleted_at === '',
-        ),
-    )
-    .map((category) => ({
-      _id: String(category.id),
-      name: category.name,
-      image: category.image,
-      description: category.description,
-      meta: category.meta,
-      parent_id: category.parent_id,
-      deleted_at: category.deleted_at,
-    }));
-
-const mapArticleSummary = (
-  article: (typeof mockArticles)[number],
-): ArticleSummary => ({
-  _id: normalizeMockId(article.id),
-  title: article.title,
-  link: article.link,
-  image: article.image.replace(/^media\/articles\//, ''),
-  createdAt: article.created_at,
-  updatedAt: article.updated_at,
-  categories: getCategories(article.id),
-});
 
 export default function handler(
   req: NextApiRequest,
@@ -100,70 +51,123 @@ export default function handler(
   }
 
   const article = mockArticles.find(
-    (item) =>
-      item.link === link && item.status === 1 && item.deleted_at === '',
+    (item) => item.link === link && isPublishedMockArticle(item),
   );
   if (!article) {
     res.status(404).json({ message: 'Article not found' });
     return;
   }
 
+  const articleDetailIds = new Set(
+    article.articleDetails.map(({ articleDetailId }) =>
+      normalizeMockId(articleDetailId),
+    ),
+  );
   const articleDetails = mockArticleDetails
     .filter(
-      (detail) =>
-        normalizeMockId(detail.article_id) === normalizeMockId(article.id) &&
-        detail.deleted_at === '' &&
-        !(article.id === 6 && detail.type === 3),
+      (detail) => {
+        const detailId = normalizeMockId(detail._id);
+        const isReferenced = articleDetailIds.has(detailId);
+        const detailArticleId =
+          'article_id' in detail ? detail.article_id : undefined;
+        const belongsToArticle =
+          detailArticleId !== undefined &&
+          normalizeMockId(detailArticleId) === getMockArticleId(article);
+        const deletedAt =
+          'deletedAt' in detail
+            ? detail.deletedAt
+            : 'deleted_at' in detail
+              ? detail.deleted_at
+              : undefined;
+
+        return (
+          (isReferenced || belongsToArticle) &&
+          (deletedAt === undefined || deletedAt === null || deletedAt === '') &&
+          !(
+            article.link === 'reverse-shell-access-and-how-to-prevent-it' &&
+            (detail.type === 3 || detail.type === 'command')
+          )
+        );
+      },
     )
-    .sort((left, right) => left.asc_index - right.asc_index)
-    .map((detail) => ({
-      _id: String(detail.id),
-      article_id: normalizeMockId(detail.article_id),
-      type:
-        detail.type === 1
-          ? 'image'
-          : detail.type === 2
-            ? 'code'
-            : detail.type === 3
-              ? 'command'
-              : 'text',
-      asc_index: detail.asc_index,
-      title: detail.title,
-      value:
-        detail.type === 1
-          ? detail.value.replace(/^media\/articles\//, '')
-          : detail.value,
-      before_description: detail.before_description,
-      after_description: detail.after_description,
-      created_at: detail.created_at,
-      updated_at: detail.updated_at,
-    }));
+    .sort(
+      (left, right) =>
+        (typeof left.asc_index === 'number' ? left.asc_index : 0) -
+        (typeof right.asc_index === 'number' ? right.asc_index : 0),
+    )
+    .map((detail) => {
+      const type =
+        typeof detail.type === 'number'
+          ? detail.type === 1
+            ? 'image'
+            : detail.type === 2
+              ? 'code'
+              : detail.type === 3
+                ? 'command'
+                : 'text'
+          : detail.type;
+      const value =
+        typeof detail.value === 'string' ? detail.value : '';
+      const createdAt =
+        'createdAt' in detail
+          ? detail.createdAt
+          : 'created_at' in detail
+            ? detail.created_at
+            : undefined;
+      const updatedAt =
+        'updatedAt' in detail
+          ? detail.updatedAt
+          : 'updated_at' in detail
+            ? detail.updated_at
+            : undefined;
+
+      return {
+        _id: normalizeMockId(detail._id),
+        article_id: getMockArticleId(article),
+        type,
+        asc_index:
+          typeof detail.asc_index === 'number' ? detail.asc_index : 0,
+        title: typeof detail.title === 'string' ? detail.title : '',
+        value:
+          type === 'image'
+            ? value.replace(/^media\/articles\//, '')
+            : value,
+        before_description:
+          typeof detail.before_description === 'string'
+            ? detail.before_description
+            : '',
+        after_description:
+          typeof detail.after_description === 'string'
+            ? detail.after_description
+            : '',
+        created_at: normalizeMockDate(createdAt),
+        updated_at: normalizeMockDate(updatedAt),
+      };
+    });
 
   const categoryIds = new Set(
-    getCategories(article.id).map((category) => category._id),
+    getMockArticleCategories(article).map((category) => category._id),
   );
   const relatedItems = mockArticles
     .filter(
       (item) =>
-        normalizeMockId(item.id) !== normalizeMockId(article.id) &&
-        item.status === 1 &&
-        item.deleted_at === '' &&
-        getCategories(item.id).some((category) =>
+        getMockArticleId(item) !== getMockArticleId(article) &&
+        isPublishedMockArticle(item) &&
+        getMockArticleCategories(item).some((category) =>
           categoryIds.has(category._id),
         ),
     )
     .sort(
       (left, right) =>
-        new Date(right.created_at).getTime() -
-        new Date(left.created_at).getTime(),
+        new Date(mapMockArticleSummary(right).createdAt).getTime() -
+        new Date(mapMockArticleSummary(left).createdAt).getTime(),
     )
     .slice(0, 6)
-    .map(mapArticleSummary);
+    .map(mapMockArticleSummary);
 
   res.status(200).json({
-    ...mapArticleSummary(article),
+    ...mapMockArticleSummary(article),
     status: article.status,
-    metaTag: article.meta_tag,
     description: article.description,
     intro: article.intro,
     articleDetails,
