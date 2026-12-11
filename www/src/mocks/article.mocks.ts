@@ -16,7 +16,32 @@ export const mockArticles = [
   { "id": 9, status: 1, "title": "Mount S3 Onto EC2 Instance", "link": "mount-s3-onto-ec2-instance", "image": "media/articles/moun-s3-ec2-instance.png", "intro": "We can use s3 bucket as file system on ec2 instance also know as S3fs file system.", "meta_tag": "Tutorial for How to Mount AWS S3(FUSE filesystem) Onto AWS EC2 Instance.", "description": "it is a FUSE filesystem application backed by amazon web services, that allows you to mount an Amazon S3 bucket as a local file-system. ", "author_id": 1, "created_at": "2022-02-05 16:42:14", "updated_at": "2022-02-05 16:42:14", "deleted_at": "" },
   { "id": 10, status: 1, "title": "Google Analytics With Next.js", "link": "google-analytics-with-next-js", "image": "media/articles/google-analytics-with-nextjs.png", "intro": "This tutorial will be covering how to add Google Analytics to your Next.js application.", "meta_tag": "Tutorial For How to Implement Next.js to integrate Google Analytics.", "description": "The implementation is straightforward and doesn't require any third-party library.<br/>We are going to use new NextJS feature <i>`Script Component`</i>. For it to work you will need NextJs version 11.", "author_id": 1, "created_at": "2022-02-18 16:42:14", "updated_at": "2022-02-18 16:42:14", "deleted_at": "" },
   { "id": 11, status: 1, "title": "Integration Google AdSense With Next.js", "link": "integration-google-adsense-with-next-js", "image": "media/articles/google-adsense-integration-with-nextjs.png", "intro": "Google AdSense is on of the Google's product and that is one of the most popular and highest paying online advertisement service.", "meta_tag": "Tutorial For How to Implement Next.js to integrate Google AdSense.", "description": "Normally google adsense and html Integration is easy but for next.js, it would not be easy as usually before reading this article. In this article, you would learn benefit of google adsense and how to integrate single or multi adbsenses.", "author_id": 1, "created_at": "2022-02-20 02:02:32", "updated_at": "2222-02-20 02:02:32", "deleted_at": "" },
-  { "id": {"$oid": "6b1ae7b026b8b31e2782a668"}, status: 1, "title": "How to create VPC with Public Private Subnets", "link": "how-to-create-vpc-with-public-private-subnets", "image": "media/articles/how-to-create-vpc-with-public-private-subnet.png", "intro": "Amazon Virtual Private Cloud (Amazon VPC) gives you full control over your virtual networking environment, including resource placement, connectivity, and security.", "meta_tag": "", "description": "In this tutorial, You will learn VPC, CIDR blocks, Public Subnet, Private Subnet and NAT Gateway as well.", "author_id": 1, "created_at": "2022-02-23 03:27:27", "updated_at": "2022-02-23 03:27:27", "deleted_at": "" },
+  { "id": {"$oid": "6b1ae7b026b8b31e2782a668"}, 
+  "status": 1, 
+  "title": "How to create VPC with Public Private Subnet", 
+  "link": "how-to-create-vpc-with-public-private-subnets", 
+  "image": "media/articles/how-to-create-vpc-with-public-private-subnet.png", 
+  "intro": "Amazon Virtual Private Cloud (Amazon VPC) gives you full control over your virtual networking environment, including resource placement, connectivity, and security.", 
+  "meta_tag": "", "description": "In this tutorial, You will learn VPC, CIDR blocks, Public Subnet, Private Subnet and NAT Gateway as well.", 
+  "author_id": 1, 
+  "categories": [
+    {
+      "categoryId": {
+        "$oid": "6724fce634248f82a9c712e2"
+      }
+    }
+  ],
+  "articleDetails": [
+    {
+      "articleDetailId": {
+        "$oid": "672a434e618bc4530d831419"
+      }
+    },
+  ],
+  "created_at": "2022-02-23 03:27:27", 
+  "updated_at": "2022-02-23 03:27:27", 
+  "deleted_at": "" 
+},
   { "id": 13, status: 1, "title": "Deployer Tutorial", "link": "deployer-tutorial", "image": "media/articles/deployer-tutorial.png", "intro": "Deployer is Zero downtime deployment tool, Automatic server provisioning tool, which is written in PHP with support for popular frameworks out of the box.", "meta_tag": "", "description": "In this tutorial, you would learn deployer installation, multi server and multi environment config, multi tasks, tasks group  as well.", "author_id": 1, "created_at": "2022-02-26 09:32:57", "updated_at": "2022-02-26 09:32:57", "deleted_at": "" },
   { "id": 14, status: 1, "title": "How to enable SSH in cPanel", "link": "how-to-enable-ssh-in-cpanel", "image": "media/articles/how-to-enable-ssh-in-cpanel.png", "intro": "Sometimes, we have to enable ssh connection for our need.", "meta_tag": "", "description": "In this tutorial, you would learn how to generate ssh key , import keys and enable ssh in cpanel.", "author_id": 1, "created_at": "2022-02-27 11:10:29", "updated_at": "2022-02-27 11:10:29", "deleted_at": "" },
   { "id": 15, status: 1, "title": "Tutorial How to Create API with multi route prefixs as well as Multi Authorization  in NodeJs", "link": "tutorial-how-to-create-api-with-multi-route-prefixs-as-well-as-multi-authorization-in-nodejs", "image": "media/articles/authorization with jwt token in nodejs.png", "intro": "Tutorial API Authorization With JWT Token In NodeJs and MySql or <br/>\nHow to Create API with multi route prefixs as well as Multi Authorization   in NodeJs, MySql and JWT.", "meta_tag": "Tutorial API Authorization With JWT Token In NodeJs and MySql or\nHow to Create API with multi route prefixs as well as Multi Authorization   in NodeJs, MySql and JWT.", "description": "In this tutorial, you will learn : \n<ul>\n<li>How to configure Route Prefix in Express </li>\n<li>How to define Data Models and association</li>\n<li>How to separate Multi Authentication With JWT (Json Web Token) </li>\n</ul>", "author_id": 1, "created_at": "2022-03-16 01:06:08", "updated_at": "2022-03-16 01:06:08", "deleted_at": "" },
